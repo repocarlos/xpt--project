@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cross-venue dataset manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset_version", "record_origin", "source", "collected_at_utc", "market_ids", "timezone", "settlement_rule_versions", "transformations", "source_use_status", "storage_uri", "sha256", "code_version", "retention_policy"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "record_origin": {"enum": ["synthetic_fixture", "observed_authorized"]},
+    "source": {"type": "string", "minLength": 1},
+    "collected_at_utc": {"type": ["string", "null"], "format": "date-time"},
+    "market_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "timezone": {"type": "string", "minLength": 1},
+    "settlement_rule_versions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "transformations": {"type": "array", "items": {"type": "string"}},
+    "source_use_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["internal_research", "raw_storage", "derivation", "team_sharing", "dashboard_display", "commercial_use"],
+      "properties": {
+        "internal_research": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]},
+        "raw_storage": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]},
+        "derivation": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]},
+        "team_sharing": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]},
+        "dashboard_display": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]},
+        "commercial_use": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]}
+      }
+    },
+    "storage_uri": {"type": ["string", "null"]},
+    "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "code_version": {"type": "string", "minLength": 1},
+    "retention_policy": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"record_origin": {"const": "observed_authorized"}}, "required": ["record_origin"]},
+      "then": {"properties": {"collected_at_utc": {"type": "string"}, "storage_uri": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}
+    }
+  ]
+}

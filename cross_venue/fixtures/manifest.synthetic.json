@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "dataset_version": "synthetic-demo-v1",
+  "record_origin": "synthetic_fixture",
+  "source": "synthetic fixture; no venue request made",
+  "collected_at_utc": null,
+  "market_ids": ["fixture-poly-001", "fixture-kalshi-001"],
+  "timezone": "UTC",
+  "settlement_rule_versions": {"polymarket": "synthetic-v1", "kalshi": "synthetic-v1"},
+  "transformations": ["hand-authored synthetic input for schema tests"],
+  "source_use_status": {
+    "internal_research": "not_applicable",
+    "raw_storage": "not_applicable",
+    "derivation": "not_applicable",
+    "team_sharing": "not_applicable",
+    "dashboard_display": "not_applicable",
+    "commercial_use": "not_applicable"
+  },
+  "storage_uri": null,
+  "sha256": null,
+  "code_version": "fixture-only",
+  "retention_policy": "synthetic fixture; no market-data retention"
+}

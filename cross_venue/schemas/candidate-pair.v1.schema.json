@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cross-venue candidate pair v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pair_id", "record_origin", "venue_ids", "event", "settlement", "match_status", "source_use_status", "evidence"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "pair_id": {"type": "string", "minLength": 1},
+    "record_origin": {"enum": ["synthetic_fixture", "observed_authorized"]},
+    "venue_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["polymarket", "kalshi"],
+      "properties": {"polymarket": {"type": "string", "minLength": 1}, "kalshi": {"type": "string", "minLength": 1}}
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "sector", "outcome_text", "timezone", "observation_start_utc", "observation_end_utc"],
+      "properties": {
+        "event_id": {"type": "string"},
+        "sector": {"type": "string"},
+        "outcome_text": {"type": "string"},
+        "timezone": {"type": "string"},
+        "observation_start_utc": {"type": "string", "format": "date-time"},
+        "observation_end_utc": {"type": "string", "format": "date-time"}
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payoff_rule", "polymarket_resolution_source", "kalshi_resolution_source", "polymarket_rule_version", "kalshi_rule_version", "edge_case_notes"],
+      "properties": {
+        "payoff_rule": {"type": "string"},
+        "polymarket_resolution_source": {"type": "string"},
+        "kalshi_resolution_source": {"type": "string"},
+        "polymarket_rule_version": {"type": "string"},
+        "kalshi_rule_version": {"type": "string"},
+        "edge_case_notes": {"type": "string"}
+      }
+    },
+    "match_status": {"enum": ["conditional", "matched", "excluded"]},
+    "source_use_status": {"$ref": "#/$defs/sourceUseStatus"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_type", "reference", "reviewed_at_utc"],
+        "properties": {
+          "evidence_type": {"enum": ["official_documentation", "permitted_sample", "synthetic_fixture", "written_authorization", "review_note"]},
+          "reference": {"type": "string"},
+          "reviewed_at_utc": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "useStatus": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]},
+    "sourceUseStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["internal_research", "raw_storage", "derivation", "team_sharing", "dashboard_display", "commercial_use"],
+      "properties": {
+        "internal_research": {"$ref": "#/$defs/useStatus"},
+        "raw_storage": {"$ref": "#/$defs/useStatus"},
+        "derivation": {"$ref": "#/$defs/useStatus"},
+        "team_sharing": {"$ref": "#/$defs/useStatus"},
+        "dashboard_display": {"$ref": "#/$defs/useStatus"},
+        "commercial_use": {"$ref": "#/$defs/useStatus"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"record_origin": {"const": "observed_authorized"}}, "required": ["record_origin"]},
+      "then": {
+        "properties": {
+          "match_status": {"const": "matched"},
+          "source_use_status": {
+            "properties": {
+              "internal_research": {"const": "approved"},
+              "raw_storage": {"const": "approved"},
+              "derivation": {"const": "approved"},
+              "team_sharing": {"const": "approved"},
+              "dashboard_display": {"const": "approved"}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
