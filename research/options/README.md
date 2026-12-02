@@ -26,6 +26,8 @@ python3 research/options/summarize_daily_spy_history.py \
 
 Historical CLOB price points are not historical bids, asks, sizes, or depth. Cumulative volume is not point-in-time liquidity. A PM price curve can be shown as an indicative market-price series, but its monotonic repair is a model choice. It cannot establish executable quotes or a listed-options mispricing.
 
+For the Aug–Nov 2026 SPY sample and the candidate Cboe listed-options source, see [`historical-options-source-audit.md`](historical-options-source-audit.md). The current route is PM-only descriptive research until Cboe confirms exact study-date coverage, price, and applicable storage/derived-display rights in writing. The Cboe product's American/binomial IV also must not be directly compared with a PM-derived European Black–Scholes-equivalent IV without a common-model treatment.
+
 ## Tests
 
 ```sh
