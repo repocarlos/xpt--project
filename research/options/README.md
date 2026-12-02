@@ -28,6 +28,8 @@ Historical CLOB price points are not historical bids, asks, sizes, or depth. Cum
 
 For the Aug–Nov 2026 SPY sample and the candidate Cboe listed-options source, see [`historical-options-source-audit.md`](historical-options-source-audit.md). The current route is PM-only descriptive research until Cboe confirms exact study-date coverage, price, and applicable storage/derived-display rights in writing. The Cboe product's American/binomial IV also must not be directly compared with a PM-derived European Black–Scholes-equivalent IV without a common-model treatment.
 
+The consolidated route decision is in [`options-study-feasibility.md`](options-study-feasibility.md).
+
 ## Tests
 
 ```sh
