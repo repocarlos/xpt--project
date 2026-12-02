@@ -51,6 +51,15 @@ def _orient_quote(row: dict[str, Any], target_outcome: str) -> tuple[float | Non
     return (None if ask is None else 1.0 - ask, None if bid is None else 1.0 - bid)
 
 
+def _orient_sizes(row: dict[str, Any], target_outcome: str) -> tuple[float | None, float | None]:
+    liquidity = row.get("liquidity", {})
+    bid_size = liquidity.get("bid_size")
+    ask_size = liquidity.get("ask_size")
+    if row.get("outcome") == target_outcome:
+        return bid_size, ask_size
+    return ask_size, bid_size
+
+
 def normalize_quotes(
     rows: Iterable[dict[str, Any]],
     pairs: dict[str, dict[str, Any]],
@@ -121,6 +130,8 @@ def normalize_quotes(
 
             poly_bid, poly_ask = _orient_quote(poly, poly_target)
             kalshi_bid, kalshi_ask = _orient_quote(kalshi, kalshi_target)
+            poly_bid_size, poly_ask_size = _orient_sizes(poly, poly_target)
+            kalshi_bid_size, kalshi_ask_size = _orient_sizes(kalshi, kalshi_target)
             flags = []
             if poly_bid is None or poly_ask is None:
                 flags.append("polymarket_one_sided_quote")
@@ -143,8 +154,12 @@ def normalize_quotes(
                 "time_skew_seconds": skew,
                 "polymarket_bid": poly_bid,
                 "polymarket_ask": poly_ask,
+                "polymarket_bid_size": poly_bid_size,
+                "polymarket_ask_size": poly_ask_size,
                 "kalshi_bid": kalshi_bid,
                 "kalshi_ask": kalshi_ask,
+                "kalshi_bid_size": kalshi_bid_size,
+                "kalshi_ask_size": kalshi_ask_size,
                 "quality_flags": flags,
                 "rule_versions": {"polymarket": poly["rule_version"], "kalshi": kalshi["rule_version"]},
                 "source_references": {"polymarket": poly["provenance"]["source_reference"], "kalshi": kalshi["provenance"]["source_reference"]},
