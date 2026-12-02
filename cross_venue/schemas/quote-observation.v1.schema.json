@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cross-venue binary quote observation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_origin", "pair_id", "match_status", "source_use_status", "venue", "market_id", "outcome", "event_ts_utc", "observed_at_utc", "timezone", "rule_version", "bid_probability", "ask_probability", "currency", "liquidity", "provenance"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "record_origin": {"enum": ["synthetic_fixture", "observed_authorized"]},
+    "pair_id": {"type": "string", "minLength": 1},
+    "match_status": {"enum": ["conditional", "matched", "excluded"]},
+    "source_use_status": {"$ref": "#/$defs/sourceUseStatus"},
+    "venue": {"enum": ["polymarket", "kalshi"]},
+    "market_id": {"type": "string", "minLength": 1},
+    "outcome": {"enum": ["yes", "no"]},
+    "event_ts_utc": {"type": "string", "format": "date-time"},
+    "observed_at_utc": {"type": "string", "format": "date-time"},
+    "timezone": {"type": "string", "minLength": 1},
+    "rule_version": {"type": "string", "minLength": 1},
+    "bid_probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "ask_probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "currency": {"type": "string", "minLength": 1},
+    "liquidity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bid_size", "ask_size", "volume_24h"],
+      "properties": {
+        "bid_size": {"type": ["number", "null"], "minimum": 0},
+        "ask_size": {"type": ["number", "null"], "minimum": 0},
+        "volume_24h": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_reference", "transformation", "code_version"],
+      "properties": {
+        "source_reference": {"type": "string"},
+        "transformation": {"type": "string"},
+        "code_version": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "useStatus": {"enum": ["approved", "blocked", "unresolved", "not_applicable"]},
+    "sourceUseStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["internal_research", "raw_storage", "derivation", "team_sharing", "dashboard_display", "commercial_use"],
+      "properties": {
+        "internal_research": {"$ref": "#/$defs/useStatus"},
+        "raw_storage": {"$ref": "#/$defs/useStatus"},
+        "derivation": {"$ref": "#/$defs/useStatus"},
+        "team_sharing": {"$ref": "#/$defs/useStatus"},
+        "dashboard_display": {"$ref": "#/$defs/useStatus"},
+        "commercial_use": {"$ref": "#/$defs/useStatus"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"record_origin": {"const": "observed_authorized"}}, "required": ["record_origin"]},
+      "then": {
+        "properties": {
+          "match_status": {"const": "matched"},
+          "source_use_status": {
+            "properties": {
+              "internal_research": {"const": "approved"},
+              "raw_storage": {"const": "approved"},
+              "derivation": {"const": "approved"},
+              "team_sharing": {"const": "approved"}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
