@@ -68,8 +68,7 @@
               "internal_research": {"const": "approved"},
               "raw_storage": {"const": "approved"},
               "derivation": {"const": "approved"},
-              "team_sharing": {"const": "approved"},
-              "dashboard_display": {"const": "approved"}
+              "team_sharing": {"const": "approved"}
             }
           }
         }

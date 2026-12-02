@@ -15,7 +15,7 @@ The files in this folder are code, schemas, prose, and synthetic fixtures. They 
 
 Each record carries a schema version, code version/commit, source or fixture origin, timezone, source and event timestamps, rule version where relevant, transformations, and use status. Use status has independent fields for internal research, raw storage, derivation, team sharing, dashboard display, and commercial use. Endpoint access does not populate those approval fields.
 
-`synthetic_fixture` must remain distinguishable from `observed_authorized`. Synthetic observations may exercise transformations and charts but must never count as evidence of a real gap, calibration, execution, or profitability. An observed quote is eligible only when the pair is matched and each required intended use is approved.
+`synthetic_fixture` must remain distinguishable from `observed_authorized`. Synthetic observations may exercise transformations and charts but must never count as evidence of a real gap, calibration, execution, or profitability. An observed quote is eligible for shared analysis only when the pair is matched and internal research, raw storage, derivation, and team sharing are approved. Dashboard display and commercial use remain separate gates and must be approved before those uses.
 
 ## Storage layout and portability
 

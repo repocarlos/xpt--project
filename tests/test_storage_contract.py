@@ -33,7 +33,8 @@ class StorageContractTests(unittest.TestCase):
                 self.assertEqual(gate["then"]["properties"]["match_status"]["const"], "matched")
                 required = gate["then"]["properties"]["source_use_status"]["properties"]
                 self.assertEqual(required["raw_storage"]["const"], "approved")
-                self.assertEqual(required["dashboard_display"]["const"], "approved")
+                self.assertEqual(required["team_sharing"]["const"], "approved")
+                self.assertNotIn("dashboard_display", required)
 
 
 if __name__ == "__main__":
