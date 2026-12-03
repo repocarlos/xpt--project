@@ -40,7 +40,7 @@ Files. The manifest there records input/output hashes.
   synthetic-call integral ranges have median widths of about 1.61–2.46
   underlying USD/share-equivalent units, depending on target; the maximum is
   about 6.23. The fitted-curve median widths are about 1.35–1.82, with maxima
-  near 5.57. These are sensitivity widths for an integral of nominal PM prices,
+  near 5.58. These are sensitivity widths for an integral of nominal PM prices,
   not option price uncertainty or a confidence interval.
 * Narrower strike windows do not resolve the main problem: their curves also
   show frequent monotonicity violations and have less tail/strike coverage.
