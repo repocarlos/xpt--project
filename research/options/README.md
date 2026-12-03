@@ -119,3 +119,42 @@ python3 research/options/derive_daily_pm_bs_equivalent_iv.py \
 Pass `--market-inputs` only with a permitted CSV/Parquet containing the
 required underlying input fields. Omitting it explicitly writes withheld
 status rows; it does not invent a spot or carry series.
+
+## Daily assumption stress and handoff (GRO-50)
+
+`stress_daily_spy_assumptions.py` reselects observed historical CLOB YES-price
+points from the existing local history at 29, 24, 19, and 15 minutes before
+each contract's settlement timestamp. For a regular 16:00 ET close, those are
+15:31, 15:36, 15:41, and 15:45 ET. Deriving targets from each settlement also
+handles early-close sessions such as Nov 27, 2026. For each target it takes
+the latest point at or before the target, with a 120-second freshness ceiling;
+it never interpolates a market price or uses a future point. Each snapshot is
+tested on all 11 listed strikes and centered
+ordinal windows of 9 and 7 strikes. The narrower windows are not called
+ATM/moneyness windows because an aligned spot input is unavailable.
+
+Each selected slice is passed through the same raw and decreasing-isotonic
+diagnostics as GRO-47 and the 18 interpolation/upper-tail combinations from
+GRO-48. Results report price-curve violations, fit adjustments, point ages,
+strike coverage, and the range of synthetic-call integrals across those
+assumptions. The listed-option IV comparison, IV sensitivity to forward/rates/
+dividends, and any executable gap remain withheld: no authorized aligned SPY
+spot/rate/dividend sample or Cboe option chain is present. The stress tool does
+not invent such inputs. The user-reported educational-use basis is recorded as
+a representation, not as an independent rights determination. No historical
+PM books, sizes, or liquidity are inferred from these price points.
+
+```sh
+python3 research/options/stress_daily_spy_assumptions.py \
+  /path/to/local/working-copy/gro46-panel/daily_spy_pm_options_input_panel.parquet \
+  /path/to/local/spy_daily_history/history_points.csv \
+  /path/to/local/working-copy/gro50-stress
+```
+
+Both Parquet outputs and their checksum manifest stay in local working
+storage; they are not committed or uploaded. The focused checks use synthetic
+fixtures, followed by the full options suite:
+
+```sh
+python3 -m unittest discover -s research/options -p 'test_*.py' -v
+```
