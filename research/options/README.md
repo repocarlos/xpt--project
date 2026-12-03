@@ -158,3 +158,25 @@ fixtures, followed by the full options suite:
 ```sh
 python3 -m unittest discover -s research/options -p 'test_*.py' -v
 ```
+
+## Dashboard handoff prototype (GRO-60)
+
+The connected repository contains research code but no dashboard application
+or frontend build system. `dashboard-prototype/index.html` is therefore a
+portable, local-only view prototype, not an integration into a deployed app.
+Open the file in a browser and select a CSV export of the GRO-46 input panel.
+It draws only observed PM price points, provides a dated slice selector and
+accessible table, and shows separate PM-IV/listed-IV/common-model status
+cards. Missing/stale rows remain visible; the page does not fetch data or
+embed the empirical PM sample. Its built-in example is synthetic and labeled.
+
+The prototype only shows model-gated PM IV, listed IV with explicit approved
+display rights and reviewed model status, and a common-model delta when the
+corresponding explicit status fields are present. A listed IV number by itself
+does not enable delta-IV. Actual integration remains pending
+the dashboard app repository, upstream GRO-50/GRO-57 acceptance, and verified
+data/display rights. Run the focused browser checks with:
+
+```sh
+python3 -m unittest discover -s research/options/dashboard-prototype -p 'test_dashboard_prototype.py' -v
+```
