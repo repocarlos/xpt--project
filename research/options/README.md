@@ -77,7 +77,9 @@ synthetic-call diagnostics, not traded options or risk-neutral call values,
 and are never eligible for IV inversion or an executable-gap claim. The
 summary also records how far apart the selected historical observations were
 in time; a shared target timestamp does not make asynchronous sampled prices
-an executable order book.
+an executable order book. Each synthetic-call row also carries the requested
+snapshot timestamp and contract settlement timestamp so a later Black–Scholes
+transformation can calculate its exact remaining time to expiry.
 
 ```sh
 python3 research/options/reconstruct_daily_spy_pm_calls.py \

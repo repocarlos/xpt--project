@@ -25,7 +25,7 @@ REQUIRED_COLUMNS = (
     "session_date", "pm_event_id", "pm_event_slug", "pm_market_id",
     "pm_yes_token_id", "pm_rule_text", "pm_expiry_date",
     "pm_terminal_comparison", "pm_threshold_strike",
-    "terminal_daily_contract_eligible", "snapshot_usable_for_curve",
+    "pm_observation_end_utc", "terminal_daily_contract_eligible", "snapshot_usable_for_curve",
     "unsupported_strike_flag", "raw_pm_yes_price",
     "monotone_fit_sensitivity_pm_price", "pm_selected_price_time_utc",
     "pm_snapshot_target_utc", "historical_bid_ask_inferred",
@@ -111,6 +111,7 @@ def reconstruct_calls(
         data["pm_selected_price_time_utc"], utc=True, errors="coerce"
     )
     data["pm_snapshot_target_utc"] = pd.to_datetime(data["pm_snapshot_target_utc"], utc=True, errors="coerce")
+    data["pm_observation_end_utc"] = pd.to_datetime(data["pm_observation_end_utc"], utc=True, errors="coerce")
     outputs: list[dict[str, Any]] = []
     summaries: list[dict[str, Any]] = []
 
@@ -133,6 +134,10 @@ def reconstruct_calls(
             exclusion_reason = "session_contains_ineligible_or_unsupported_contract_rows"
         elif not unique_strikes:
             exclusion_reason = "duplicate_threshold_strike"
+        elif (eligible["pm_snapshot_target_utc"].nunique(dropna=True) != 1
+              or eligible["pm_observation_end_utc"].nunique(dropna=True) != 1):
+            supported = False
+            exclusion_reason = "snapshot_or_settlement_timestamp_not_unique"
         elif len(strikes) < min_strikes:
             exclusion_reason = "too_few_supported_strikes"
         if supported and (len(fit_prices) != len(strikes) or any(pd.isna(x) for x in fit_prices)):
@@ -143,6 +148,8 @@ def reconstruct_calls(
         targets = eligible["pm_snapshot_target_utc"].dropna()
         actual_span = (timestamps.max() - timestamps.min()).total_seconds() if len(timestamps) else None
         target_count = int(targets.nunique())
+        settlement_times = eligible["pm_observation_end_utc"].dropna()
+        settlement_count = int(settlement_times.nunique())
         gaps = [b - a for a, b in zip(strikes, strikes[1:])]
         median_gap = float(pd.Series(gaps).median()) if gaps else None
         violation_count = int(eligible.get("raw_adjacent_upward_violation", pd.Series(dtype=bool)).map(_truthy).sum())
@@ -171,6 +178,8 @@ def reconstruct_calls(
                                     "session_date": str(session_date),
                                     "underlying": "SPY",
                                     "expiry_date": str(eligible.iloc[0]["pm_expiry_date"]),
+                                    "pm_snapshot_target_timestamp_utc": eligible.iloc[0]["pm_snapshot_target_utc"].isoformat(),
+                                    "pm_terminal_settlement_timestamp_utc": eligible.iloc[0]["pm_observation_end_utc"].isoformat(),
                                     "threshold_strike": strike,
                                     "input_strike_min": strikes[0],
                                     "input_strike_max": high_strike,
@@ -215,6 +224,7 @@ def reconstruct_calls(
             "monotone_fit_nonincreasing": fit_monotone,
             "actual_observation_time_span_seconds": actual_span,
             "target_timestamp_count": target_count,
+            "settlement_timestamp_count": settlement_count,
             "synthetic_call_rows": int(len(strikes) * len(INTERPOLATIONS) * len(TAIL_CAP_MULTIPLIERS) * len(TAIL_END_FRACTIONS) * 2) if supported else 0,
             "reconstruction_status": "assumption_sensitivity_available" if supported else "suppressed",
             "suppression_reason": exclusion_reason,

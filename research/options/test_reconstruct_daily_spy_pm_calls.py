@@ -16,6 +16,7 @@ def _row(market_id, strike, raw_price, fit_price=None, *, eligible=True, support
         "pm_expiry_date": "2026-08-03",
         "pm_terminal_comparison": "close > strike; equality resolves No",
         "pm_threshold_strike": strike,
+        "pm_observation_end_utc": "2026-08-03T20:00:00Z",
         "terminal_daily_contract_eligible": eligible,
         "snapshot_usable_for_curve": supported,
         "unsupported_strike_flag": not supported,
