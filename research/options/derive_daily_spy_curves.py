@@ -82,6 +82,8 @@ def terminal_close_above_reason(row: pd.Series) -> str:
     # text itself names the Close series and timestamp convention.
     if "pyth" not in source or "close" not in rule:
         reasons.append("resolution_source_not_verified_pyth_close")
+    if pd.isna(row.get("pm_yes_token_id")) or not str(row.get("pm_yes_token_id", "")).strip():
+        reasons.append("missing_yes_source_token")
     if not session_date or expiry_date != session_date:
         reasons.append("expiry_not_same_session_date")
     if any(word in slug for word in ("hit", "touch", "intraday high", "intraday low")):
@@ -118,6 +120,16 @@ def derive_curves(
         raise ValueError(f"Panel missing required columns: {', '.join(missing)}")
     if panel.duplicated(["session_date", "pm_event_id", "pm_market_id"]).any():
         raise ValueError("Panel contains duplicate session/event/market rows")
+    book_flags = (
+        "pm_historical_bid_available", "pm_historical_ask_available",
+        "pm_historical_depth_available", "pm_historical_size_available",
+    )
+    for name in book_flags:
+        if panel[name].map(_as_bool).any():
+            raise ValueError(f"Unexpected historical PM book availability: {name}")
+    for name in ("pm_bid", "pm_ask"):
+        if panel[name].notna().any():
+            raise ValueError(f"Unexpected PM quote field in price-history panel: {name}")
 
     out = panel.copy()
     out["pm_threshold_strike"] = pd.to_numeric(out["pm_threshold_strike"], errors="coerce")

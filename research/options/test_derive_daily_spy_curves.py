@@ -89,6 +89,12 @@ class DailySpyCurveTests(unittest.TestCase):
         self.assertTrue(pd.isna(result.iloc[0]["monotone_fit_sensitivity_pm_price"]))
         self.assertEqual(summary.iloc[0]["monotone_fit_status"], "not_enough_supported_strikes")
 
+    def test_refuses_unexpected_historical_book_fields(self):
+        row = _row("m1", 650, 0.8)
+        row["pm_bid"] = 0.7
+        with self.assertRaisesRegex(ValueError, "Unexpected PM quote field"):
+            derive_curves(pd.DataFrame([row]))
+
 
 if __name__ == "__main__":
     unittest.main()
