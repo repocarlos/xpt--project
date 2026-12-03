@@ -53,3 +53,35 @@ python3 research/options/derive_daily_spy_curves.py \
 
 Empirical outputs must stay out of Git and XPT Files unless the source-use
 scope is separately confirmed for that destination. Tests use synthetic rows.
+
+## PM-price-implied synthetic calls (GRO-48)
+
+`reconstruct_daily_spy_pm_calls.py` reads the local GRO-47 diagnostics and
+creates a separate synthetic-call sensitivity grid for observed strikes only.
+It integrates raw PM YES price points and the monotone-fit sensitivity
+separately, using piecewise-linear, left-step, and right-step interpolation.
+For the unobserved upper tail it reports two caps (one or two median observed
+strike gaps), three endpoint assumptions (zero, half of the last observed
+price, or flat), then imposes zero beyond the declared cap. It does not
+extrapolate below the minimum observed strike; a session is suppressed if any
+input row is ineligible/unsupported, if strikes duplicate, or if there are too
+few supported strikes.
+
+The displayed integral assumes a $1 cash payout and treats nominal PM YES
+prices as a digital-state-price proxy **only for sensitivity analysis**. No
+discount adjustment is applied, because PM prices are not established as
+discounted risk-neutral state prices. Results are PM-price-implied
+synthetic-call diagnostics, not traded options or risk-neutral call values,
+and are never eligible for IV inversion or an executable-gap claim. The
+summary also records how far apart the selected historical observations were
+in time; a shared target timestamp does not make asynchronous sampled prices
+an executable order book.
+
+```sh
+python3 research/options/reconstruct_daily_spy_pm_calls.py \
+  /path/to/local/working-copy/gro47/daily_spy_pm_curve_diagnostics.parquet \
+  /path/to/local/working-copy/gro48-calls
+```
+
+Both Parquet outputs and their manifest stay in local working storage; they
+are not committed or uploaded.
