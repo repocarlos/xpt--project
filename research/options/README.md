@@ -26,3 +26,30 @@ The focused tests use synthetic inputs only:
 ```sh
 python3 -m unittest discover -s research/options -p 'test_*.py' -v
 ```
+
+## Daily PM curve diagnostics (GRO-47)
+
+`derive_daily_spy_curves.py` reads the local GRO-46 Parquet panel and writes a
+row-level curve file, one per-session diagnostics file, and a manifest to local
+working storage. It does not fetch market data. Only same-day SPY binary
+contracts whose rules verify the strict terminal regular-session close-above
+payoff can enter a curve. Hit/touch contracts, stale or missing price points,
+and rule mismatches remain visible as unsupported rows.
+
+The row-level output retains the source identifiers, exact rule, strike,
+expiry, target and actual timestamp, age, and raw historical YES price. The
+per-session summary reports strike coverage/gaps, missingness, adjacent raw
+price increases, and the size of any adjustment from a decreasing isotonic fit.
+That fit is a sensitivity diagnostic only, restricted to observed supported
+strikes; it is neither a quote band nor a risk-neutral probability. The
+pipeline never infers bid/ask, depth, or snapshot liquidity from the price
+series or cumulative volume.
+
+```sh
+python3 research/options/derive_daily_spy_curves.py \
+  /path/to/local/working-copy/gro46-panel/daily_spy_pm_options_input_panel.parquet \
+  /path/to/local/working-copy/gro47-curves
+```
+
+Empirical outputs must stay out of Git and XPT Files unless the source-use
+scope is separately confirmed for that destination. Tests use synthetic rows.
