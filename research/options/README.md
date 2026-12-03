@@ -65,7 +65,9 @@ strike gaps), three endpoint assumptions (zero, half of the last observed
 price, or flat), then imposes zero beyond the declared cap. It does not
 extrapolate below the minimum observed strike; a session is suppressed if any
 input row is ineligible/unsupported, if strikes duplicate, or if there are too
-few supported strikes.
+few supported strikes. Each session/strike/curve-source group also reports the
+minimum and maximum across its 18 interpolation/tail combinations and their
+range, so readers can see how those assumptions move the integral.
 
 The displayed integral assumes a $1 cash payout and treats nominal PM YES
 prices as a digital-state-price proxy **only for sensitivity analysis**. No

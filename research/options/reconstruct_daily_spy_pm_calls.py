@@ -223,6 +223,32 @@ def reconstruct_calls(
         })
 
     calls = pd.DataFrame(outputs)
+    if not calls.empty:
+        sensitivity = (
+            calls.groupby(["session_date", "threshold_strike", "curve_scenario"], as_index=False)
+            ["pm_price_implied_synthetic_call_diagnostic"]
+            .agg(sensitivity_min="min", sensitivity_max="max", sensitivity_scenario_count="count")
+        )
+        sensitivity["interpolation_tail_sensitivity_range"] = (
+            sensitivity["sensitivity_max"] - sensitivity["sensitivity_min"]
+        )
+        calls = calls.merge(
+            sensitivity,
+            on=["session_date", "threshold_strike", "curve_scenario"],
+            how="left",
+            validate="many_to_one",
+        )
+        for item in summaries:
+            session_sensitivity = sensitivity[sensitivity["session_date"] == item["session_date"]]
+            ranges = session_sensitivity["interpolation_tail_sensitivity_range"]
+            item["sensitivity_cells"] = int(len(session_sensitivity))
+            item["median_interpolation_tail_sensitivity_range"] = float(ranges.median())
+            item["max_interpolation_tail_sensitivity_range"] = float(ranges.max())
+    else:
+        for item in summaries:
+            item["sensitivity_cells"] = 0
+            item["median_interpolation_tail_sensitivity_range"] = None
+            item["max_interpolation_tail_sensitivity_range"] = None
     summary = pd.DataFrame(summaries)
     generated_at = generated_at or datetime.now(timezone.utc)
     if generated_at.tzinfo is None:

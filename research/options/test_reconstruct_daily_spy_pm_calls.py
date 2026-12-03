@@ -46,9 +46,12 @@ class DailySpySyntheticCallTests(unittest.TestCase):
         self.assertAlmostEqual(row.observed_range_integral, 9.0)
         self.assertAlmostEqual(row.upper_tail_integral, 1.0)
         self.assertAlmostEqual(row.pm_price_implied_synthetic_call_diagnostic, 10.0)
+        self.assertEqual(row.sensitivity_scenario_count, 18)
+        self.assertGreater(row.interpolation_tail_sensitivity_range, 0.0)
         self.assertEqual(row.discount_factor_applied, 1.0)
         self.assertFalse(bool(row.eligible_for_iv_inversion))
         self.assertEqual(len(summary), 1)
+        self.assertGreater(summary.iloc[0].max_interpolation_tail_sensitivity_range, 0.0)
         self.assertFalse(manifest["risk_neutral_probability_inferred"])
 
     def test_interpolation_and_tail_sensitivities_are_separate(self):
