@@ -89,3 +89,33 @@ python3 research/options/reconstruct_daily_spy_pm_calls.py \
 
 Both Parquet outputs and their manifest stay in local working storage; they
 are not committed or uploaded.
+
+## PM-price-implied BS-equivalent IV gate (GRO-49)
+
+`derive_daily_pm_bs_equivalent_iv.py` implements a European spot-Black–Scholes
+inverter for the synthetic-call scenarios. It requires one per-session input
+row with spot timestamp/price, continuous risk-free rate and dividend yield,
+source labels, and `rights_status=approved`. Spot must explicitly reference
+the Pyth SPY underlying and fall within 60 seconds of the PM snapshot target.
+Time to settlement is computed from the contract's exact snapshot and terminal
+settlement timestamps using ACT/365F, so early closes use their actual close
+time.
+
+An IV cell is only released when its full 18-scenario interpolation/tail
+family inverts, the curve is nonincreasing, the call grid is decreasing and
+convex, at least five strikes are present, and the IV sensitivity width is at
+most 0.05 decimal volatility (5 volatility points). Failed cells are withheld;
+candidate inversions remain diagnostic. The daily PM history has no underlying
+spot/carry input, so the Aug–Nov run produces withheld cells. Listed SPY IV and
+a direct IV difference remain unavailable until an authorized same-expiry
+chain and a validated American/dividend-aware common-model conversion exist.
+
+```sh
+python3 research/options/derive_daily_pm_bs_equivalent_iv.py \
+  /path/to/local/working-copy/gro48/daily_spy_pm_synthetic_calls.parquet \
+  /path/to/local/working-copy/gro49-iv
+```
+
+Pass `--market-inputs` only with a permitted CSV/Parquet containing the
+required underlying input fields. Omitting it explicitly writes withheld
+status rows; it does not invent a spot or carry series.
