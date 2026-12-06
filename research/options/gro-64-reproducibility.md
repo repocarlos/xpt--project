@@ -20,7 +20,7 @@
 
 ## Source follow-up
 
-Cboe's public Option Quotes sample was inspected for schema only. It contains a 60-minute example dated 2023-09-21 and a one-minute example dated 2022-02-02, so it is not matched to the 2026 PM sample and was not used in the calculations. The current Cboe product documentation describes one-minute option NBBO and sizes plus underlying ETF bid/ask; the full historical extract is an order-based purchase, and the exact SPY/date order and use terms have not been established here. See [Option Quotes](https://datashop.cboe.com/option-quote-intervals).
+Cboe's public Option Quotes sample was inspected for schema only. It contains a 60-minute example dated 2023-09-21 and a one-minute example dated 2022-02-02, so it is not matched to the 2026 PM sample and was not used in the calculations. The current Cboe product documentation describes one-minute option NBBO and sizes plus underlying ETF bid/ask. The order calculator showed **$24.00** for historical SPY, one date (2026-08-03), one-minute intervals, with open interest and optional calculations excluded. A linear estimate for 84 PM sessions is about **$2,016 before any adjustments**; this is not a full order quote. No order was placed. The exact multi-date total and rights for derived public display still need confirmation. See [Option Quotes](https://datashop.cboe.com/option-quote-intervals).
 
 Pyth documents historical prices-at-timestamp access but requires an API key or short-lived access token. No aligned Pyth observations were supplied for this run. See [Pyth historical price endpoint](https://docs.pyth.network/api-reference/historical-prices/price).
 
