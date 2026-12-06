@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 import pyarrow.parquet as pq
+import duckdb
 
 from weather.research.dataset import build_manifest, normalize_batch, write_parquet_partition
 
@@ -84,6 +85,12 @@ class DatasetTests(unittest.TestCase):
             self.assertEqual(partition["row_count"], len(restored))
             self.assertEqual(rows[0]["record_key"], restored[0]["record_key"])
             self.assertGreater(partition["byte_count"], 0)
+            with duckdb.connect(database=":memory:") as connection:
+                queried = connection.execute(
+                    "SELECT count(*), min(family), min(record_key) FROM read_parquet(?)",
+                    [str(path)],
+                ).fetchone()
+            self.assertEqual((1, "temperature", "synthetic-event-1"), queried)
 
 
 if __name__ == "__main__":

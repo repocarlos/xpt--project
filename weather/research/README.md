@@ -40,6 +40,8 @@ conflicting duplicates. Manifests contain counts and checksums, not record
 payloads; Parquet output is written only after the same approval check. Every
 normalized write needs a non-expired approved retention date, and a manifest
 cannot extend beyond that date. Current fixtures use synthetic records only.
+The Parquet fixture is read back with both PyArrow and DuckDB to check its
+portability for downstream analysis.
 
 ## Forecast alignment
 
