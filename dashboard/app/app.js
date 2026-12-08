@@ -46,6 +46,24 @@ const studies = {
   },
 };
 
+const studyEntrySummaries = {
+  weather: {
+    scope: "Pilot · selected daily temperature markets, stations, and dates",
+    availability: "Data unavailable: no authorized study dataset is loaded. No calibration result is claimed.",
+    linkLabel: "Open Weather study",
+  },
+  "cross-venue": {
+    scope: "Pilot · selected matched contracts",
+    availability: "Data unavailable: no verified matched pair or authorized quotes are loaded. A price difference is not a validated opportunity.",
+    linkLabel: "Open Polymarket–Kalshi study",
+  },
+  options: {
+    scope: "Feasibility pilot · selected threshold and expiry",
+    availability: "Data unavailable: no synchronized, licensed quotes are loaded. A model estimate is not a real-world event probability.",
+    linkLabel: "Open options feasibility study",
+  },
+};
+
 const app = document.querySelector("#main");
 const evidenceLabels = {
   descriptive: "Descriptive",
@@ -89,16 +107,40 @@ function sectorIndexPage() {
     <section class="hero" aria-labelledby="page-title">
       <span class="scope-tag">Sector directory</span>
       <h1 id="page-title">Explore sectors</h1>
-      <p class="lede">Browse the sectors with research available in this prototype. Each study covers only its stated sample.</p>
+      <p class="lede">Browse the sectors and cross-cutting studies in this prototype. These entries cover limited pilots, not every sector or market.</p>
     </section>
-    <div class="card-grid">
+    <section aria-labelledby="sector-list-title">
+      <h2 id="sector-list-title">Market sectors</h2>
+      <div class="card-grid">
       <article class="study-card">
-        <span class="scope-tag">Pilot · selected markets and dates</span>
+        <span class="scope-tag">Sector · pilot study</span>
         <h2>Weather</h2>
         <p>Weather contracts can depend on a named station, local date, measurement window, and exact bucket boundaries.</p>
-        <a class="button-link" href="#/sectors/weather">Open Weather sector</a>
+        <p>${studyEntrySummaries.weather.scope}</p>
+        <p class="status-line">Evidence: not evaluated. ${studyEntrySummaries.weather.availability}</p>
+        <a href="#/sectors/weather">Open Weather sector</a>
+        <a class="button-link" href="#/studies/weather">${studyEntrySummaries.weather.linkLabel}</a>
       </article>
-    </div>`;
+      </div>
+    </section>
+    <section aria-labelledby="cross-cutting-title">
+      <h2 id="cross-cutting-title">Cross-cutting studies</h2>
+      <p>These studies compare venues or use another market as a benchmark. They are research entry points, not market sectors. Their measures are not directly rankable against one another.</p>
+      <div class="card-grid">
+        ${["cross-venue", "options"].map((id) => {
+          const study = studies[id];
+          const summary = studyEntrySummaries[id];
+          return `
+            <article class="study-card">
+              <span class="scope-tag">${summary.scope}</span>
+              <h3>${study.title}</h3>
+              <p>${study.question}</p>
+              <p class="status-line">Evidence: not evaluated. ${summary.availability}</p>
+              <a class="button-link" href="#/studies/${id}">${summary.linkLabel}</a>
+            </article>`;
+        }).join("")}
+      </div>
+    </section>`;
 }
 
 function researchCollectionPage() {
@@ -114,13 +156,14 @@ function researchCollectionPage() {
     <div class="card-grid">
       ${studyIds.map((id) => {
         const study = studies[id];
+        const summary = studyEntrySummaries[id];
         return `
           <article class="study-card">
-            <span class="scope-tag">${study.scope}</span>
+            <span class="scope-tag">${summary.scope}</span>
             <h2>${study.title}</h2>
             <p>${study.question}</p>
-            <p class="status-line">Evidence: not evaluated in this shell</p>
-            <a class="button-link" href="#/studies/${id}">Open study</a>
+            <p class="status-line">Evidence: not evaluated. ${summary.availability}</p>
+            <a class="button-link" href="#/studies/${id}">${summary.linkLabel}</a>
           </article>`;
       }).join("")}
     </div>`;

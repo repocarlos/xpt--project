@@ -80,6 +80,35 @@ class DashboardShellTests(unittest.TestCase):
         expect(self.page.get_by_role("heading", name="Understand what prediction markets are pricing")).to_be_visible()
         self.assertEqual(self.external_requests, [])
 
+    def test_sector_overview_links_all_studies_with_scope_and_availability(self) -> None:
+        expected_entries = (
+            ("Open Weather study", "weather", "Daily temperature pilot"),
+            ("Open Polymarket–Kalshi study", "cross-venue", "Polymarket–Kalshi comparison"),
+            ("Open options feasibility study", "options", "Prediction-market options feasibility"),
+        )
+        self.page.goto(self.base_url + "#/sectors")
+        expect(self.page.get_by_role("heading", name="Market sectors")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Cross-cutting studies")).to_be_visible()
+        overview = self.page.locator("main").inner_text()
+        self.assertIn("They are research entry points, not market sectors.", overview)
+        self.assertIn("Their measures are not directly rankable against one another.", overview)
+        for link_name, route, heading in expected_entries:
+            with self.subTest(route=route):
+                self.page.goto(self.base_url + "#/sectors")
+                self.page.get_by_role("link", name=link_name).click()
+                self.page.wait_for_url(f"**#/studies/{route}")
+                expect(self.page.get_by_role("heading", name=heading)).to_be_visible()
+                expect(self.page.get_by_role("heading", name="Study data unavailable")).to_be_visible()
+        self.page.goto(self.base_url + "#/sectors")
+        expect(self.page.get_by_role("heading", name="Cross-cutting studies")).to_be_visible()
+        overview_text = self.page.locator("main").inner_text()
+        self.assertEqual(overview_text.count("Evidence: not evaluated."), 3)
+        self.assertIn("no authorized study dataset is loaded. No calibration result is claimed.", overview_text)
+        self.assertIn("no verified matched pair or authorized quotes are loaded.", overview_text)
+        self.assertIn("no synchronized, licensed quotes are loaded.", overview_text)
+        self.assertNotRegex(overview_text, r"(?:finding|result)\s*[:=]\s*0")
+        self.assertEqual(self.external_requests, [])
+
     def test_cross_cutting_study_paths_and_contextual_return_links(self) -> None:
         self.page.goto(self.base_url)
         self.page.get_by_role("link", name="Browse cross-cutting studies").click()
