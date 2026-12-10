@@ -42,11 +42,15 @@ normalized write needs a non-expired approved retention date, and a manifest
 cannot extend beyond that date. Current fixtures use synthetic records only.
 The deterministic multi-family time-series fixture is in
 [`fixtures/`](fixtures/); regenerate it from the repository root with
-`python3 -m weather.research.generate_synthetic_fixture`. Its rows identify
-themselves as `synthetic_fixture` and make no source-approval or empirical
-claim. It is separate from the permission-gated normalizer so synthetic data
-cannot masquerade as approved real-source records. Unit-level Parquet fixtures
-are also read back with PyArrow and DuckDB for portability checks.
+`python3 -m weather.research.generate_synthetic_fixture`. It covers daily 2024
+and 2025 events across ten named US city cohorts and four weather families.
+City-specific values are stylized scenarios, not observed weather or climate
+normals. Its rows use `fixture_status=synthetic` and
+`source_use_status=synthetic_fixture` and make no source-approval or empirical
+claim. It is separate from the permission-gated
+normalizer so synthetic data cannot masquerade as approved real-source
+records. Unit-level Parquet fixtures are also read back with PyArrow and DuckDB
+for portability checks.
 
 ## Forecast alignment
 
