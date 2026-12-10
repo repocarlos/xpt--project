@@ -1,6 +1,6 @@
 # Prediction-market analytics dashboard: information architecture
 
-**Status:** proposed MVP structure; product-lead review pending.
+**Status:** updated to the product lead's three-tab MVP direction on 2026-12-10.
 **Audience:** retail investors who want to understand what prediction markets are pricing and how to interpret the evidence.
 
 ## Reader questions
@@ -11,43 +11,35 @@
 4. What independent evidence or model is being compared with the market?
 5. How strong is the evidence, what is uncertain, and what does this study not establish?
 
-## Hierarchy and navigation
+## Landing page and navigation
 
 ```text
-Home / Study catalog
-└── Sector overview
-    └── Named study (clearly scoped pilot)
-        └── Contract example or market detail (optional)
-            └── Methods, sources, and reproducibility details
+Landing page
+├── Weather tab
+├── Polymarket vs Kalshi tab
+└── Options tab
 ```
 
-The home page lists sectors and available studies; it does not rank sectors by an unsupported common performance score. A sector overview explains the sector's contract conventions and links to one or more studies. A study is the unit of research, and a contract example is an illustration within its stated sample. Do not present one study or contract as representative of every market in a sector.
+The landing page gives a short explanation of the platform and direct navigation to the three independent studies. The tabs are research views, not an exhaustive catalog of markets or a ranking by a common performance score. Weather is a sector study; Polymarket vs Kalshi is a cross-venue comparison; Options is a selected SPY feasibility study.
 
 ## MVP navigation labels and study scope
 
-| Navigation label | First-release entry | Scope label shown in UI |
+| Navigation tab | First-release entry | Scope label shown in UI |
 |---|---|---|
 | **Weather** | Daily temperature-bucket markets and the weather probability comparison | “Pilot study: selected daily temperature markets, stations, and dates.” |
-| **Cross-venue** | Polymarket–Kalshi matched-contract comparison | “Pilot study: selected pairs with reviewed settlement equivalence.” This is a cross-cutting study, not a market sector. |
-| **Options** | Prediction-market threshold estimates compared with listed-options evidence | “Feasibility pilot: selected underlying, threshold, expiry, and option quotes.” This study is not a general options-market survey. |
+| **Polymarket vs Kalshi** | Matched-contract comparison | “Pilot study: selected pairs with reviewed settlement equivalence.” This is a cross-cutting study, not a market sector. |
+| **Options** | Exploratory SPY daily terminal-threshold smoothing diagnostics | “Exploratory diagnostic: one daily expiry slice at a time; not a matched listed-IV comparison.” |
 
 The data sources and rights for all market tabs remain subject to approval. A navigation entry must not imply that a source is live or authorized when the study uses a frozen, synthetic, or unavailable dataset.
 
 ## Page content by level
 
-### Home / study catalog
+### Landing page
 
 - Describe the platform's purpose in plain language.
-- List sectors and the studies currently available in each.
-- Show study status (for example, feasibility, descriptive, out-of-sample evaluated, or validated) using the shared evidence registry.
-- Show last update and whether the entry is a live view, frozen analysis, or illustrative example.
-
-### Sector overview
-
-- Explain the sector and its common market/resolution conventions in plain language.
-- State what the sector page includes and what it does not cover.
-- Link to each study with its question, sample, period, evidence status, and update time.
-- Surface sector-specific cautions, such as station/observation rules for weather or quote conventions for financial contracts.
+- Link directly to each of the three study tabs.
+- Show each study's status and whether it is a frozen analysis, local educational example, or unavailable.
+- Explain that the studies use different evidence and should not be combined into a common score.
 
 ### Study page
 
@@ -61,13 +53,12 @@ The data sources and rights for all market tabs remain subject to approval. A na
 
 Only include when it makes the study easier to understand. State venue, exact market/event identifier, outcome orientation, settlement rule and source, relevant timestamp/timezone, displayed price basis, and liquidity/freshness context. Show raw fields only when the relevant rights permit display.
 
-## Open product decisions
+## Product decisions and remaining scope
 
-- **Sector taxonomy:** keep Cross-venue as a study collection or file studies only under their underlying sectors? Proposed MVP: a separate Cross-venue study entry, explicitly tagged with participating sectors.
-- **Options placement:** create an “Options” sector or treat options as a cross-cutting benchmark study? Product lead to decide; either way, label the current study as a selected feasibility pilot.
-- **Market detail:** decide whether a study page needs individual contract pages or whether contract examples remain embedded in each study.
-- **Scope of price display:** decide whether the MVP presents current market prices or frozen study snapshots. Rights, data freshness, and the lack of a collector currently favor frozen, timestamped study snapshots.
+- **Market detail:** individual contract pages are not in the three-tab MVP; keep contract examples inside each study unless the catalog grows.
+- **Options display:** use the exploratory daily SPY price curve, smoothing sensitivity, candidate IV diagnostics, and explicit data-quality limitations. Keep listed-IV context separate; do not show a direct IV gap without a matched benchmark.
+- **Scope of price display:** the current options view is a frozen local historical analysis, not live quotes. Weather and cross-venue remain placeholders until their reviewed handoffs are integrated.
 
 ## Review
 
-This is a product structure, not a claim that the research is validated. Adele should confirm the reader questions, hierarchy, and sector taxonomy; Carlos and Alay should confirm the Weather, Cross-venue, and Options labels match their study scopes.
+This is a product structure, not a claim that the research is validated. The dashboard has three study tabs; each must show its own scope, evidence level, provenance, and limitations.

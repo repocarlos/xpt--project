@@ -4,24 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f7fa">
-    <title>Prediction Markets, Explained</title>
+    <meta name="description" content="An educational dashboard for interpreting prediction-market research.">
+    <title>Prediction Markets Research Dashboard</title>
     <link rel="stylesheet" href="./styles.css">
+    <script src="./options-data.js" defer></script>
     <script src="./visualizations.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="#/" aria-label="Prediction Markets, Explained home">Prediction Markets, Explained</a>
-      <nav aria-label="Main navigation">
-        <a href="#/">Home</a>
-        <a href="#/sectors">Sectors</a>
-        <a href="#/collections/research">Cross-cutting studies</a>
+      <a class="brand" href="#/" aria-label="Prediction Markets Research Dashboard home">PM Research</a>
+      <nav class="study-tabs" aria-label="Study tabs">
+        <a href="#/studies/weather">Weather</a>
+        <a href="#/studies/cross-venue">Polymarket vs Kalshi</a>
+        <a href="#/studies/options">Options</a>
       </nav>
     </header>
-    <div class="prototype-notice" role="status">
-      <strong>Prototype · no market data loaded.</strong>
-      Study content and source-use permissions are still under review.
+    <div class="prototype-notice" role="note">
+      <strong>Local educational prototype.</strong>
+      The Options tab uses a historical research bundle when present; it does not show live quotes or investment advice.
     </div>
     <main id="main" tabindex="-1" aria-live="polite"></main>
     <footer>

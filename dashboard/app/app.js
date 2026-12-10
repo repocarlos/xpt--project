@@ -1,52 +1,29 @@
 const studies = {
   weather: {
-    type: "weather_probability_comparison",
-    title: "Daily temperature pilot",
-    sector: "Weather",
-    parentTitle: "Weather markets",
-    parentHref: "#/sectors/weather",
-    scope: "Pilot · selected daily temperature markets",
-    question: "How do selected daily high-temperature market prices compare with forecast probabilities?",
-    resolution: "Contract questions, station, settlement source, local date, and rule version will appear here after review.",
-    analysis: "Market quotes and forecast vintages will be shown as separate series with their own timestamps.",
-    chart: "Weather comparison chart unavailable",
-    gap: "No authorized study dataset is loaded. No calibration result is claimed.",
-    domainTitle: "Weather study module",
-    domainDetail: "Weather market prices and forecast probabilities will be displayed as separate observations after source and study review.",
+    label: "Weather",
+    title: "Weather markets",
+    status: "Research tab · data not connected",
+    summary: "Explore how selected weather-market prices compare with forecast probabilities, with station and settlement rules made clear.",
+    detail: "The weather pilot focuses on selected daily temperature buckets. It will show forecast and market observations separately, with their source, time, and calibration limitations.",
   },
   "cross-venue": {
-    type: "cross_venue_discrepancy",
-    title: "Polymarket–Kalshi comparison",
-    sector: "Cross-cutting studies",
-    parentTitle: "Cross-cutting studies",
-    parentHref: "#/collections/research",
-    scope: "Pilot · selected matched contracts",
-    question: "Do reviewed equivalent contracts show synchronized price differences?",
-    resolution: "Matched outcomes, payout rules, settlement sources, and rule versions will appear here after review.",
-    analysis: "Each venue's bid, ask, midpoint basis, timestamp, and spread will be displayed separately.",
-    chart: "Matched quote chart unavailable",
-    gap: "No matched pairs or authorized quotes are loaded. A price difference is not a validated opportunity.",
-    domainTitle: "Cross-venue study module",
-    domainDetail: "Matched quotes, settlement equivalence, spread, and timestamp alignment will be shown together after the pair set is reviewed.",
+    label: "Polymarket vs Kalshi",
+    title: "Cross-venue comparison",
+    status: "Research tab · matched set in progress",
+    summary: "Compare prices only for contracts with aligned outcomes, settlement rules, and observation times.",
+    detail: "The cross-venue study will distinguish descriptive midpoint gaps from executable prices and validated findings. No matched quote series is connected to this prototype.",
   },
   options: {
-    type: "prediction_market_options_surface",
-    title: "Prediction-market options feasibility",
-    sector: "Cross-cutting studies",
-    parentTitle: "Cross-cutting studies",
-    parentHref: "#/collections/research",
-    scope: "Feasibility pilot · selected threshold and expiry",
-    question: "Can a prediction-market threshold curve be compared with a matched listed-options benchmark?",
-    resolution: "Underlying reference, threshold, expiry, and settlement convention will appear here after review.",
-    analysis: "Risk-neutral quantities and Black–Scholes-equivalent volatility will be labeled as model-derived estimates.",
-    chart: "Threshold and volatility comparison unavailable",
-    gap: "No synchronized, licensed quotes are loaded. A model estimate is not a real-world event probability.",
-    domainTitle: "Options study module",
-    domainDetail: "Threshold bounds and any Black–Scholes-equivalent quantities will be labeled as model-derived and kept separate from listed option quotes.",
+    label: "Options",
+    title: "SPY daily threshold study",
+    status: "Exploratory historical analysis",
+    summary: "See how daily SPY close-above prediction-market prices change across strikes, and how smoothing choices affect model-derived volatility diagnostics.",
+    detail: "Each view is one date and one near-expiry slice. These curves are exploratory transformations of historical prediction-market prices, not listed-option quotes or a validated volatility surface.",
   },
 };
 
 const app = document.querySelector("#main");
+const optionData = window.OptionsStudyData || null;
 const evidenceLabels = {
   descriptive: "Descriptive",
   model_estimate: "Model estimate",
@@ -55,97 +32,6 @@ const evidenceLabels = {
   candidate_discrepancy: "Candidate discrepancy",
   executable_opportunity: "Executable opportunity",
 };
-const home = `
-  <section class="hero" aria-labelledby="page-title">
-    <p class="eyebrow">Research overview</p>
-    <h1 id="page-title">Understand what prediction markets are pricing</h1>
-    <p class="lede">Explore research by market sector, then open the studies that explain the evidence and its limits.</p>
-    <p class="status-line"><strong>Current data:</strong> unavailable. Source-use review and data capture are pending.</p>
-  </section>
-  <section aria-labelledby="sectors-title">
-    <h2 id="sectors-title">Sectors</h2>
-    <div class="card-grid">
-      <article class="study-card">
-        <span class="scope-tag">Sector · pilot study available</span>
-        <h2>Weather</h2>
-        <p>Explore research on selected daily temperature markets and forecast comparisons.</p>
-        <a class="button-link" href="#/sectors/weather">Open Weather sector</a>
-      </article>
-    </div>
-  </section>
-  <section aria-labelledby="collection-title">
-    <h2 id="collection-title">Research across sectors</h2>
-    <p>Some analyses compare venues or use another market as a benchmark. They are grouped separately from market sectors.</p>
-    <a class="button-link" href="#/collections/research">Browse cross-cutting studies</a>
-  </section>
-  <section class="panel" aria-labelledby="interpret-title">
-    <h2 id="interpret-title">How to read a study</h2>
-    <p>Market observations, external estimates, validated findings, and candidate differences are separate evidence types. This shell contains no market observations.</p>
-  </section>`;
-
-function sectorIndexPage() {
-  return `
-    <p class="eyebrow"><a href="#/">Home</a> / Sectors</p>
-    <section class="hero" aria-labelledby="page-title">
-      <span class="scope-tag">Sector directory</span>
-      <h1 id="page-title">Explore sectors</h1>
-      <p class="lede">Browse the sectors with research available in this prototype. Each study covers only its stated sample.</p>
-    </section>
-    <div class="card-grid">
-      <article class="study-card">
-        <span class="scope-tag">Pilot · selected markets and dates</span>
-        <h2>Weather</h2>
-        <p>Weather contracts can depend on a named station, local date, measurement window, and exact bucket boundaries.</p>
-        <a class="button-link" href="#/sectors/weather">Open Weather sector</a>
-      </article>
-    </div>`;
-}
-
-function researchCollectionPage() {
-  const studyIds = ["cross-venue", "options"];
-  return `
-    <p class="eyebrow"><a href="#/">Home</a> / Research across sectors</p>
-    <section class="hero" aria-labelledby="page-title">
-      <span class="scope-tag">Cross-cutting research collection</span>
-      <h1 id="page-title">Studies across sectors</h1>
-      <p class="lede">These pilots compare venues or use another market as a benchmark. This collection is not a market sector.</p>
-      <p class="status-line"><strong>Current data:</strong> unavailable while source-use review and data capture are pending.</p>
-    </section>
-    <div class="card-grid">
-      ${studyIds.map((id) => {
-        const study = studies[id];
-        return `
-          <article class="study-card">
-            <span class="scope-tag">${study.scope}</span>
-            <h2>${study.title}</h2>
-            <p>${study.question}</p>
-            <p class="status-line">Evidence: not evaluated in this shell</p>
-            <a class="button-link" href="#/studies/${id}">Open study</a>
-          </article>`;
-      }).join("")}
-    </div>`;
-}
-
-function sectorPage() {
-  return `
-    <p class="eyebrow"><a href="#/">Home</a> / Weather</p>
-    <section class="hero" aria-labelledby="page-title">
-      <span class="scope-tag">Sector overview</span>
-      <h1 id="page-title">Weather markets</h1>
-      <p class="lede">Weather contracts may depend on a named station, local date, measurement window, and precise bucket boundaries.</p>
-      <p class="status-line"><strong>Data state:</strong> unavailable while source-use review is pending.</p>
-    </section>
-    <section class="panel" aria-labelledby="rules-title">
-      <h2 id="rules-title">What weather contracts resolve on</h2>
-      <p>Read the contract's exact resolution source and rule version. A nearby station or a general weather report is not automatically the settlement source.</p>
-    </section>
-    <section class="study-card" aria-labelledby="weather-study-title">
-      <span class="scope-tag">Pilot · selected markets and dates</span>
-      <h2 id="weather-study-title">Daily temperature pilot</h2>
-      <p>${studies.weather.question}</p>
-      <a class="button-link" href="#/studies/weather">Open the study</a>
-    </section>`;
-}
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -153,203 +39,311 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function optionalValue(value, fallback = "Not supplied") {
-  return value === null || value === undefined || value === "" ? fallback : escapeHtml(value);
+function fmtPercent(value, digits = 1) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) return "Unavailable";
+  return `${(Number(value) * 100).toFixed(digits)}%`;
 }
 
-function renderStringList(items, emptyMessage) {
-  if (!Array.isArray(items) || items.length === 0) return `<p>${escapeHtml(emptyMessage)}</p>`;
-  return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+function fmtPrice(value) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) return "—";
+  return `${(Number(value) * 100).toFixed(1)}¢`;
 }
 
-function renderMetrics(metrics) {
-  if (!Array.isArray(metrics) || metrics.length === 0) {
-    return `<p>No metrics are supplied. An absent metric is not a zero result.</p>`;
-  }
-  return `<div class="table-scroll"><table><thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Definition</th></tr></thead><tbody>${metrics.map((metric) => `
-    <tr><th scope="row">${optionalValue(metric.name)}</th><td>${optionalValue(metric.value, "Not reported")} ${optionalValue(metric.unit, "")}</td><td>${optionalValue(metric.definition)}</td></tr>`).join("")}</tbody></table></div>`;
+function fmtNumber(value, digits = 2) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) return "—";
+  return Number(value).toFixed(digits);
 }
 
-function renderSourceList(sources) {
-  if (!Array.isArray(sources) || sources.length === 0) {
-    return `<p>No source records are available. Source use remains unavailable until rights and provenance are reviewed.</p>`;
-  }
-  return `<ul>${sources.map((source) => {
-    const name = escapeHtml(source.name || "Unnamed source");
-    const uri = typeof source.uri === "string" && /^https:\/\//i.test(source.uri) ? source.uri : null;
-    const label = uri ? `<a href="${escapeHtml(uri)}" rel="noreferrer">${name}</a>` : name;
-    return `<li>${label} · Role: ${optionalValue(source.role)} · Accessed: ${optionalValue(source.accessed_at)} · Usage terms: ${optionalValue(source.usage_terms)}</li>`;
-  }).join("")}</ul>`;
-}
-
-function studyRecordView(study) {
-  return {
-    study_type: study.type,
-    title: study.title,
-    research_question: study.question,
-    example_notice: null,
-    contract_scope: { description: study.resolution, markets: [] },
-    data_coverage: {
-      start: null,
-      end: null,
-      sample_count: null,
-      coverage_summary: "No authorized dataset or coverage audit is loaded.",
-      known_gaps: [study.gap],
-    },
-    method: { summary: study.analysis, benchmark: null, analysis_version: null, evaluation_split: null },
-    findings: { summary: "No study finding is published from this unavailable input set.", metrics: [] },
-    uncertainty: { summary: "Uncertainty has not been quantified for this prototype.", items: [] },
-    limitations: [study.gap, "This page does not establish a trading opportunity."],
-    evidence_status: null,
-    updated_at: null,
-    sources: [],
-    reproducibility: {},
-    domain: { title: study.domainTitle, detail: study.domainDetail, chart: study.chart },
-  };
-}
-
-function studyPage(id) {
-  const study = studies[id];
-  if (!study) return `<section class="state-panel"><h1>Study not found</h1><p>This study route is not available in the prototype.</p><a href="#/">Return to the catalog</a></section>`;
-
-  const record = studyRecordView(study);
-  const markets = record.contract_scope.markets;
-  const marketContent = markets.length
-    ? `<p>${escapeHtml(record.contract_scope.description)}</p><ul>${markets.map((market) => {
-      const permittedId = market.display_permission === "approved" ? ` · ID: ${optionalValue(market.market_id)}` : " · ID: withheld until display permission is confirmed";
-      const effective = [market.valid_from, market.valid_to].some(Boolean)
-        ? ` · Effective: ${optionalValue(market.valid_from)} to ${optionalValue(market.valid_to)}`
-        : "";
-      return `<li><strong>${optionalValue(market.venue)}:</strong> ${optionalValue(market.question)}${permittedId} · Resolution source: ${optionalValue(market.resolution_source)} · Rule: ${optionalValue(market.rule_version)} · Timezone: ${optionalValue(market.timezone)}${effective}</li>`;
-    }).join("")}</ul>`
-    : `<p>${escapeHtml(study.scope)}</p><p>${escapeHtml(record.contract_scope.description)}</p><p>Exact contract identity and settlement rule are not supplied in this prototype.</p>`;
-  const marketDetails = record.data_coverage;
-  const provenance = record.reproducibility;
-  const provenanceEntries = [
-    ["Schema version", provenance.schema_version],
-    ["Repository", provenance.repository_uri],
-    ["Analysis code", provenance.code_path],
-    ["Code commit", provenance.code_commit],
-    ["Data manifest", provenance.data_manifest_uri],
-    ["Settlement rules", provenance.settlement_rules_uri],
-  ].filter(([, value]) => value !== null && value !== undefined && value !== "");
+function homePage() {
+  const cards = Object.entries(studies).map(([id, study]) => `
+    <article class="study-card ${id === "options" ? "study-card-featured" : ""}">
+      <span class="scope-tag">${escapeHtml(id === "options" && !optionData ? "Research view · local bundle not included" : study.status)}</span>
+      <h2>${escapeHtml(study.label)}</h2>
+      <p>${escapeHtml(study.summary)}</p>
+      <a class="button-link" href="#/studies/${id}">Open ${escapeHtml(study.label)}</a>
+    </article>`).join("");
 
   return `
-    <p class="eyebrow"><a href="#/">Home</a> / <a href="${study.parentHref}">${escapeHtml(study.parentTitle)}</a> / ${escapeHtml(record.title)}</p>
-    <section class="hero" aria-labelledby="page-title" data-study-section="summary">
-      <span class="scope-tag">${escapeHtml(study.scope)} · ${escapeHtml(study.type)}</span>
-      <h1 id="page-title">${escapeHtml(record.title)}</h1>
-      <span class="evidence-tag">Evidence: ${escapeHtml(evidenceLabels[record.evidence_status] || "not evaluated")}</span>
-      <p class="lede">${escapeHtml(record.research_question)}</p>
-      ${record.example_notice ? `<p class="status-line">${escapeHtml(record.example_notice)}</p>` : ""}
+    <section class="hero home-hero" aria-labelledby="page-title">
+      <p class="eyebrow">Research dashboard · educational prototype</p>
+      <h1 id="page-title">Make prediction markets easier to interpret</h1>
+      <p class="lede">Choose a study to see what its markets price, what the analysis suggests, and where the evidence stops.</p>
+      <p class="status-line"><strong>Evidence is study-specific.</strong> Observed prices, model estimates, and validated findings are labeled separately.</p>
     </section>
-    <section class="state-panel" role="status" aria-label="Data availability">
-      <h2>Study data unavailable</h2>
-      <p>No market observations or derived values are loaded. Source rights, study inputs, and update times need review.</p>
+    <section class="catalog-section" aria-labelledby="studies-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Three research tabs</p><h2 id="studies-title">Explore a study</h2></div>
+        <p>Each tab covers a defined pilot, not every market in its sector.</p>
+      </div>
+      <div class="card-grid study-grid">${cards}</div>
     </section>
-    <section class="panel" aria-labelledby="resolve-title" data-study-section="contract-scope">
-      <h2 id="resolve-title">Contract scope and settlement</h2>
-      ${marketContent}
-    </section>
-    <section class="panel" aria-labelledby="price-title" data-study-section="market-pricing">
-      <h2 id="price-title">What is the market pricing?</h2>
-      <p>No quote is available. Observed bid, ask, or midpoint values will be labeled separately from model estimates and will include their basis and timestamp.</p>
-    </section>
-    <section class="panel" aria-labelledby="coverage-title" data-study-section="data-coverage">
-      <h2 id="coverage-title">Data period and coverage</h2>
-      <dl class="data-list">
-        <dt>Period start</dt><dd>${optionalValue(marketDetails.start)}</dd>
-        <dt>Period end</dt><dd>${optionalValue(marketDetails.end)}</dd>
-        <dt>Sample count</dt><dd>${optionalValue(marketDetails.sample_count, "Not reported")}</dd>
-        <dt>Coverage summary</dt><dd>${escapeHtml(marketDetails.coverage_summary)}</dd>
-      </dl>
-      <h3>Known gaps</h3>
-      ${renderStringList(marketDetails.known_gaps, "No coverage gaps have been reviewed.")}
-    </section>
-    <section class="panel" aria-labelledby="method-title" data-study-section="method">
-      <h2 id="method-title">Method and benchmark</h2>
-      <p>${escapeHtml(record.method.summary)}</p>
-      <p>Benchmark: ${optionalValue(record.method.benchmark, "Not specified")}</p>
-      <p>Analysis version: ${optionalValue(record.method.analysis_version)}</p>
-      <p>Evaluation split: ${optionalValue(record.method.evaluation_split, "Not reported; no held-out validation is claimed")}</p>
-    </section>
-    <section class="panel" aria-labelledby="domain-title" data-study-section="domain">
-      <h2 id="domain-title">${escapeHtml(record.domain.title)}</h2>
-      <p>${escapeHtml(record.domain.detail)}</p>
-      <div data-visualization-slot="${escapeHtml(id)}"></div>
-    </section>
-    <section class="panel" aria-labelledby="findings-title" data-study-section="findings">
-      <h2 id="findings-title">Findings and measures</h2>
-      <p>${escapeHtml(record.findings.summary)}</p>
-      ${renderMetrics(record.findings.metrics)}
-    </section>
-    <section class="panel" aria-labelledby="uncertainty-title" data-study-section="uncertainty">
-      <h2 id="uncertainty-title">Uncertainty</h2>
-      <p>${escapeHtml(record.uncertainty.summary)}</p>
-      ${renderStringList(record.uncertainty.items, "No itemized uncertainty is supplied.")}
-    </section>
-    <section class="panel" aria-labelledby="limits-title" data-study-section="limitations">
-      <h2 id="limits-title">Limitations</h2>
-      ${renderStringList(record.limitations, "No limitations have been supplied.")}
-    </section>
-    <section class="panel" aria-labelledby="freshness-title" data-study-section="freshness">
-      <h2 id="freshness-title">Update time and freshness</h2>
-      <p>Study updated: ${optionalValue(record.updated_at)}. Market quote time: not available.</p>
-    </section>
-    <section class="panel" aria-labelledby="sources-title" data-study-section="provenance">
-      <h2 id="sources-title">Sources and reproducibility</h2>
-      <h3>Sources</h3>
-      ${renderSourceList(record.sources)}
-      <h3>Reproducibility references</h3>
-      ${provenanceEntries.length ? `<dl class="data-list">${provenanceEntries.map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${optionalValue(value)}</dd>`).join("")}</dl>` : `<p>No code revision, data manifest, or settlement-rule record is linked.</p>`}
+    <section class="panel interpretation-panel" aria-labelledby="reading-title">
+      <h2 id="reading-title">How to read this dashboard</h2>
+      <p>Prediction-market prices are observations about what a contract trades for. They are not automatically unbiased event probabilities. Model outputs depend on assumptions, and a difference from another market is not by itself a trading edge.</p>
     </section>`;
 }
 
-function unavailableRoute(title, description) {
-  return `<section class="state-panel"><h1>${title}</h1><p>${description}</p><a href="#/">Return to the catalog</a></section>`;
+function placeholderPage(id) {
+  const study = studies[id];
+  return `
+    <p class="eyebrow"><a href="#/">Dashboard</a> / ${escapeHtml(study.label)}</p>
+    <section class="hero study-hero" aria-labelledby="page-title">
+      <span class="scope-tag">${escapeHtml(study.status)}</span>
+      <h1 id="page-title">${escapeHtml(study.title)}</h1>
+      <p class="lede">${escapeHtml(study.summary)}</p>
+    </section>
+    <section class="state-panel" role="status">
+      <h2>Study view is not connected yet</h2>
+      <p>${escapeHtml(study.detail)}</p>
+      <p>There are no market observations on this tab. Missing data is unavailable, not zero.</p>
+    </section>
+    <a class="text-link" href="#/">← Back to all three studies</a>`;
 }
 
-function mountStudyVisualizations() {
-  for (const slot of app.querySelectorAll("[data-visualization-slot]")) {
-    const study = studies[slot.dataset.visualizationSlot];
-    if (!study || !window.DashboardComponents) continue;
-    const component = window.DashboardComponents.renderVisualization({
-      title: study.chart,
-      description: study.domainDetail,
-      chartDescription: `${study.chart}; no data loaded`,
-      chartEmptyMessage: "Chart unavailable until approved study data is supplied.",
-      tableEmptyMessage: "No datapoints supplied. Missing observations are unavailable, not zero.",
-      caption: "Study-specific chart; axes and measures depend on this domain's method.",
-      columns: [],
-      rows: [],
-      attribution: null,
-      updatedAt: null,
-      quoteFreshness: null,
-      coverageGaps: [study.gap],
-      uncertainty: "Not quantified until the reviewed study inputs are available.",
-      flags: null,
-    });
-    slot.replaceWith(component);
+function axisLine(x1, y1, x2, y2, className = "chart-axis") {
+  return `<line class="${className}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+}
+
+function curveSvg(points) {
+  const width = 920; const height = 370;
+  const left = 76; const right = 26; const top = 25; const bottom = 62;
+  const plotW = width - left - right; const plotH = height - top - bottom;
+  const strikes = points.map((point) => Number(point.strike));
+  const minStrike = Math.min(...strikes); const maxStrike = Math.max(...strikes);
+  const x = (strike) => left + ((Number(strike) - minStrike) / (maxStrike - minStrike || 1)) * plotW;
+  const y = (price) => top + (1 - Math.max(0, Math.min(1, Number(price)))) * plotH;
+  const yTicks = [0, .2, .4, .6, .8, 1];
+  const xIndices = [...new Set([0, Math.floor((points.length - 1) / 4), Math.floor((points.length - 1) / 2), Math.floor((3 * (points.length - 1)) / 4), points.length - 1])];
+  const grid = yTicks.map((tick) => `
+    ${axisLine(left, y(tick), width - right, y(tick), "chart-grid")}
+    <text class="chart-tick" x="${left - 12}" y="${y(tick) + 4}" text-anchor="end">${Math.round(tick * 100)}%</text>`).join("");
+  const xLabels = xIndices.map((index) => `<text class="chart-tick" x="${x(points[index].strike)}" y="${height - 30}" text-anchor="middle">$${Number(points[index].strike).toFixed(0)}</text>`).join("");
+  const path = (key) => points.map((point, index) => `${index ? "L" : "M"}${x(point.strike).toFixed(1)},${y(point[key]).toFixed(1)}`).join(" ");
+  const dots = points.map((point) => `<circle class="raw-dot" cx="${x(point.strike).toFixed(1)}" cy="${y(point.raw).toFixed(1)}" r="4"><title>Strike $${Number(point.strike).toFixed(0)}: raw historical price ${fmtPrice(point.raw)}</title></circle>`).join("");
+  const lognormal = points.every((point) => Number.isFinite(Number(point.lognormal)))
+    ? `<path class="curve-lognormal" d="${path("lognormal")}"/>` : "";
+
+  return `<svg class="data-chart" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="curve-title curve-desc">
+    <title id="curve-title">SPY daily close-above prices by strike</title>
+    <desc id="curve-desc">Raw historical prediction-market prices, a monotone smoothed curve, and a fitted one-lognormal curve. The vertical axis is YES price in percent and the horizontal axis is strike dollars.</desc>
+    ${grid}${axisLine(left, top, left, top + plotH)}${axisLine(left, top + plotH, width - right, top + plotH)}
+    <path class="curve-smooth" d="${path("smoothed")}"/>${lognormal}${dots}${xLabels}
+    <text class="chart-axis-label" x="${left + plotW / 2}" y="${height - 5}" text-anchor="middle">SPY strike ($)</text>
+    <text class="chart-axis-label" transform="translate(18 ${top + plotH / 2}) rotate(-90)" text-anchor="middle">YES price</text>
+  </svg>`;
+}
+
+function ivSvg(rows) {
+  const width = 920; const height = 330;
+  const left = 76; const right = 26; const top = 24; const bottom = 60;
+  const plotW = width - left - right; const plotH = height - top - bottom;
+  const strikes = rows.map((row) => Number(row.strike));
+  const minStrike = Math.min(...strikes); const maxStrike = Math.max(...strikes);
+  const maxIV = 5;
+  const x = (strike) => left + ((Number(strike) - minStrike) / (maxStrike - minStrike || 1)) * plotW;
+  const y = (iv) => top + (1 - Math.max(0, Math.min(maxIV, Number(iv))) / maxIV) * plotH;
+  const ticks = [0, 1, 2, 3, 4, 5];
+  const grid = ticks.map((tick) => `
+    ${axisLine(left, y(tick), width - right, y(tick), "chart-grid")}
+    <text class="chart-tick" x="${left - 12}" y="${y(tick) + 4}" text-anchor="end">${tick === 5 ? "500%+" : `${tick * 100}%`}</text>`).join("");
+  const xIndices = [...new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])];
+  const xLabels = xIndices.map((index) => `<text class="chart-tick" x="${x(rows[index].strike)}" y="${height - 28}" text-anchor="middle">$${Number(rows[index].strike).toFixed(0)}</text>`).join("");
+  const marks = rows.map((row) => {
+    const iv = row.iv;
+    if (iv === null || iv === undefined || iv === "" || !Number.isFinite(Number(iv))) return "";
+    const clipped = Number(iv) > maxIV;
+    const cx = x(row.strike); const cy = y(iv);
+    const shape = clipped
+      ? `<path class="iv-point iv-clipped" d="M ${cx} ${cy - 7} l 7 12 h -14 z"><title>Strike $${Number(row.strike).toFixed(0)}: above 500%, clipped for display</title></path>`
+      : `<circle class="iv-point" cx="${cx}" cy="${cy}" r="5"><title>Strike $${Number(row.strike).toFixed(0)}: exploratory candidate IV ${fmtPercent(iv)}</title></circle>`;
+    return shape;
+  }).join("");
+  const unavailable = rows.filter((row) => row.iv === null || row.iv === undefined || row.iv === "" || !Number.isFinite(Number(row.iv))).length;
+  return `<svg class="data-chart iv-chart" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="iv-title iv-desc">
+    <title id="iv-title">Exploratory candidate strike volatility</title>
+    <desc id="iv-desc">Black–Scholes-equivalent candidate volatility from integrated smoothed prediction-market prices. ${unavailable} strike values are unavailable for the selected settings. The vertical axis is clipped at 500 percent.</desc>
+    ${grid}${axisLine(left, top, left, top + plotH)}${axisLine(left, top + plotH, width - right, top + plotH)}${marks}${xLabels}
+    <text class="chart-axis-label" x="${left + plotW / 2}" y="${height - 5}" text-anchor="middle">SPY strike ($)</text>
+    <text class="chart-axis-label" transform="translate(18 ${top + plotH / 2}) rotate(-90)" text-anchor="middle">Candidate IV · clipped at 500%</text>
+  </svg>`;
+}
+
+function selectedSession(date) {
+  return optionData && optionData.sessions.find((session) => session.date === date);
+}
+
+function metricCard(label, value, caption, className = "") {
+  return `<article class="metric-card ${className}"><p>${escapeHtml(label)}</p><strong>${escapeHtml(value)}</strong><span>${escapeHtml(caption)}</span></article>`;
+}
+
+function sensitivityTable() {
+  const rows = optionData.lambdaSummary.map((item) => `
+    <tr>
+      <th scope="row">${escapeHtml(item.lambda)}</th>
+      <td>${fmtPercent(item.singleVolMedian)}</td>
+      <td>${fmtPercent(item.candidateIvMedian)}</td>
+      <td>${(Number(item.rmseMedian) * 100).toFixed(1)} pp</td>
+      <td>${Number(item.successCells).toLocaleString()}</td>
+    </tr>`).join("");
+  return `<div class="table-scroll"><table class="sensitivity-table">
+    <caption>Full-sample sensitivity by smoothing strength · medians across dates</caption>
+    <thead><tr><th scope="col">λ</th><th scope="col">One-vol fit</th><th scope="col">Candidate strike IV*</th><th scope="col">Price RMSE</th><th scope="col">Successful strike cells</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div><p class="table-note">*Candidate strike-IV medians use the fitted-lognormal upper-tail assumption. They are not listed IVs. “Successful” counts are inversion outputs, not validation.</p>`;
+}
+
+function optionsPage() {
+  if (!optionData || !Array.isArray(optionData.sessions) || optionData.sessions.length === 0) {
+    return `
+      <p class="eyebrow"><a href="#/">Dashboard</a> / Options</p>
+      <section class="hero study-hero" aria-labelledby="page-title"><span class="scope-tag">Options research</span><h1 id="page-title">SPY daily threshold study</h1><p class="lede">The repository-only app contains no source dataset. Open the separate local educational bundle to view the approved historical sample.</p></section>
+      <section class="state-panel" role="status"><h2>Local study data unavailable</h2><p>No market observations or model estimates are loaded in this build. The tab will not substitute zeros or make a live API request.</p></section>
+      <a class="text-link" href="#/">← Back to all three studies</a>`;
   }
+  const dates = optionData.sessions.map((session) => session.date);
+  const latest = dates[dates.length - 1];
+  return `
+    <p class="eyebrow"><a href="#/">Dashboard</a> / Options</p>
+    <section class="hero options-hero" aria-labelledby="page-title">
+      <span class="scope-tag">Exploratory diagnostic · historical price-only inputs</span>
+      <h1 id="page-title">SPY daily threshold study</h1>
+      <p class="lede">A close-above prediction-market price curve, its smoothing sensitivity, and the candidate volatility outputs produced from that curve.</p>
+      <div class="hero-facts"><span>83 sessions</span><span>11 strikes per session</span><span>One expiry at a time</span></div>
+    </section>
+    <section class="state-panel exploratory-notice" role="note">
+      <strong>Exploratory, not a validated IV surface.</strong>
+      Smoothing strength materially changes candidate volatility. PM history contains price points, not archived bid/ask or depth. No PM-versus-listed-IV gap or trade signal is shown.
+    </section>
+    <section class="panel options-controls" aria-labelledby="controls-title">
+      <div><p class="eyebrow">Choose a slice</p><h2 id="controls-title">Daily view</h2></div>
+      <label>Date
+        <select id="session-select" aria-label="Choose SPY session date">${dates.map((date) => `<option value="${escapeHtml(date)}" ${date === latest ? "selected" : ""}>${escapeHtml(date)}</option>`).join("")}</select>
+      </label>
+      <label>Smoothing λ
+        <select id="lambda-select" aria-label="Choose smoothing strength">
+          ${optionData.lambdas.map((value) => `<option value="${escapeHtml(value)}" ${String(value) === "1.0" ? "selected" : ""}>${escapeHtml(value)}</option>`).join("")}
+        </select>
+      </label>
+      <label>Call-tail assumption
+        <select id="tail-select" aria-label="Choose upper-tail assumption">
+          <option value="fitted_lognormal" selected>Fitted lognormal</option>
+          <option value="zero">Zero beyond observed strikes</option>
+        </select>
+      </label>
+    </section>
+    <div id="options-dashboard" aria-live="polite"></div>
+    <section class="panel rules-panel" aria-labelledby="contract-title">
+      <h2 id="contract-title">What these contracts resolve on</h2>
+      <p>Each selected Polymarket contract pays YES if the Pyth SPY close for that session is strictly above its strike; exact equality resolves NO. The archived points target approximately 15:45 ET. November 27, 2026 is excluded because the exchange closed early, before that target.</p>
+      <p class="status-line">The plotted values are historical PM prices, not bid/ask midpoints. Age is the distance from the requested snapshot time to the selected archived point.</p>
+    </section>
+    <section class="panel listed-context" aria-labelledby="listed-title">
+      <p class="eyebrow">Separate reference · not a matched benchmark</p>
+      <h2 id="listed-title">Listed-options context</h2>
+      <p>A free SPY dataset provides post-close 30-day ATM IV for 73 of 74 overlapping sessions and front-expiry ATM IV for 72. Those summaries are not strike-by-expiry quotes, do not align to the PM snapshot, and the front-expiry measure excludes same-day expiry. They are context only; no ΔIV is calculated.</p>
+      <p class="source-credit">SpyForecast sample: <a href="https://github.com/spyforecast/History-of-options-positioning" rel="noreferrer">dataset</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noreferrer">CC BY-NC-SA 4.0</a> · <a href="https://spyforecast.com/terms.html" rel="noreferrer">terms</a>. This local prototype is temporary and non-public.</p>
+    </section>
+    <details class="panel methods-panel"><summary>Method, source, and limits</summary>
+      <p>The monotone curve minimizes equal-weight probability-price error plus λ times squared second differences, constrained to be non-increasing in strike and between zero and one. λ values are sensitivity cases, not a selected optimum. The one-lognormal fit estimates one volatility per daily expiry; it is not a strike smile.</p>
+      <p>Candidate strike IVs are produced by integrating the smoothed digital curve into synthetic calls and inverting Black–Scholes. The upper-tail assumption affects results. The PM price curve itself estimates the forward; independent spot and carry inputs are unavailable in this sample. Failed, boundary, and below-intrinsic cases remain unavailable.</p>
+      <p>Sources: <a href="https://docs.polymarket.com/market-data/prices-order-books" rel="noreferrer">Polymarket historical price points</a>; <a href="https://pythdata.app/explore/Equity.US.SPY%2FUSD" rel="noreferrer">Pyth SPY close</a> for the contract resolution reference. This local educational sample is for temporary, non-public use only. Do not republish or use the figures as executable quotes, validated volatility, or evidence of mispricing.</p>
+    </details>`;
+}
+
+function sessionResultsHtml(session, lambda) {
+  const points = session.pointsByLambda[lambda] || [];
+  const callRows = (session.callsByLambda[lambda] || {})[session.selectedTail] || [];
+  const daily = session.metricsByLambda[lambda] || {};
+  const statuses = callRows.reduce((counts, row) => {
+    const status = row.status || "unknown";
+    counts[status] = (counts[status] || 0) + 1;
+    return counts;
+  }, {});
+  const statusLabels = Object.entries(statuses).map(([status, count]) => `${status.replaceAll("_", " ")}: ${count}`).join(" · ") || "No inversion statuses supplied";
+  const ageValues = session.pointDetails.map((point) => Number(point.ageSeconds)).filter(Number.isFinite);
+  const ageMedian = ageValues.length ? [...ageValues].sort((a, b) => a - b)[Math.floor(ageValues.length / 2)] : null;
+  const saturated = session.pointDetails.filter((point) => point.saturated).length;
+  const upward = points.slice(1).reduce((count, point, index) => count + (Number(point.raw) > Number(points[index].raw) ? 1 : 0), 0);
+  const maxAdjustment = points.reduce((max, point) => Math.max(max, Math.abs(Number(point.smoothed) - Number(point.raw))), 0);
+  const ivRows = callRows.map((row) => ({...row, iv: row.candidateIv}));
+  const ivTable = callRows.map((row) => `
+    <tr><th scope="row">$${Number(row.strike).toFixed(0)}</th><td>${fmtPrice(row.raw)}</td><td>${fmtPercent(row.candidateIv)}</td><td><span class="result-status ${row.status === "ok" ? "status-ok" : "status-unavailable"}">${escapeHtml((row.status || "unknown").replaceAll("_", " "))}</span></td></tr>`).join("");
+  return `
+    <section class="metric-grid" aria-label="Selected session diagnostics">
+      ${metricCard("Raw upward steps", String(upward), "A close-above curve should not rise with strike.", upward ? "metric-warning" : "")}
+      ${metricCard("Median point age", ageMedian === null ? "Unavailable" : `${Math.round(ageMedian)} sec`, "Price point age from the snapshot target.")}
+      ${metricCard("Largest smoothing move", `${(maxAdjustment * 100).toFixed(1)} pp`, `λ = ${lambda}; no optimum is selected.`)}
+      ${metricCard("Saturated prices", `${saturated} / ${session.pointDetails.length}`, "Raw values at or near a probability boundary.")}
+    </section>
+    <section class="panel chart-panel" aria-labelledby="price-curve-title">
+      <div class="section-heading"><div><p class="eyebrow">Observed price + fitted curves</p><h2 id="price-curve-title">YES price by SPY strike</h2></div><span class="evidence-tag">Model estimate</span></div>
+      <div class="chart-legend"><span><i class="legend-dot"></i>Historical PM price</span><span><i class="legend-line legend-smooth"></i>Monotone smoothed</span><span><i class="legend-line legend-fit"></i>One-lognormal fit</span></div>
+      ${curveSvg(points)}
+      <p class="chart-caption">Observed historical price points and two fits for ${escapeHtml(session.date)}. One-lognormal fit: ${fmtPercent(daily.singleVol)}; median curve RMSE: ${((Number(daily.rmse) || 0) * 100).toFixed(1)} pp. Neither curve is a calibrated probability forecast.</p>
+    </section>
+    <section class="panel chart-panel" aria-labelledby="iv-curve-title">
+      <div class="section-heading"><div><p class="eyebrow">Derived diagnostic</p><h2 id="iv-curve-title">Candidate strike IV</h2></div><span class="evidence-tag">Exploratory</span></div>
+      <p>Candidate BS-equivalent IV from synthetic calls. Values above 500% are clipped in the chart; unavailable inversions are omitted from the plot and shown with their status in the table.</p>
+      ${ivSvg(ivRows)}
+      <p class="chart-caption">Tail assumption: ${session.selectedTail === "zero" ? "zero beyond observed strikes" : "fitted lognormal"}. ${escapeHtml(statusLabels)}.</p>
+      <div class="table-scroll"><table>
+        <caption>Selected-date strike diagnostics</caption>
+        <thead><tr><th scope="col">Strike</th><th scope="col">Raw PM YES</th><th scope="col">Candidate IV</th><th scope="col">Inversion status</th></tr></thead>
+        <tbody>${ivTable}</tbody>
+      </table></div>
+    </section>
+    <section class="panel sensitivity-panel" aria-labelledby="sensitivity-title">
+      <p class="eyebrow">Do not select a curve by appearance</p>
+      <h2 id="sensitivity-title">Full-sample smoothing sensitivity</h2>
+      <p>As λ increases the curve is smoother, but fit error rises and implied volatility shifts substantially. The selected λ above is one scenario, not a validated setting.</p>
+      ${sensitivityTable()}
+    </section>
+    <section class="panel session-data-panel" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">Selected slice coverage</h2>
+      <dl class="data-list">
+        <dt>Session date</dt><dd>${escapeHtml(session.date)}</dd>
+        <dt>Threshold count</dt><dd>${points.length}</dd>
+        <dt>Strike range</dt><dd>$${Number(points[0].strike).toFixed(0)}–$${Number(points[points.length - 1].strike).toFixed(0)}</dd>
+        <dt>Successful IV cells</dt><dd>${callRows.filter((row) => row.status === "ok").length} of ${callRows.length}</dd>
+        <dt>Snapshot basis</dt><dd>Archived historical price points; no bid, ask, or depth</dd>
+        <dt>Official pipeline</dt><dd>33,264 PM-IV scenarios remain withheld</dd>
+      </dl>
+    </section>`;
+}
+
+function mountOptionsControls() {
+  if (!optionData) return;
+  const dateControl = document.querySelector("#session-select");
+  const lambdaControl = document.querySelector("#lambda-select");
+  const tailControl = document.querySelector("#tail-select");
+  const output = document.querySelector("#options-dashboard");
+  if (!dateControl || !lambdaControl || !tailControl || !output) return;
+  const update = () => {
+    const session = selectedSession(dateControl.value);
+    if (!session) {
+      output.innerHTML = `<section class="state-panel"><h2>Session unavailable</h2><p>No data is recorded for the selected date.</p></section>`;
+      return;
+    }
+    session.selectedTail = tailControl.value;
+    output.innerHTML = sessionResultsHtml(session, lambdaControl.value);
+  };
+  [dateControl, lambdaControl, tailControl].forEach((control) => control.addEventListener("change", update));
+  update();
 }
 
 function render() {
   const route = window.location.hash || "#/";
-  if (route === "#/") app.innerHTML = home;
-  else if (route === "#/sectors") app.innerHTML = sectorIndexPage();
-  else if (route === "#/sectors/weather") app.innerHTML = sectorPage();
-  else if (route.startsWith("#/sectors/")) app.innerHTML = unavailableRoute("Sector not available", "This sector has no reviewed content in the prototype.");
-  else if (route === "#/collections/research") app.innerHTML = researchCollectionPage();
-  else if (route.startsWith("#/collections/")) app.innerHTML = unavailableRoute("Collection not available", "This research collection is not part of the prototype.");
-  else if (route.startsWith("#/studies/")) app.innerHTML = studyPage(route.slice("#/studies/".length));
-  else app.innerHTML = unavailableRoute("Page not found", "That route is not available in this prototype.");
+  if (route === "#/") app.innerHTML = homePage();
+  else if (route === "#/studies/options") app.innerHTML = optionsPage();
+  else if (route === "#/studies/weather") app.innerHTML = placeholderPage("weather");
+  else if (route === "#/studies/cross-venue") app.innerHTML = placeholderPage("cross-venue");
+  else app.innerHTML = `<section class="state-panel"><h1>Page not found</h1><p>That page is not part of this prototype.</p><a href="#/">Return to the dashboard</a></section>`;
 
-  mountStudyVisualizations();
-
-  for (const link of document.querySelectorAll(".site-header nav a")) {
+  for (const link of document.querySelectorAll(".study-tabs a")) {
     if (link.getAttribute("href") === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  if (route === "#/studies/options") mountOptionsControls();
 }
 
 window.addEventListener("hashchange", render);
