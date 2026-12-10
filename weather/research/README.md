@@ -118,6 +118,24 @@ can include a one-unit hypothetical settlement payoff, but always set
 `live_execution` to false; candles and midpoint quotes cannot produce a paper
 candidate.
 
+## End-to-end synthetic demonstration
+
+`synthetic_demo.py` builds a deterministic fixture for daily temperature,
+precipitation threshold, and tropical-cyclone landfall event families. It runs
+the mapping, time-alignment, normalization/Parquet, coverage, comparison,
+chronological calibration, paper-screen, and handoff helpers. Generate outputs
+outside the repository with:
+
+```sh
+python3 -m weather.research.synthetic_demo --output /tmp/weather-synthetic-demo
+```
+
+Every event, quote, forecast, outcome, approval token, and reviewer reference in
+this demo is fictitious. Fixture approval tokens only exercise software gates;
+they are not provider permission or real reviewer sign-off. The real cohort
+register and real-data gate remain pending, and the synthetic report cannot be
+used as evidence of source coverage, forecast skill, or a market opportunity.
+
 Run the package's synthetic checks with:
 
 ```sh
