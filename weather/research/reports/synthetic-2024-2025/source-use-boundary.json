@@ -1,0 +1,19 @@
+{
+  "external_sources_used": [],
+  "fixture_source": "repository-generated offline fixture; no external data provider",
+  "fixture_status": "synthetic",
+  "limitations": [
+    "Synthetic fixture use does not authorize any provider source.",
+    "Retail-facing production display of actual data remains outside this fixture-only scope."
+  ],
+  "live_source_collection_allowed": false,
+  "raw_provider_rows_inspected": false,
+  "real_source_status": "blocked_pending_source_specific_terms_and_authorized_review",
+  "second_human_reviewer": "not_applicable_to_synthetic_fixture; required before real raw-source inspection",
+  "source_approval_claimed": false,
+  "synthetic_uses": [
+    "pipeline/schema testing",
+    "synthetic analytical demonstrations",
+    "internal dashboard preview"
+  ]
+}

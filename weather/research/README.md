@@ -180,3 +180,9 @@ Run the package's synthetic checks with:
 ```sh
 python3 -m unittest discover -s weather/research/tests -p 'test_*.py'
 ```
+
+## Full synthetic study rehearsal (calendar 2024–2025)
+
+Run `python3 -m weather.research.full_synthetic_study --output weather/research/reports/synthetic-2024-2025` to regenerate the complete synthetic rehearsal. It verifies the fixture manifest/checksum; exports a 40-row candidate register and provisional settlement map; validates cohort, mapping, forecast-alignment and coverage gates; creates cohort/year/model baseline and chronological holdout calibration summaries; runs paper-screen rejection controls; validates storage; and emits a static synthetic dashboard preview plus a machine-readable report.
+
+The accompanying `cohort-selection-validation.json`, `settlement-validation.json`, `coverage-helper-validation.json`, and `source-use-boundary.json` explicitly keep the generated cohorts pending, prevent outcome joins on unverified mappings, mark external source coverage blocked, and record that no external source or raw market rows were used. The fixture contains generated 2024–2025 records only. Its calibration and quote fields are designed for pipeline testing and cannot support claims about forecast skill or market opportunities.

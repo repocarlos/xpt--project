@@ -12,6 +12,115 @@
     "mean_holdout_events_per_group": 142.0
   },
   "claim_status": "synthetic",
+  "cohort_selection_validation": {
+    "cohort_count": 40,
+    "errors": [],
+    "fixture_selection_status": "candidate_register_valid",
+    "real_cohort_selection_decision": "pending",
+    "selected_real_cohorts": 0
+  },
+  "coverage_helper_validation": {
+    "family_count": 4,
+    "helper_reports": [
+      {
+        "backfill_summary_count": 0,
+        "coverage_end": "2025-12-31",
+        "coverage_fraction": 1.0,
+        "coverage_start": "2024-01-01",
+        "data_tier": "synthetic_fixture_rows",
+        "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+        "estimated_bytes": null,
+        "evidence_refs": [
+          "synthetic://weather/fixture-manifest"
+        ],
+        "expected_count": 87720,
+        "family": "precipitation",
+        "family_readiness": "not_assessed",
+        "forecast_vintage_count": 84920,
+        "missing_count": 0,
+        "observed_count": 87720,
+        "outcome_count": 7310,
+        "prospective_summary_count": 0,
+        "quote_count": 28980,
+        "retention_days": null,
+        "status": "blocked_on_rights",
+        "summary_count": 1
+      },
+      {
+        "backfill_summary_count": 0,
+        "coverage_end": "2025-12-31",
+        "coverage_fraction": 1.0,
+        "coverage_start": "2024-01-01",
+        "data_tier": "synthetic_fixture_rows",
+        "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+        "estimated_bytes": null,
+        "evidence_refs": [
+          "synthetic://weather/fixture-manifest"
+        ],
+        "expected_count": 87720,
+        "family": "snowfall",
+        "family_readiness": "not_assessed",
+        "forecast_vintage_count": 84920,
+        "missing_count": 0,
+        "observed_count": 87720,
+        "outcome_count": 7310,
+        "prospective_summary_count": 0,
+        "quote_count": 28980,
+        "retention_days": null,
+        "status": "blocked_on_rights",
+        "summary_count": 1
+      },
+      {
+        "backfill_summary_count": 0,
+        "coverage_end": "2025-12-31",
+        "coverage_fraction": 1.0,
+        "coverage_start": "2024-01-01",
+        "data_tier": "synthetic_fixture_rows",
+        "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+        "estimated_bytes": null,
+        "evidence_refs": [
+          "synthetic://weather/fixture-manifest"
+        ],
+        "expected_count": 87720,
+        "family": "temperature",
+        "family_readiness": "not_assessed",
+        "forecast_vintage_count": 84920,
+        "missing_count": 0,
+        "observed_count": 87720,
+        "outcome_count": 7310,
+        "prospective_summary_count": 0,
+        "quote_count": 28980,
+        "retention_days": null,
+        "status": "blocked_on_rights",
+        "summary_count": 1
+      },
+      {
+        "backfill_summary_count": 0,
+        "coverage_end": "2025-12-31",
+        "coverage_fraction": 1.0,
+        "coverage_start": "2024-01-01",
+        "data_tier": "synthetic_fixture_rows",
+        "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+        "estimated_bytes": null,
+        "evidence_refs": [
+          "synthetic://weather/fixture-manifest"
+        ],
+        "expected_count": 87720,
+        "family": "wind",
+        "family_readiness": "not_assessed",
+        "forecast_vintage_count": 84920,
+        "missing_count": 0,
+        "observed_count": 87720,
+        "outcome_count": 7310,
+        "prospective_summary_count": 0,
+        "quote_count": 28980,
+        "retention_days": null,
+        "status": "blocked_on_rights",
+        "summary_count": 1
+      }
+    ],
+    "interpretation": "counts describe fixture completeness only; blocked_on_rights is retained for all real-source use"
+  },
   "evidence_class": "synthetic_fixture",
   "fixture": {
     "city_count": 10,
@@ -145,11 +254,15 @@
     "baselines": "baseline-by-cohort-model-lead-year.csv",
     "calibration": "calibration-holdout-by-cohort-model-lead.csv",
     "cohort_register": "cohort-register.csv",
+    "cohort_selection_validation": "cohort-selection-validation.json",
     "coverage_by_cohort": "coverage-by-cohort.csv",
     "coverage_by_year": "coverage-by-year.csv",
+    "coverage_helper_validation": "coverage-helper-validation.json",
     "forecast_alignment": "forecast-alignment-by-cohort-model.csv",
     "paper_screen": "paper-screen-examples.csv",
     "settlement_mappings": "settlement-mappings.csv",
+    "settlement_validation": "settlement-validation.json",
+    "source_use_boundary": "source-use-boundary.json",
     "storage_validation": "storage-validation.json"
   },
   "paper_screen": {
@@ -178,6 +291,32 @@
       "spread_outside_policy": 120
     },
     "sample_count": 480
+  },
+  "settlement_validation": {
+    "errors": [],
+    "fixture_mapping_count": 40,
+    "mapping_metadata_valid": true,
+    "outcome_join_eligible_count": 0,
+    "real_mapping_status": "not_verified"
+  },
+  "source_use_boundary": {
+    "external_sources_used": [],
+    "fixture_source": "repository-generated offline fixture; no external data provider",
+    "fixture_status": "synthetic",
+    "limitations": [
+      "Synthetic fixture use does not authorize any provider source.",
+      "Retail-facing production display of actual data remains outside this fixture-only scope."
+    ],
+    "live_source_collection_allowed": false,
+    "raw_provider_rows_inspected": false,
+    "real_source_status": "blocked_pending_source_specific_terms_and_authorized_review",
+    "second_human_reviewer": "not_applicable_to_synthetic_fixture; required before real raw-source inspection",
+    "source_approval_claimed": false,
+    "synthetic_uses": [
+      "pipeline/schema testing",
+      "synthetic analytical demonstrations",
+      "internal dashboard preview"
+    ]
   },
   "synthetic_only_notice": "SYNTHETIC ONLY \u2014 generated values, quotes, forecasts, outcomes, rules, and cohorts. Not observed weather, venue data, source coverage, calibrated skill, or a tradeable signal.",
   "title": "Weather full fixture study report \u2014 synthetic only"

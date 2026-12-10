@@ -34,6 +34,13 @@ class FullSyntheticStudyTests(unittest.TestCase):
             self.assertEqual(480, report["paper_screen"]["sample_count"])
             self.assertIn("source_use_unapproved", report["paper_screen"]["rejection_reasons"])
             self.assertIn("displayed_ask_size_missing", report["paper_screen"]["rejection_reasons"])
+            self.assertEqual(40, report["cohort_selection_validation"]["cohort_count"])
+            self.assertEqual("pending", report["cohort_selection_validation"]["real_cohort_selection_decision"])
+            self.assertEqual(40, report["settlement_validation"]["fixture_mapping_count"])
+            self.assertEqual(0, report["settlement_validation"]["outcome_join_eligible_count"])
+            self.assertEqual(4, report["coverage_helper_validation"]["family_count"])
+            self.assertFalse(report["source_use_boundary"]["source_approval_claimed"])
+            self.assertEqual([], report["source_use_boundary"]["external_sources_used"])
             self.assertEqual([], report["handoff_validation_errors"])
             self.assertTrue((output / "dashboard-preview.html").is_file())
 

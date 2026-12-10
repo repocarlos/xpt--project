@@ -22,8 +22,11 @@ from typing import Any, Iterable, Mapping
 import duckdb
 
 from weather.research.alignment import align_forecast
+from weather.research.cohort_selection import validate_selection
+from weather.research.coverage import build_coverage_report
 from weather.research.handoff import validate_handoff
 from weather.research.screen import screen_candidate
+from weather.research.settlement import outcome_join_eligible, validate_mapping
 
 
 SYNTHETIC_ONLY_NOTICE = (
@@ -201,6 +204,25 @@ def build_full_synthetic_study(fixture_path: str | Path, output_dir: str | Path)
             "independent_reviewer": "not_applicable_to_synthetic_fixture",
         })
 
+    cohort_validation = _validate_synthetic_cohorts(cohort_rows)
+    settlement_validation = _validate_synthetic_mappings(cohort_rows, family_definitions)
+    coverage_validation = _validate_synthetic_coverage(coverage_rows, manifest)
+    source_boundary = {
+        "fixture_status": "synthetic",
+        "fixture_source": "repository-generated offline fixture; no external data provider",
+        "external_sources_used": [],
+        "source_approval_claimed": False,
+        "raw_provider_rows_inspected": False,
+        "live_source_collection_allowed": False,
+        "second_human_reviewer": "not_applicable_to_synthetic_fixture; required before real raw-source inspection",
+        "synthetic_uses": ["pipeline/schema testing", "synthetic analytical demonstrations", "internal dashboard preview"],
+        "real_source_status": "blocked_pending_source_specific_terms_and_authorized_review",
+        "limitations": [
+            "Synthetic fixture use does not authorize any provider source.",
+            "Retail-facing production display of actual data remains outside this fixture-only scope.",
+        ],
+    }
+
     file_bytes = source.stat().st_size
     storage = {
         "fixture_status": "synthetic",
@@ -227,6 +249,10 @@ def build_full_synthetic_study(fixture_path: str | Path, output_dir: str | Path)
     _write_csv(destination / "baseline-by-cohort-model-lead-year.csv", baseline_rows)
     _write_csv(destination / "calibration-holdout-by-cohort-model-lead.csv", calibration_rows)
     _write_csv(destination / "paper-screen-examples.csv", screen_rows)
+    _write_json(destination / "cohort-selection-validation.json", cohort_validation)
+    _write_json(destination / "settlement-validation.json", settlement_validation)
+    _write_json(destination / "coverage-helper-validation.json", coverage_validation)
+    _write_json(destination / "source-use-boundary.json", source_boundary)
 
     handoff = {
         "question": "Can the weather research pipeline process multi-family, multi-city events and produce clearly labelled synthetic dashboard summaries?",
@@ -292,6 +318,10 @@ def build_full_synthetic_study(fixture_path: str | Path, output_dir: str | Path)
             "calibration": "calibration-holdout-by-cohort-model-lead.csv",
             "paper_screen": "paper-screen-examples.csv",
             "storage_validation": "storage-validation.json",
+            "cohort_selection_validation": "cohort-selection-validation.json",
+            "settlement_validation": "settlement-validation.json",
+            "coverage_helper_validation": "coverage-helper-validation.json",
+            "source_use_boundary": "source-use-boundary.json",
         },
         "alignment_helper_summary": alignment_example_summary,
         "paper_screen": {
@@ -301,6 +331,10 @@ def build_full_synthetic_study(fixture_path: str | Path, output_dir: str | Path)
             "policy": SCREEN_POLICY,
             "interpretation": "synthetic failure-mode rehearsal only; no executable market quotes exist",
         },
+        "cohort_selection_validation": cohort_validation,
+        "settlement_validation": settlement_validation,
+        "coverage_helper_validation": coverage_validation,
+        "source_use_boundary": source_boundary,
         "calibration_summary": _summarize_calibration(calibration_rows),
         "handoff": handoff,
         "handoff_validation_errors": handoff_errors,
@@ -385,6 +419,108 @@ def _validate_alignment_examples(connection: duckdb.DuckDBPyConnection) -> tuple
         "candidate_count": len(examples),
         "matched_expected_flags": True,
         "scope": "four direct examples only; fixture-wide expected-flag consistency checked by DuckDB",
+    }
+
+
+def _validate_synthetic_cohorts(cohorts: list[Mapping[str, Any]]) -> dict[str, Any]:
+    register = {
+        "selection_decision": "pending",
+        "cohorts": [
+            {
+                "cohort_id": f"synthetic-{row['family']}-{row['city_id']}",
+                "family": row["family"],
+                "status": "candidate",
+                "decision_reason": "Fixture cohort only; real source permissions and evidence are not supplied.",
+                "geography": f"{row['city']}, {row['state']} (synthetic label)",
+                "event_horizon": "daily generated event",
+                "source_use_status": "synthetic_fixture",
+                "selection_evidence_ref": "synthetic://weather/fixture-manifest",
+            }
+            for row in cohorts
+        ],
+    }
+    errors = validate_selection(register)
+    if errors:
+        raise AssertionError(f"synthetic candidate register failed validation: {errors}")
+    return {
+        "cohort_count": len(cohorts),
+        "fixture_selection_status": "candidate_register_valid",
+        "real_cohort_selection_decision": "pending",
+        "errors": errors,
+        "selected_real_cohorts": 0,
+    }
+
+
+def _validate_synthetic_mappings(
+    cohorts: list[Mapping[str, Any]], definitions: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any]:
+    errors = []
+    join_eligible_count = 0
+    for row in cohorts:
+        definition = definitions[row["family"]]
+        mapping = {
+            "event_key": f"synthetic-{row['family']}-{row['city_id']}",
+            "family": row["family"],
+            "variable": definition["variable"],
+            "unit": definition["unit"],
+            "spatial_support_type": "station",
+            "spatial_support_ref": f"fixture:us:{row['city_id']}",
+            "timezone": row["timezone"],
+            "valid_start": "2024-01-01T00:00:00Z",
+            "valid_end": "2026-01-01T00:00:00Z",
+            "resolution_authority": "generated fixture",
+            "resolution_source": "offline hand-authored scenario rule",
+            "settlement_rule": (
+                f"synthetic outcome = 1 when value {definition['threshold_operator']} "
+                f"{definition['threshold']} {definition['unit']}"
+            ),
+            "rule_version": "weather-synthetic-v2",
+            "mapping_status": "provisional",
+            "source_use_status": "synthetic_fixture",
+        }
+        mapping_errors = validate_mapping(mapping)
+        if mapping_errors:
+            errors.extend(f"{mapping['event_key']}: {error}" for error in mapping_errors)
+        join_eligible_count += int(outcome_join_eligible(mapping))
+    if errors or join_eligible_count:
+        raise AssertionError(f"fixture mapping validation or gate failed: {errors}; eligible={join_eligible_count}")
+    return {
+        "fixture_mapping_count": len(cohorts),
+        "mapping_metadata_valid": True,
+        "real_mapping_status": "not_verified",
+        "outcome_join_eligible_count": join_eligible_count,
+        "errors": errors,
+    }
+
+
+def _validate_synthetic_coverage(
+    rows: list[Mapping[str, Any]], manifest: Mapping[str, Any],
+) -> dict[str, Any]:
+    by_family: dict[str, dict[str, Any]] = {}
+    for family in manifest["family_definitions"]:
+        group = [row for row in rows if row["family"] == family]
+        by_family[family] = {
+            "family": family,
+            "data_tier": "synthetic_fixture_rows",
+            "expected_count": sum(int(row["forecast_snapshot_rows"]) for row in group),
+            "observed_count": sum(int(row["forecast_snapshot_rows"]) for row in group),
+            "forecast_vintage_count": sum(int(row["expected_aligned_rows"]) for row in group),
+            "outcome_count": sum(int(row["outcome_events"]) for row in group),
+            "quote_count": sum(int(row["quote_complete_snapshots"]) for row in group),
+            "source_use_status": "synthetic_fixture",
+            "approval_evidence_ref": None,
+            "coverage_start": "2024-01-01",
+            "coverage_end": "2025-12-31",
+            "evidence_ref": "synthetic://weather/fixture-manifest",
+            "estimated_bytes": None,
+        }
+    summary = build_coverage_report(list(by_family.values()))
+    if len(summary) != len(by_family) or any(row["status"] != "blocked_on_rights" for row in summary):
+        raise AssertionError("coverage helper must preserve synthetic fixture status without implying approval")
+    return {
+        "family_count": len(summary),
+        "helper_reports": summary,
+        "interpretation": "counts describe fixture completeness only; blocked_on_rights is retained for all real-source use",
     }
 
 
