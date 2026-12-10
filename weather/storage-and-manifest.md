@@ -40,6 +40,17 @@ Separate the resolved historical dataset used for analysis from any prospective 
 
 These tiers describe relative collection cost, not a measured volume estimate for the weather project. Metadata and coarse prices are generally much smaller than dense trade or depth histories, but the actual rate must be measured from an approved sample. Do not capture full depth across every market by default. Static backfill and prospective capture have separate permissions, retention, and manifests.
 
+### Synthetic fixture measurement (not a production estimate)
+
+The repository's offline 2024–2025 fixture is 350,880 simulated forecast/quote
+rows across 29,240 generated events, ten U.S. city labels, and four families.
+The committed Parquet file is 15,321,521 bytes with SHA-256
+`08e98da56972b7b42bd8093a7e1410ea0b1823c191aa17c40c85c9da220afead`; the
+full-fixture report verifies the manifest checksum and queries it with DuckDB.
+These figures validate the prototype's Parquet and manifest workflow only.
+They do not estimate real-provider volume, retention, access, or cadence, and
+must not be extrapolated to a live recorder.
+
 ## Source and dataset manifest
 
 Create one immutable manifest per retrieval batch, licensed dataset version, or exported partition. Use a separate manifest for each source and permission scope; do not combine raw and derived data with different rights.

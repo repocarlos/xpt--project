@@ -1,0 +1,37 @@
+{
+  "candidate_count": 4,
+  "examples": [
+    {
+      "expected_eligible": false,
+      "helper_eligible": false,
+      "reasons": [
+        "forecast_issued_after_decision"
+      ],
+      "synthetic_case": "lookahead_negative_control"
+    },
+    {
+      "expected_eligible": true,
+      "helper_eligible": true,
+      "reasons": [],
+      "synthetic_case": "normal"
+    },
+    {
+      "expected_eligible": false,
+      "helper_eligible": false,
+      "reasons": [
+        "timezone_mismatch"
+      ],
+      "synthetic_case": "timezone_mismatch_negative_control"
+    },
+    {
+      "expected_eligible": false,
+      "helper_eligible": false,
+      "reasons": [
+        "unit_mismatch"
+      ],
+      "synthetic_case": "unit_mismatch_negative_control"
+    }
+  ],
+  "matched_expected_flags": true,
+  "scope": "four direct examples only; fixture-wide expected-flag consistency checked by DuckDB"
+}

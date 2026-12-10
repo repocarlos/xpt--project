@@ -1,0 +1,41 @@
+family,city_id,city,state,us_region,timezone,event_date_start,event_date_end,forecast_snapshot_rows,event_count,decision_snapshot_count,model_count,lead_count,quote_complete_snapshots,outcome_events,expected_aligned_rows,lookahead_negative_rows,unit_mismatch_rows,timezone_mismatch_rows,missing_quote_rows,stale_quote_rows,stale_by_age_rows,evidence_class
+precipitation,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+precipitation,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+snowfall,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+temperature,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only
+wind,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,8772,731,2924,3,4,2898,731,8492,128,80,72,74,266,279,synthetic_fixture_only

@@ -148,6 +148,33 @@ bid–ask range. A synthetic-only notice and evidence labels travel with the out
 This rehearses schema and UI handling; it does not satisfy real-source dashboard
 acceptance or provide empirical findings.
 
+## Full 2024–2025 multi-city synthetic study
+
+`full_synthetic_study.py` audits the larger offline fixture: 350,880 generated
+forecast/quote snapshot rows, 29,240 simulated daily events, ten U.S. city
+labels, and four families (temperature, precipitation, wind, snowfall) over
+calendar years 2024 and 2025. The years are fixture dates, not a rolling current
+two-year sample. It emits cohort and settlement-rule registers, per-cohort and
+per-year coverage counts, alignment-control checks, model/quote comparisons,
+chronological holdout diagnostics, paper-screen rejection reasons, storage
+validation, and a static dashboard preview.
+
+Run it from the repository root:
+
+```sh
+python3 -m weather.research.full_synthetic_study \
+  --output weather/research/reports/synthetic-2024-2025
+```
+
+The reports identify every row as synthetic and keep real cohort selection and
+source-use status pending. The generated forecast probabilities are conditioned
+on the generator's synthetic outcomes, so even chronological holdout scores
+are useful only to rehearse the scoring code. No empirical calibration, source
+coverage, settlement correctness, or tradeability finding follows from them.
+The paper screen intentionally rejects all examples: the fixture has no
+provider permission, independent real settlement review, displayed quote size,
+or venue fee schedule. There is no live execution path.
+
 Run the package's synthetic checks with:
 
 ```sh

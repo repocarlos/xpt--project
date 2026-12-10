@@ -1,0 +1,184 @@
+{
+  "alignment_helper_summary": {
+    "candidate_count": 4,
+    "matched_expected_flags": true,
+    "scope": "four direct examples only; fixture-wide expected-flag consistency checked by DuckDB"
+  },
+  "calibration_summary": {
+    "brier_score_mean": 0.0895908710769933,
+    "group_count": 480,
+    "interpretation": "synthetic_fixture_only_not_forecast_skill",
+    "log_loss_mean": 0.2841406694973943,
+    "mean_holdout_events_per_group": 142.0
+  },
+  "claim_status": "synthetic",
+  "evidence_class": "synthetic_fixture",
+  "fixture": {
+    "city_count": 10,
+    "data_file": "synthetic_weather_timeseries.parquet",
+    "event_count": 29240,
+    "family_count": 4,
+    "live_execution_eligible": false,
+    "live_source_used": false,
+    "manifest_file": "synthetic_weather_manifest.json",
+    "row_count": 350880,
+    "sha256": "08e98da56972b7b42bd8093a7e1410ea0b1823c191aa17c40c85c9da220afead",
+    "source_approval_claimed": false,
+    "years": [
+      2024,
+      2025
+    ]
+  },
+  "handoff": {
+    "comparisons": [
+      {
+        "claim_status": "synthetic",
+        "evidence_class": "model_estimate",
+        "note": "Aggregated forecast and quote fields are simulated; no market comparison is claimed.",
+        "source_use_status": "synthetic_fixture"
+      }
+    ],
+    "costs": {
+      "note": "No venue fees or executable depth are represented.",
+      "status": "not_estimated"
+    },
+    "coverage": {
+      "cohort_count": 40,
+      "row_count": 350880,
+      "status": "synthetic_fixture_summary"
+    },
+    "deferred_families": [
+      {
+        "evidence_needed": "A source-supported event catalog, settlement mapping, and forecast/coverage data before a real study.",
+        "family": "heatwave"
+      },
+      {
+        "evidence_needed": "A source-supported event catalog, settlement mapping, and forecast/coverage data before a real study.",
+        "family": "cold_snap"
+      },
+      {
+        "evidence_needed": "A source-supported event catalog, settlement mapping, and forecast/coverage data before a real study.",
+        "family": "tropical_cyclone"
+      },
+      {
+        "evidence_needed": "A source-supported event catalog, settlement mapping, and forecast/coverage data before a real study.",
+        "family": "flood_drought"
+      },
+      {
+        "evidence_needed": "A source-supported event catalog, settlement mapping, and forecast/coverage data before a real study.",
+        "family": "seasonal_climate"
+      },
+      {
+        "evidence_needed": "A source-supported event catalog, settlement mapping, and forecast/coverage data before a real study.",
+        "family": "cross_location"
+      }
+    ],
+    "family_scopes": [
+      {
+        "family": "precipitation",
+        "scope_note": "synthetic fixture demonstration only",
+        "status": "selected"
+      },
+      {
+        "family": "snowfall",
+        "scope_note": "synthetic fixture demonstration only",
+        "status": "selected"
+      },
+      {
+        "family": "temperature",
+        "scope_note": "synthetic fixture demonstration only",
+        "status": "selected"
+      },
+      {
+        "family": "wind",
+        "scope_note": "synthetic fixture demonstration only",
+        "status": "selected"
+      }
+    ],
+    "limitations": [
+      "No real venue, forecast provider, station, market, or historical weather data is represented.",
+      "Named US cities identify synthetic cohorts and timezones only; scenario values are hand-authored and are not observed weather or climate normals.",
+      "Probabilities, quotes, outcomes, and cross-family relationships are simulated and are not empirical findings.",
+      "Do not use this fixture to claim source coverage, forecast calibration, predictive skill, or tradeability.",
+      "Forecast probabilities are generated conditional on synthetic outcomes; holdout scores are a software rehearsal, not out-of-sample skill evidence.",
+      "The two calendar years are selected fixture years, not a rolling current two-year real-data window.",
+      "Synthetic displayed size and provider fee schedules are absent, so no candidate can be treated as executable."
+    ],
+    "period": "2024-01-01 through 2025-12-31 (simulated event dates)",
+    "question": "Can the weather research pipeline process multi-family, multi-city events and produce clearly labelled synthetic dashboard summaries?",
+    "recommendation": "revise",
+    "reproducibility_refs": [
+      "weather/research/full_synthetic_study.py",
+      "weather/research/fixtures/synthetic_weather_manifest.json"
+    ],
+    "settlement": {
+      "mapping_count": 40,
+      "status": "synthetic_rules_only"
+    },
+    "source_use_status": "synthetic_fixture_only",
+    "storage": {
+      "byte_count": 15321521,
+      "city_count": 10,
+      "data_file": "synthetic_weather_timeseries.parquet",
+      "duckdb_query_verified": true,
+      "event_count": 29240,
+      "external_or_live_data": false,
+      "family_count": 4,
+      "fixture_status": "synthetic",
+      "portable_format": "Parquet",
+      "retention_policy": "repository fixture; synthetic only; no provider retention terms apply",
+      "row_count": 350880,
+      "sha256": "08e98da56972b7b42bd8093a7e1410ea0b1823c191aa17c40c85c9da220afead",
+      "years": [
+        2024,
+        2025
+      ]
+    },
+    "uncertainty": {
+      "note": "The generator uses hand-authored synthetic scenarios and outcomes.",
+      "status": "not_empirical"
+    }
+  },
+  "handoff_validation_errors": [],
+  "outputs": {
+    "alignment_helper_examples": "alignment-helper-examples.json",
+    "baselines": "baseline-by-cohort-model-lead-year.csv",
+    "calibration": "calibration-holdout-by-cohort-model-lead.csv",
+    "cohort_register": "cohort-register.csv",
+    "coverage_by_cohort": "coverage-by-cohort.csv",
+    "coverage_by_year": "coverage-by-year.csv",
+    "forecast_alignment": "forecast-alignment-by-cohort-model.csv",
+    "paper_screen": "paper-screen-examples.csv",
+    "settlement_mappings": "settlement-mappings.csv",
+    "storage_validation": "storage-validation.json"
+  },
+  "paper_screen": {
+    "eligible_for_paper_review": 0,
+    "interpretation": "synthetic failure-mode rehearsal only; no executable market quotes exist",
+    "policy": {
+      "fill_assumption": "No fill asserted; fixture quote is synthetic and lacks displayed size.",
+      "maximum_log_loss": 0.693,
+      "maximum_quote_age_seconds": 600,
+      "maximum_spread": 0.1,
+      "minimum_calibration_events": 100,
+      "minimum_net_edge": 0.02
+    },
+    "rejection_reasons": {
+      "displayed_ask_size_missing": 480,
+      "executable_ask_missing": 120,
+      "fee_missing": 480,
+      "forecast_alignment_missing": 480,
+      "held_out_calibration_not_validated": 480,
+      "holdout_log_loss_outside_policy": 1,
+      "net_edge_below_policy": 480,
+      "quote_not_top_of_book": 480,
+      "quote_stale_or_time_invalid": 120,
+      "settlement_mapping_unverified": 480,
+      "source_use_unapproved": 480,
+      "spread_outside_policy": 120
+    },
+    "sample_count": 480
+  },
+  "synthetic_only_notice": "SYNTHETIC ONLY \u2014 generated values, quotes, forecasts, outcomes, rules, and cohorts. Not observed weather, venue data, source coverage, calibrated skill, or a tradeable signal.",
+  "title": "Weather full fixture study report \u2014 synthetic only"
+}

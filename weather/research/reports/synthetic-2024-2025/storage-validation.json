@@ -1,0 +1,18 @@
+{
+  "byte_count": 15321521,
+  "city_count": 10,
+  "data_file": "synthetic_weather_timeseries.parquet",
+  "duckdb_query_verified": true,
+  "event_count": 29240,
+  "external_or_live_data": false,
+  "family_count": 4,
+  "fixture_status": "synthetic",
+  "portable_format": "Parquet",
+  "retention_policy": "repository fixture; synthetic only; no provider retention terms apply",
+  "row_count": 350880,
+  "sha256": "08e98da56972b7b42bd8093a7e1410ea0b1823c191aa17c40c85c9da220afead",
+  "years": [
+    2024,
+    2025
+  ]
+}
