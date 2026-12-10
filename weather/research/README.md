@@ -136,6 +136,14 @@ they are not provider permission or real reviewer sign-off. The real cohort
 register and real-data gate remain pending, and the synthetic report cannot be
 used as evidence of source coverage, forecast skill, or a market opportunity.
 
+The same command emits `weather-dashboard-record.json` in the shared study-record
+v1.0.0 shape, `weather-dashboard-chart.json` with family-stratified quote/forecast
+rows, and a self-contained `weather-dashboard-preview.html`. The static chart plots
+each generated forecast against the generated market Yes midpoint and shows its
+bid–ask range. A synthetic-only notice and evidence labels travel with the outputs.
+This rehearses schema and UI handling; it does not satisfy real-source dashboard
+acceptance or provide empirical findings.
+
 Run the package's synthetic checks with:
 
 ```sh

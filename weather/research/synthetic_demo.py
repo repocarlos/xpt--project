@@ -22,6 +22,7 @@ from weather.research.baseline import compare_models
 from weather.research.cohort_selection import validate_selection
 from weather.research.coverage import build_coverage_report
 from weather.research.dataset import build_manifest, normalize_batch, write_parquet_partition
+from weather.research.dashboard import build_chart_rows, build_dashboard_record, render_dashboard_preview
 from weather.research.handoff import validate_handoff
 from weather.research.screen import screen_candidate, summarize_screen
 from weather.research.settlement import outcome_join_eligible, validate_mapping
@@ -91,6 +92,9 @@ def build_synthetic_workflow(output_dir: str | Path, *, seed: int = 20261210, ev
     family_packages: list[dict[str, Any]] = []
     per_family_events: dict[str, list[dict[str, Any]]] = {}
     pair_alignments: list[dict[str, Any]] = []
+    dashboard_markets: list[dict[str, Any]] = []
+    dashboard_forecasts: list[dict[str, Any]] = []
+    dashboard_contracts: list[dict[str, Any]] = []
 
     for spec in FAMILY_SPECS:
         family = spec["family"]
@@ -165,6 +169,25 @@ def build_synthetic_workflow(output_dir: str | Path, *, seed: int = 20261210, ev
                 "timezone": "UTC",
                 "location_ref": spec["location_ref"],
             }
+            outcome_label = f"{event_id} {family} generated Yes outcome"
+            dashboard_markets.append({
+                "market_id": event_id,
+                "outcome": outcome_label,
+                "yes_bid": market["yes_bid"],
+                "yes_ask": market["yes_ask"],
+                "midpoint": round((market["yes_bid"] + market["yes_ask"]) / 2, 4),
+                "quote_time": market["quote_at"],
+            })
+            dashboard_contracts.append({
+                "venue": "Synthetic fixture venue",
+                "market_id": event_id,
+                "question": f"Generated {family} event {index + 1:03d}: synthetic Yes outcome?",
+                "resolution_source": spec["resolution_source"],
+                "rule_version": "synthetic-rule-v1",
+                "timezone": contract["timezone"],
+                "valid_from": event_day.isoformat(),
+                "valid_to": event_day.isoformat(),
+            })
             forecast_rows = []
             for model_name, probability in (("SyntheticModel-A", model_a_probability), ("SyntheticModel-B", model_b_probability)):
                 forecast = {
@@ -186,6 +209,13 @@ def build_synthetic_workflow(output_dir: str | Path, *, seed: int = 20261210, ev
                 pair_alignments.append({"family": family, "event_id": event_id, **aligned})
                 forecast["alignment_eligible"] = aligned["eligible"]
                 forecast_rows.append(forecast)
+                dashboard_forecasts.append({
+                    "model": model_name,
+                    "issued_at": forecast["issued_at"],
+                    "valid_time": forecast["valid_start"],
+                    "outcome": outcome_label,
+                    "probability": forecast["probability"],
+                })
                 calibration_records.append({
                     "event_id": event_id,
                     "decision_at": _iso(decision_at),
@@ -435,6 +465,17 @@ def build_synthetic_workflow(output_dir: str | Path, *, seed: int = 20261210, ev
     if handoff_errors:
         raise AssertionError(f"synthetic handoff failed validation: {handoff_errors}")
 
+    dashboard_record = build_dashboard_record(
+        study,
+        dashboard_markets,
+        dashboard_forecasts,
+        dashboard_contracts,
+        seed=seed,
+        events_per_family=events_per_family,
+    )
+    dashboard_chart_rows = build_chart_rows(dashboard_markets, dashboard_forecasts)
+    dashboard_html = render_dashboard_preview(dashboard_chart_rows, dashboard_record)
+
     result = {
         "fixture_version": FIXTURE_VERSION,
         "fixture_status": "synthetic",
@@ -464,12 +505,23 @@ def build_synthetic_workflow(output_dir: str | Path, *, seed: int = 20261210, ev
         "screen_summary": screen_summary,
         "handoff": handoff,
         "handoff_validation_errors": handoff_errors,
+        "dashboard_record": dashboard_record,
+        "dashboard_chart_row_count": len(dashboard_chart_rows),
+        "dashboard_preview": "weather-dashboard-preview.html",
         "limitations": handoff["limitations"],
     }
     _write_json(destination / "synthetic-study.json", result)
     _write_json(destination / "synthetic-manifest.json", manifest)
     _write_json(destination / "synthetic-handoff.json", handoff)
     _write_json(destination / "synthetic-screen.json", {"results": screen_results, "summary": screen_summary})
+    _write_json(destination / "weather-dashboard-record.json", dashboard_record)
+    _write_json(destination / "weather-dashboard-chart.json", {
+        "fixture_status": "synthetic",
+        "evidence_class": "model_estimate",
+        "claim_status": "synthetic",
+        "rows": dashboard_chart_rows,
+    })
+    (destination / "weather-dashboard-preview.html").write_text(dashboard_html, encoding="utf-8")
     return result
 
 
