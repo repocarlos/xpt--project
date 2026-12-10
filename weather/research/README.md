@@ -40,8 +40,13 @@ conflicting duplicates. Manifests contain counts and checksums, not record
 payloads; Parquet output is written only after the same approval check. Every
 normalized write needs a non-expired approved retention date, and a manifest
 cannot extend beyond that date. Current fixtures use synthetic records only.
-The Parquet fixture is read back with both PyArrow and DuckDB to check its
-portability for downstream analysis.
+The deterministic multi-family time-series fixture is in
+[`fixtures/`](fixtures/); regenerate it from the repository root with
+`python3 -m weather.research.generate_synthetic_fixture`. Its rows identify
+themselves as `synthetic_fixture` and make no source-approval or empirical
+claim. It is separate from the permission-gated normalizer so synthetic data
+cannot masquerade as approved real-source records. Unit-level Parquet fixtures
+are also read back with PyArrow and DuckDB for portability checks.
 
 ## Forecast alignment
 
