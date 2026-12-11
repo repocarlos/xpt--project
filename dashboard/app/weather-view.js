@@ -5,7 +5,7 @@
     wind: "Wind",
     snowfall: "Snowfall",
   };
-  const modelNames = ["Synthetic weather model A", "Synthetic weather model B", "Synthetic weather model C"];
+  const modelNames = ["Synthetic model A", "Synthetic model B", "Synthetic model C"];
   const modelColors = ["#4bbcff", "#f1c75b", "#b49aff"];
   const marketColor = "#ff9652";
   let weatherDataPromise;
@@ -63,15 +63,9 @@
     return null;
   }
 
-  function dailyMarketHistory(event) {
-    const dailySnapshots = new Map();
-    for (const point of snapshots(event)) {
+  function intradayMarketHistory(event) {
+    return snapshots(event).filter((point) => marketMid(point[1]) !== null).map((point) => {
       const date = String(point[0] || "").slice(0, 10);
-      if (!date || marketMid(point[1]) === null) continue;
-      const current = dailySnapshots.get(date);
-      if (!current || String(point[0]) > String(current[0])) dailySnapshots.set(date, point);
-    }
-    return [...dailySnapshots.entries()].sort(([dateA], [dateB]) => dateA.localeCompare(dateB)).map(([date, point]) => {
       const quote = point[1];
       return {
         date,
@@ -88,6 +82,11 @@
   function formatDateLabel(value) {
     if (!value) return "Unknown date";
     return new Date(`${value}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "2-digit", timeZone: "UTC" });
+  }
+
+  function formatTimeLabel(value) {
+    if (!value) return "Unknown time";
+    return new Date(value).toLocaleTimeString("en-US", { hour: "numeric", timeZone: "UTC" });
   }
 
   function dateWindow(events, state) {
@@ -216,23 +215,22 @@
     return `
       <p class="eyebrow"><a href="#/">Dashboard</a> / Weather</p>
       <section class="hero study-hero weather-hero" aria-labelledby="weather-title">
-        <span class="scope-tag">Synthetic event explorer · 2024–2025</span>
+        <span class="scope-tag">Synthetic daily-contract explorer · 2025</span>
         <h1 id="weather-title">Weather markets, event by event</h1>
-        <p class="lede">Explore a generated prediction-market YES price path beside synthetic weather-model estimates. Inspect each event and move the timeline to compare how the simulated market and forecast snapshots change.</p>
-        <div class="hero-facts"><span>29,240 events</span><span>4 weather families</span><span>10 U.S. city labels</span><span>350,880 generated rows</span></div>
+        <p class="lede">Inspect the hourly path of a synthetic daily weather contract against the three model forecasts issued for that day, then compare daily contract levels across the year.</p>
+        <div class="hero-facts"><span>7,300 daily contracts</span><span>4 weather families</span><span>5 U.S. cities</span><span>175,200 hourly quote points</span></div>
       </section>
       <section class="state-panel weather-synthetic-notice" role="note" aria-label="Synthetic data warning">
         <strong>Generated fixture only — not observed market or weather data.</strong>
-        Quote anchors, daily market probabilities, weather-model values, observations, and outcomes are simulated. Forecast fixture probabilities are conditioned on generated outcomes. Use this view to explore the interface and comparison workflow; it cannot show actual market inefficiency or forecast skill. No live source is queried.
+        Every quote, daily model forecast, observation, and outcome is simulated for this demonstration. The intraday market path is not from Polymarket, and the three models are not operational forecasts. No live source is queried; this cannot demonstrate market inefficiency or forecast skill.
       </section>
       <section class="panel weather-controls" aria-labelledby="weather-controls-title">
-        <div class="section-heading"><div><p class="eyebrow">Narrow the event set</p><h2 id="weather-controls-title">Explore the fixture</h2></div><p id="weather-load-status" role="status">Loading generated events…</p></div>
+        <div class="section-heading"><div><p class="eyebrow">Narrow the event set</p><h2 id="weather-controls-title">Explore 2025 daily contracts</h2></div><p id="weather-load-status" role="status">Loading generated events…</p></div>
         <div class="weather-filter-grid">
           <label>Weather family<select id="weather-family"><option value="all">All families</option></select></label>
           <label>U.S. city<select id="weather-city"><option value="all">All cities</option></select></label>
-          <label>Fixture year<select id="weather-year"><option value="all">2024 and 2025</option><option value="2024">2024</option><option value="2025">2025</option></select></label>
           <label>Sort events<select id="weather-sort"><option value="date-desc">Newest event first</option><option value="date-asc">Oldest event first</option><option value="gap-desc">Largest descriptive difference</option></select></label>
-          <label class="weather-search">Search city, event, or variable<input id="weather-search" type="search" autocomplete="off" placeholder="e.g. Chicago, snowfall, 2025-02"></label>
+          <label class="weather-search">Search city, event, or variable<input id="weather-search" type="search" autocomplete="off" placeholder="e.g. Chicago, snowfall, Jan 15"></label>
         </div>
       </section>
       <div id="weather-results" aria-live="polite"><section class="state-panel" role="status"><h2>Preparing the event explorer</h2><p>The local synthetic bundle is being loaded. No network market-data request is made.</p></section></div>`;
@@ -248,7 +246,6 @@
       const meta = eventMeta(event);
       if (state.family !== "all" && meta[0] !== state.family) return false;
       if (state.city !== "all" && meta[1] !== state.city) return false;
-      if (state.year !== "all" && String(meta[4]) !== state.year) return false;
       if (!query) return true;
       return `${event[0]} ${meta[0]} ${meta[1]} ${meta[2]} ${meta[5]} ${meta[7]} ${meta[8]}`.toLowerCase().includes(query);
     });
@@ -330,7 +327,7 @@
       <div class="section-heading"><div><p class="eyebrow">Event timeline</p><h2>${esc(title)}</h2></div><span class="evidence-tag">Synthetic</span></div>
       <figure class="weather-figure">
         <svg class="data-chart weather-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(description)}">
-          <title>${esc(title)}</title><desc>${esc(description)} Generated quote midpoints are shown only when the quote is simulated top-of-book and fresh. Forecast points appear only where fixture alignment checks pass.</desc>
+          <title>${esc(title)}</title><desc>${esc(description)} All points are synthetic. The three daily forecast values are aligned to this daily contract and repeated across its hourly quote snapshots.</desc>
           <defs><clipPath id="${clipId}"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"/></clipPath></defs>
           ${grid}<line class="chart-axis" x1="${left}" y1="${top}" x2="${left}" y2="${top + plotHeight}"/><line class="chart-axis" x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}"/>
           ${bands}${plot}${xTicks}<text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 8}" text-anchor="middle">${esc(axisLabel)}</text>
@@ -338,7 +335,7 @@
         </svg>
         <figcaption class="weather-legend">${legend}</figcaption>
       </figure>
-      <p class="chart-caption">Lines are drawn directly between generated observations; gaps remain visible when a quote or model value is unavailable. Model fixtures are synthetic and not independent operational forecasts.</p>
+      <p class="chart-caption">Lines show the generated daily market summary across 2025. The market series is the last hourly quote of each daily contract. Model lines show each day's synthetic forecast; none are operational forecasts.</p>
     </section>`;
   }
 
@@ -381,9 +378,9 @@
     return [
       metricCard("Events in view", events.length.toLocaleString(), "Every matching event remains selectable."),
       metricCard("Weather families", String(families.size), `${cities.size} U.S. city labels in these filters.`),
-      metricCard("Event snapshots", snapshots.toLocaleString(), "Decision-time points across the matching events."),
+      metricCard("Hourly quote points", snapshots.toLocaleString(), "Intraday synthetic quotes across the matching daily contracts."),
       metricCard("Comparable events", quotedEvents.toLocaleString(), "Fresh generated midpoint plus at least one aligned model."),
-      metricCard("Alignment checks passed", `${alignedModelPoints.toLocaleString()} / ${possibleModelPoints.toLocaleString()}`, "Generated model points only; fixture checks are not source validation."),
+      metricCard("Same-day model points", `${alignedModelPoints.toLocaleString()} / ${possibleModelPoints.toLocaleString()}`, "Synthetic daily forecasts attached to hourly contract quotes; not source validation."),
     ].join("");
   }
 
@@ -431,7 +428,7 @@
   function eventDetail(event) {
     const meta = eventMeta(event);
     const points = snapshots(event);
-    const history = dailyMarketHistory(event);
+    const history = intradayMarketHistory(event);
     const modelValuesByTime = modelNames.map((_, modelIndex) => history.map((point) => point.models[modelIndex]));
     const interval = history.map((_, pointIndex) => {
       const values = modelValuesByTime.map((model) => model[pointIndex]).filter((value) => value !== null);
@@ -443,43 +440,44 @@
     });
     const outsideInterval = history.map((point, index) => point.mid !== null && interval[index].lower !== null && (point.mid < interval[index].lower || point.mid > interval[index].upper));
     const modelSeries = modelNames.map((label, index) => ({
-      label: `${label} · daily aligned snapshot`,
+      label: `${label} · daily forecast`,
       color: modelColors[index],
       dash: index === 1 ? "6 4" : "",
       values: modelValuesByTime[index],
       width: 1.5,
       step: true,
+      showMarkers: true,
     }));
     const series = [
       { label: "Synthetic bid–ask range", color: "#ff9652", bandColor: "#ff9652", lower: history.map((point) => point.bid), upper: history.map((point) => point.ask), values: history.map(() => null), bandOpacity: 0.12 },
-      { label: "Illustrative model-disagreement band", color: "#c3a8ff", bandColor: "#a88bff", lower: interval.map((point) => point.lower), upper: interval.map((point) => point.upper), values: interval.map(() => null), bandOpacity: 0.16 },
+      { label: "Illustrative model range · not a confidence interval", color: "#c3a8ff", bandColor: "#a88bff", lower: interval.map((point) => point.lower), upper: interval.map((point) => point.upper), values: interval.map(() => null), bandOpacity: 0.16 },
       ...modelSeries,
-      { label: "Prediction-market YES implied probability", color: marketColor, width: 2, step: true, values: history.map((point) => point.mid), highlights: outsideInterval },
+      { label: "Synthetic market YES implied probability", color: marketColor, width: 2, step: true, showMarkers: true, values: history.map((point) => point.mid), highlights: outsideInterval },
     ];
-    const labels = history.map((point) => formatDateLabel(point.date));
+    const labels = history.map((point) => formatTimeLabel(point.time));
     const xValues = history.map((point) => Date.parse(point.time));
-    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)}`, "Daily synthetic prediction-market YES probability compared with weather-model probabilities from the same daily decision snapshot", labels, series, "Decision date (UTC) · latest decision snapshot each day", { xValues });
+    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)} daily contract`, "Hourly synthetic market YES probabilities for one daily contract, compared with the three synthetic model forecasts issued for that UTC day", labels, series, "Time within contract day (UTC)", { xValues });
     const latest = latestComparableSnapshot(event);
     const summary = latest ? latestSummary(event) : { market: null, modelMean: null, gap: null };
     const rows = points.map((point) => {
       const quote = point[1]; const models = point[2];
-      const modelCells = models.map((model, index) => `<td>${percent(model[0])}<small>${model[4] ? "Fixture-aligned" : `Flagged · ${esc(model[5].replaceAll("_", " "))}`}</small><small>Issued ${esc(model[3])}</small></td>`).join("");
+      const modelCells = models.map((model, index) => `<td>${percent(model[0])}<small>${model[4] ? "Daily forecast" : `Flagged · ${esc(model[5].replaceAll("_", " "))}`}</small><small>Issued ${esc(model[3])}</small></td>`).join("");
       return `<tr><th scope="row">${esc(point[0])}</th><td>${quote[0]}h</td><td>${price(quote[4])} / ${price(quote[5])}<small>Age ${Number(quote[2]).toLocaleString()} sec · ${esc(quote[3].replaceAll("_", " "))}</small></td>${modelCells}</tr>`;
     }).join("");
     const condition = `${meta[5].replaceAll("_", " ")} ${meta[8]} ${meta[7]} ${meta[6]}`;
     return `<section class="weather-event-detail" aria-labelledby="weather-selected-title">
       <div class="weather-detail-header"><div><p class="eyebrow">Selected synthetic event</p><h2 id="weather-selected-title">${esc(meta[1])}, ${esc(meta[2])} · ${esc(eventDate(event))}</h2><p class="lede">${esc(condition)} · ${esc(meta[0])}</p></div><span class="scope-tag">Generated event</span></div>
       <div class="metric-grid weather-detail-metrics">
-        ${metricCard("Latest quote anchor", percent(summary.market), "Generated YES midpoint from the last fresh fixture snapshot.")}
-        ${metricCard("Aligned model mean", percent(summary.modelMean), "Mean of model fixtures passing the alignment flag.")}
+        ${metricCard("Latest quote anchor", percent(summary.market), "Generated YES midpoint from the last hourly quote.")}
+        ${metricCard("Aligned model mean", percent(summary.modelMean), "Mean of the three synthetic daily forecasts.")}
         ${metricCard("Model − quote", summary.gap === null ? "Unavailable" : `${summary.gap >= 0 ? "+" : "−"}${percent(Math.abs(summary.gap))}`, "Descriptive difference, not a validated gap or edge.")}
         ${metricCard("Synthetic resolution", Number(meta[13]) === 1 ? "YES" : "NO", `Generated value ${Number(meta[12]).toFixed(2)} ${esc(meta[6])}; not an observed weather record.`)}
       </div>
       ${chart}
-      <p class="chart-caption weather-event-caption">One point per UTC decision date: when multiple eligible quote snapshots exist that day, the chart uses the latest one and the model probabilities recorded in that same snapshot. Missing quote or alignment-eligible model values are left blank. Outlined markers show dates when the synthetic market midpoint sits outside the shaded model interval. The band uses cross-model fixture spread with a 2.5 percentage-point display floor; it is not statistically calibrated or a confidence interval. All values are synthetic, not observed venue data.</p>
+      <p class="chart-caption weather-event-caption">Each selected daily contract has 24 hourly quote snapshots. The three daily forecast values issued at 00:00 UTC are held constant across that contract day so intraday market movement can be compared against the day's model estimates. Outlined markers show hourly market midpoints outside the shaded model range. The range is the cross-model mean ± 1.96 sample standard deviations with a 2.5 percentage-point floor; it is illustrative disagreement among three synthetic series, not a calibrated confidence interval or a real bid–ask estimate. All market and forecast values are generated.</p>
       <section class="panel weather-snapshot-panel" aria-labelledby="weather-snapshots-title">
-        <div class="section-heading"><div><p class="eyebrow">Source fixture points</p><h3 id="weather-snapshots-title">Decision snapshots and model probabilities</h3></div><span class="status-line">${points.length} snapshots · ${history.length} daily chart points · ${modelNames.length} model fixtures</span></div>
-        <div class="table-scroll"><table class="weather-snapshot-table"><caption>Generated quote proxy and forecast fixture values at every decision time</caption>
+        <div class="section-heading"><div><p class="eyebrow">Intraday series</p><h3 id="weather-snapshots-title">Hourly market quotes · daily model forecasts</h3></div><span class="status-line">${history.length} hourly quotes · ${modelNames.length} daily model runs</span></div>
+        <div class="table-scroll"><table class="weather-snapshot-table"><caption>Hourly synthetic quote proxies and the daily model forecast records used for comparison</caption>
           <thead><tr><th scope="col">Decision time UTC</th><th scope="col">Lead</th><th scope="col">Generated YES bid / ask</th>${modelNames.map((name) => `<th scope="col">${esc(name)} probability</th>`).join("")}</tr></thead><tbody>${rows}</tbody>
         </table></div>
       </section>
@@ -523,28 +521,26 @@
     loadWeatherData().then((data) => {
       const familyControl = document.querySelector("#weather-family");
       const cityControl = document.querySelector("#weather-city");
-      const yearControl = document.querySelector("#weather-year");
       const sortControl = document.querySelector("#weather-sort");
       const searchControl = document.querySelector("#weather-search");
-      if (!familyControl || !cityControl || !yearControl || !sortControl || !searchControl) return;
+      if (!familyControl || !cityControl || !sortControl || !searchControl) return;
       const families = [...new Set(data.events.map((event) => event[1][0]))].sort();
       const cities = [...new Set(data.events.map((event) => event[1][1]))].sort();
       familyControl.innerHTML += families.map((family) => `<option value="${esc(family)}">${esc(familyNames[family] || family)}</option>`).join("");
       cityControl.innerHTML += cities.map((city) => `<option value="${esc(city)}">${esc(city)}</option>`).join("");
-      const state = { family: "all", city: "all", year: "all", sort: "date-desc", query: "", selectedId: "", page: 0, pageSize: 25, windowDays: 90, windowStartDay: null, customRange: false, customStart: "", customEnd: "", calendarOpen: false, calendarMonth: "", calendarSelectingEnd: false };
+      const state = { family: "all", city: "all", sort: "date-desc", query: "", selectedId: "", page: 0, pageSize: 25, windowDays: 90, windowStartDay: null, customRange: false, customStart: "", customEnd: "", calendarOpen: false, calendarMonth: "", calendarSelectingEnd: false };
       root.dataset.loading = "false";
       root.dataset.loaded = "true";
       const update = (resetPage = true) => {
         state.family = familyControl.value;
         state.city = cityControl.value;
-        state.year = yearControl.value;
         state.sort = sortControl.value;
         state.query = searchControl.value;
         if (resetPage) state.page = 0;
         renderResults(root, data, state);
       };
-      [familyControl, cityControl, yearControl, sortControl].forEach((control) => control.addEventListener("change", () => {
-        if (control === familyControl || control === cityControl || control === yearControl) state.windowStartDay = null;
+      [familyControl, cityControl, sortControl].forEach((control) => control.addEventListener("change", () => {
+        if (control === familyControl || control === cityControl) state.windowStartDay = null;
         update();
       }));
       let searchTimer;

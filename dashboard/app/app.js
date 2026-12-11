@@ -2,9 +2,9 @@ const studies = {
   weather: {
     label: "Weather",
     title: "Weather markets",
-    status: "Synthetic event explorer · 2024–2025",
-    summary: "Browse every generated event, its quote-and-forecast timeline, and comparisons among three model fixtures.",
-    detail: "The Weather tab is a complete synthetic-data visualization rehearsal. Its generated quotes, outcomes, and forecasts are not empirical market evidence.",
+    status: "Synthetic daily-contract explorer · 2025",
+    summary: "Inspect hourly quote paths for daily weather contracts beside three synthetic daily forecasts.",
+    detail: "The Weather tab is a synthetic visualization rehearsal. Its intraday quotes, outcomes, and forecasts are not empirical market evidence.",
   },
   "cross-venue": {
     label: "Polymarket vs Kalshi",
