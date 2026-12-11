@@ -63,77 +63,26 @@
     return null;
   }
 
-  function seededRandom(seedText) {
-    let seed = 2166136261;
-    for (const character of String(seedText)) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619);
-    return () => {
-      seed += 0x6D2B79F5;
-      let value = seed;
-      value = Math.imul(value ^ (value >>> 15), value | 1);
-      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function syntheticMarketHistory(event) {
-    const anchors = snapshots(event).map((point) => ({
-      lead: Number(point[1][0]),
-      mid: marketMid(point[1]),
-      spread: safeNumber(point[1][8]),
-    })).filter((point) => Number.isFinite(point.lead) && point.mid !== null)
-      .sort((a, b) => b.lead - a.lead);
-    if (!anchors.length) return [];
-
-    const random = seededRandom(`${event[0]}|synthetic-market-series-v1`);
-    const meta = eventMeta(event);
-    const validStart = Date.parse(meta[10]);
-    const startLead = Math.ceil(anchors[0].lead);
-    const endLead = Math.floor(anchors[anchors.length - 1].lead);
-    const noiseByHour = new Map();
-    let noise = 0;
-    for (let lead = startLead; lead >= endLead; lead -= 1) {
-      noise = noise * 0.45 + (random() - 0.5) * 2;
-      noiseByHour.set(lead, noise);
+  function dailyMarketHistory(event) {
+    const dailySnapshots = new Map();
+    for (const point of snapshots(event)) {
+      const date = String(point[0] || "").slice(0, 10);
+      if (!date || marketMid(point[1]) === null) continue;
+      const current = dailySnapshots.get(date);
+      if (!current || String(point[0]) > String(current[0])) dailySnapshots.set(date, point);
     }
-
-    const history = [];
-    for (let lead = startLead; lead >= endLead; lead -= 1) {
-      let mid;
-      const exact = anchors.find((point) => Math.abs(point.lead - lead) < 1e-8);
-      if (exact) {
-        mid = exact.mid;
-      } else {
-        let upper = anchors.find((point) => point.lead > lead);
-        let lower = [...anchors].reverse().find((point) => point.lead < lead);
-        if (!upper) upper = lower;
-        if (!lower) lower = upper;
-        const distance = Math.max(1, upper.lead - lower.lead);
-        const fraction = Math.max(0, Math.min(1, (upper.lead - lead) / distance));
-        const bridge = Math.sin(Math.PI * fraction);
-        const baseline = upper.mid + (lower.mid - upper.mid) * fraction;
-        mid = Math.max(0.005, Math.min(0.995, baseline + (noiseByHour.get(lead) || 0) * 0.013 * bridge));
-      }
-      const closest = anchors.reduce((best, point) => Math.abs(point.lead - lead) < Math.abs(best.lead - lead) ? point : best, anchors[0]);
-      const spread = Math.max(0.004, Math.min(0.16, closest.spread ?? 0.025));
-      const timestamp = validStart - lead * 3_600_000;
-      history.push({
-        lead,
-        time: new Date(timestamp).toISOString(),
-        mid,
-        bid: Math.max(0, mid - spread / 2),
-        ask: Math.min(1, mid + spread / 2),
-      });
-    }
-    return history;
-  }
-
-  function carriedModelAtLead(event, modelIndex, lead) {
-    const eligible = snapshots(event).map((point) => ({
-      lead: Number(point[1][0]),
-      value: point[2][modelIndex]?.[4] === true ? safeNumber(point[2][modelIndex][0]) : null,
-    })).filter((point) => point.value !== null && point.lead >= lead)
-      .sort((a, b) => a.lead - b.lead);
-    return eligible.length ? eligible[0].value : null;
+    return [...dailySnapshots.entries()].sort(([dateA], [dateB]) => dateA.localeCompare(dateB)).map(([date, point]) => {
+      const quote = point[1];
+      return {
+        date,
+        time: point[0],
+        lead: Number(quote[0]),
+        mid: marketMid(quote),
+        bid: safeNumber(quote[4]),
+        ask: safeNumber(quote[5]),
+        models: modelValues(point),
+      };
+    });
   }
 
   function formatDateLabel(value) {
@@ -184,7 +133,7 @@
       <div class="weather-window-scroll"><button type="button" data-window-pan="left" aria-label="Move chart window earlier" ${state.windowStartDay <= 0 ? "disabled" : ""}>←</button>
         <input type="range" min="0" max="${range.maxStart}" step="1" value="${state.windowStartDay}" aria-label="Scroll through the available date range" data-window-start ${range.maxStart === 0 ? "disabled" : ""}>
         <button type="button" data-window-pan="right" aria-label="Move chart window later" ${state.windowStartDay >= range.maxStart ? "disabled" : ""}>→</button>
-      </div><p class="control-help">This range filters the event register and family timelines. Drag to pan; scroll over a family timeline to zoom.</p>
+      </div><p class="control-help">This range filters the event register and family timelines. Use presets or the date pickers to change the window; drag the slider to pan. Touchpad scrolling moves the page normally.</p>
     </div>`;
   }
 
@@ -221,7 +170,7 @@
       </section>
       <section class="state-panel weather-synthetic-notice" role="note" aria-label="Synthetic data warning">
         <strong>Generated fixture only — not observed market or weather data.</strong>
-        Quote anchors, the hourly price path between them, weather-model values, observations, and outcomes are simulated. Forecast fixture probabilities are conditioned on generated outcomes. Use this view to explore the interface and comparison workflow; it cannot show actual market inefficiency or forecast skill. No live source is queried.
+        Quote anchors, daily market probabilities, weather-model values, observations, and outcomes are simulated. Forecast fixture probabilities are conditioned on generated outcomes. Use this view to explore the interface and comparison workflow; it cannot show actual market inefficiency or forecast skill. No live source is queried.
       </section>
       <section class="panel weather-controls" aria-labelledby="weather-controls-title">
         <div class="section-heading"><div><p class="eyebrow">Narrow the event set</p><h2 id="weather-controls-title">Explore the fixture</h2></div><p id="weather-load-status" role="status">Loading generated events…</p></div>
@@ -327,7 +276,7 @@
     return `<section class="panel chart-panel weather-chart-panel">
       <div class="section-heading"><div><p class="eyebrow">Event timeline</p><h2>${esc(title)}</h2></div><span class="evidence-tag">Synthetic</span></div>
       <figure class="weather-figure">
-        <svg class="data-chart weather-chart" ${options.zoomable ? 'data-weather-zoom="true"' : ""} viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(description)}">
+        <svg class="data-chart weather-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(description)}">
           <title>${esc(title)}</title><desc>${esc(description)} Generated quote midpoints are shown only when the quote is simulated top-of-book and fresh. Forecast points appear only where fixture alignment checks pass.</desc>
           <defs><clipPath id="${clipId}"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"/></clipPath></defs>
           ${grid}<line class="chart-axis" x1="${left}" y1="${top}" x2="${left}" y2="${top + plotHeight}"/><line class="chart-axis" x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}"/>
@@ -355,7 +304,7 @@
       const labels = familyRows.map((row) => formatDateLabel(row.label));
       const xValues = familyRows.map((row) => Date.parse(`${row.label}T00:00:00Z`));
       const title = `${familyNames[family] || family} · simulated market vs weather models`;
-      const chart = lineChart(title, `Event-date means for ${familyNames[family] || family} under the current location and selected time-window filters`, labels, series, "Event valid date", { xValues, zoomable: true });
+      const chart = lineChart(title, `Event-date means for ${familyNames[family] || family} under the current location and selected time-window filters`, labels, series, "Event valid date", { xValues });
       return chart.replace("<section class=\"panel chart-panel weather-chart-panel\">", `<section class="panel chart-panel weather-chart-panel"><p class="weather-chart-count">${familyRows.length.toLocaleString()} event dates · event-level means within this family</p>`);
     }).join("")}</div>`;
   }
@@ -429,8 +378,8 @@
   function eventDetail(event) {
     const meta = eventMeta(event);
     const points = snapshots(event);
-    const history = syntheticMarketHistory(event);
-    const modelValuesByTime = modelNames.map((_, modelIndex) => history.map((point) => carriedModelAtLead(event, modelIndex, point.lead)));
+    const history = dailyMarketHistory(event);
+    const modelValuesByTime = modelNames.map((_, modelIndex) => history.map((point) => point.models[modelIndex]));
     const interval = history.map((_, pointIndex) => {
       const values = modelValuesByTime.map((model) => model[pointIndex]).filter((value) => value !== null);
       if (!values.length) return { mean: null, lower: null, upper: null };
@@ -439,24 +388,24 @@
       const radius = Math.max(0.025, 1.96 * Math.sqrt(variance));
       return { mean, lower: Math.max(0, mean - radius), upper: Math.min(1, mean + radius) };
     });
-    const outsideInterval = history.map((point, index) => interval[index].lower !== null && (point.mid < interval[index].lower || point.mid > interval[index].upper));
+    const outsideInterval = history.map((point, index) => point.mid !== null && interval[index].lower !== null && (point.mid < interval[index].lower || point.mid > interval[index].upper));
     const modelSeries = modelNames.map((label, index) => ({
-      label: `${label} · carried forecast`,
+      label: `${label} · daily aligned snapshot`,
       color: modelColors[index],
       dash: index === 1 ? "6 4" : "",
       values: modelValuesByTime[index],
-      width: 1.25,
+      width: 1.5,
       step: true,
     }));
     const series = [
       { label: "Synthetic bid–ask range", color: "#ff9652", bandColor: "#ff9652", lower: history.map((point) => point.bid), upper: history.map((point) => point.ask), values: history.map(() => null), bandOpacity: 0.12 },
       { label: "Illustrative model-disagreement band", color: "#c3a8ff", bandColor: "#a88bff", lower: interval.map((point) => point.lower), upper: interval.map((point) => point.upper), values: interval.map(() => null), bandOpacity: 0.16 },
       ...modelSeries,
-      { label: "Prediction-market YES implied probability", color: marketColor, width: 1.7, step: true, values: history.map((point) => point.mid), highlights: outsideInterval },
+      { label: "Prediction-market YES implied probability", color: marketColor, width: 2, step: true, values: history.map((point) => point.mid), highlights: outsideInterval },
     ];
-    const labels = history.map((point) => `${point.lead}h`);
+    const labels = history.map((point) => formatDateLabel(point.date));
     const xValues = history.map((point) => Date.parse(point.time));
-    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)}`, "Synthetic prediction-market implied YES probability through time, compared with three synthetic weather-model fixtures and an illustrative model disagreement band", labels, series, "Decision time (UTC) · synthetic hourly market path", { xValues });
+    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)}`, "Daily synthetic prediction-market YES probability compared with weather-model probabilities from the same daily decision snapshot", labels, series, "Decision date (UTC) · latest decision snapshot each day", { xValues });
     const latest = latestComparableSnapshot(event);
     const summary = latest ? latestSummary(event) : { market: null, modelMean: null, gap: null };
     const rows = points.map((point) => {
@@ -474,9 +423,9 @@
         ${metricCard("Synthetic resolution", Number(meta[13]) === 1 ? "YES" : "NO", `Generated value ${Number(meta[12]).toFixed(2)} ${esc(meta[6])}; not an observed weather record.`)}
       </div>
       ${chart}
-      <p class="chart-caption weather-event-caption">Outlined markers show times when the synthetic market midpoint sits outside the shaded model interval. That interval is a visualization only: it uses cross-model fixture spread with a 2.5 percentage-point display floor, is not statistically calibrated, and is not a confidence interval for real forecast skill. The hourly market path is generated between synthetic quote anchors; model lines carry the last eligible fixture snapshot forward. Neither is observed venue data.</p>
+      <p class="chart-caption weather-event-caption">One point per UTC decision date: when multiple eligible quote snapshots exist that day, the chart uses the latest one and the model probabilities recorded in that same snapshot. Missing quote or alignment-eligible model values are left blank. Outlined markers show dates when the synthetic market midpoint sits outside the shaded model interval. The band uses cross-model fixture spread with a 2.5 percentage-point display floor; it is not statistically calibrated or a confidence interval. All values are synthetic, not observed venue data.</p>
       <section class="panel weather-snapshot-panel" aria-labelledby="weather-snapshots-title">
-        <div class="section-heading"><div><p class="eyebrow">Source fixture points</p><h3 id="weather-snapshots-title">Decision snapshots and model probabilities</h3></div><span class="status-line">${points.length} snapshots · ${history.length} simulated hourly prices · ${modelNames.length} model fixtures</span></div>
+        <div class="section-heading"><div><p class="eyebrow">Source fixture points</p><h3 id="weather-snapshots-title">Decision snapshots and model probabilities</h3></div><span class="status-line">${points.length} snapshots · ${history.length} daily chart points · ${modelNames.length} model fixtures</span></div>
         <div class="table-scroll"><table class="weather-snapshot-table"><caption>Generated quote proxy and forecast fixture values at every decision time</caption>
           <thead><tr><th scope="col">Decision time UTC</th><th scope="col">Lead</th><th scope="col">Generated YES bid / ask</th>${modelNames.map((name) => `<th scope="col">${esc(name)} probability</th>`).join("")}</tr></thead><tbody>${rows}</tbody>
         </table></div>
@@ -610,20 +559,6 @@
         } else state.windowStartDay = nextStart;
         renderResults(root, data, state);
       });
-      root.addEventListener("wheel", (event) => {
-        if (!event.target.closest("svg[data-weather-zoom]") || Math.abs(event.deltaY) < 3) return;
-        event.preventDefault();
-        const range = dateWindow(filteredEvents(data, state), state);
-        const totalDays = range.maxStart + range.span;
-        const nextSpan = event.deltaY < 0
-          ? Math.min(totalDays, Math.max(Math.min(7, totalDays), Math.round(range.span * 0.75)))
-          : Math.min(totalDays, Math.round(range.span * 1.3));
-        const center = state.windowStartDay + range.span / 2;
-        state.customRange = false;
-        state.windowDays = Math.max(1, nextSpan);
-        state.windowStartDay = Math.max(0, Math.min(totalDays - nextSpan, Math.round(center - nextSpan / 2)));
-        renderResults(root, data, state);
-      }, { passive: false });
       if (status) status.textContent = `Loaded ${data.meta.event_count.toLocaleString()} generated events · SHA-256 ${data.meta.fixture_sha256.slice(0, 12)}…`;
       update();
     }).catch((error) => {
