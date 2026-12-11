@@ -1,7 +1,8 @@
 # Dashboard deployment profile
 
-**Reviewed:** 2026-12-10  
-**Status:** local three-tab prototype with a separate temporary options showcase archive; persistent staging host not confirmed  
+**Reviewed:** 2026-12-11
+
+**Status:** midnight-blue local three-tab prototype with a separate temporary options showcase archive; persistent staging host not confirmed
 **Scope:** static educational dashboard only. This is not production or public-hosting approval.
 
 ## Current deployment facts
