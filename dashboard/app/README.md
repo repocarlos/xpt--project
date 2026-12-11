@@ -30,7 +30,9 @@ The results are exploratory model diagnostics. Raw curves are non-monotone in 82
 
 ## Weather event explorer
 
-The Weather tab includes a compressed static bundle for the generated 2024–2025 fixture: 29,240 events, 116,960 decision snapshots, and all three fixture-model records at each snapshot. It provides family, city, year, and text filters; a paginated event register; a daily filtered timeline; and a selected-event timeline with every quote/model snapshot and alignment flag. The bundle is explicitly synthetic and makes no empirical claim. Forecast probabilities were generated conditionally on fixture outcomes.
+The Weather tab includes a compressed static bundle for the generated 2024–2025 fixture: 29,240 events, 116,960 decision snapshots, and all three fixture-model records at each snapshot. It provides family, city, year, and text filters; a paginated event register; and a date-windowed family timeline. Choose 30 days, 90 days, 6 months, 1 year, or all dates; drag the range control to pan, or use the mouse wheel over a family chart to zoom.
+
+For the selected event, the interface deterministically expands the synthetic quote snapshots into an hourly YES-midpoint path between the available quote anchors. The synthetic weather-model series hold their last alignment-eligible snapshot until a newer snapshot appears. The generated market path, model values, observations, and outcomes are all simulated; forecast fixture probabilities were generated conditionally on fixture outcomes. Nothing in this preview is observed venue history or evidence of market inefficiency or forecast skill. The app makes no live market-data request.
 
 The committed `weather-data.json.gz` bundle is reproducible from the synthetic fixture with:
 
@@ -38,4 +40,4 @@ The committed `weather-data.json.gz` bundle is reproducible from the synthetic f
 python3 dashboard/app/build_weather_data.py weather/research/fixtures/synthetic_weather_timeseries.parquet dashboard/app/weather-data.json.gz
 ```
 
-The fixture path is delivered by the Weather research work. The packer checks its SHA-256 before producing the dashboard bundle. The local app uses the browser's gzip decompression support and makes no live market-data request. The Cross-venue tab remains a placeholder until its reviewed study data and findings are integrated. Missing values are shown as unavailable, not zero.
+The fixture path is delivered by the Weather research work. The packer checks its SHA-256 before producing the dashboard bundle. The local app uses the browser's gzip decompression support and generates the selected-event hourly quote path from its synthetic anchors. The Cross-venue tab remains a placeholder until its reviewed study data and findings are integrated. Missing values are shown as unavailable, not zero.
