@@ -201,6 +201,7 @@ function optionsPage() {
       <a class="text-link" href="#/">← Back to all three studies</a>`;
   }
   const dates = optionData.sessions.map((session) => session.date);
+  const firstDate = dates[0];
   const latest = dates[dates.length - 1];
   return `
     <p class="eyebrow"><a href="#/">Dashboard</a> / Options</p>
@@ -216,8 +217,9 @@ function optionsPage() {
     </section>
     <section class="panel options-controls" aria-labelledby="controls-title">
       <div><p class="eyebrow">Choose a slice</p><h2 id="controls-title">Daily view</h2></div>
-      <label>Date
-        <select id="session-select" aria-label="Choose SPY session date">${dates.map((date) => `<option value="${escapeHtml(date)}" ${date === latest ? "selected" : ""}>${escapeHtml(date)}</option>`).join("")}</select>
+      <label>Session date
+        <input id="session-select" type="date" min="${escapeHtml(firstDate)}" max="${escapeHtml(latest)}" value="${escapeHtml(latest)}" aria-label="Choose SPY session date" aria-describedby="session-date-help">
+        <small class="control-help" id="session-date-help">Saved sessions: ${escapeHtml(firstDate)} to ${escapeHtml(latest)}. Dates without an archived session will be marked unavailable.</small>
       </label>
       <label>Smoothing λ
         <select id="lambda-select" aria-label="Choose smoothing strength">
@@ -318,10 +320,12 @@ function mountOptionsControls() {
   const tailControl = document.querySelector("#tail-select");
   const output = document.querySelector("#options-dashboard");
   if (!dateControl || !lambdaControl || !tailControl || !output) return;
+  const firstDate = optionData.sessions[0].date;
+  const lastDate = optionData.sessions[optionData.sessions.length - 1].date;
   const update = () => {
     const session = selectedSession(dateControl.value);
     if (!session) {
-      output.innerHTML = `<section class="state-panel"><h2>Session unavailable</h2><p>No data is recorded for the selected date.</p></section>`;
+      output.innerHTML = `<section class="state-panel"><h2>No data for that date</h2><p>This sample contains saved sessions from ${escapeHtml(firstDate)} through ${escapeHtml(lastDate)}. It only includes dates with archived market observations; choose another date in the calendar.</p></section>`;
       return;
     }
     session.selectedTail = tailControl.value;
