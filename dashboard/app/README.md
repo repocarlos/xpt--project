@@ -28,4 +28,14 @@ The Options tab presents one daily expiry slice at a time. Readers can select a 
 
 The results are exploratory model diagnostics. Raw curves are non-monotone in 82 of 83 sessions; inferred volatility changes substantially across smoothing choices. The curves do not use historical bid/ask or depth, and the fitted forward comes from the same PM prices. The tab does not show a PM-versus-listed IV gap, claim executable prices, or recommend a trade. A separate text card describes the limitations of post-close listed-IV context; it is not a matched benchmark.
 
-The listed study tabs are placeholders until their reviewed data and findings are integrated. The app never makes market-data requests. Missing data is shown as unavailable, not zero.
+## Weather event explorer
+
+The Weather tab includes a compressed static bundle for the generated 2024–2025 fixture: 29,240 events, 116,960 decision snapshots, and all three fixture-model records at each snapshot. It provides family, city, year, and text filters; a paginated event register; a daily filtered timeline; and a selected-event timeline with every quote/model snapshot and alignment flag. The bundle is explicitly synthetic and makes no empirical claim. Forecast probabilities were generated conditionally on fixture outcomes.
+
+The committed `weather-data.json.gz` bundle is reproducible from the synthetic fixture with:
+
+```sh
+python3 dashboard/app/build_weather_data.py weather/research/fixtures/synthetic_weather_timeseries.parquet dashboard/app/weather-data.json.gz
+```
+
+The fixture path is delivered by the Weather research work. The packer checks its SHA-256 before producing the dashboard bundle. The local app uses the browser's gzip decompression support and makes no live market-data request. The Cross-venue tab remains a placeholder until its reviewed study data and findings are integrated. Missing values are shown as unavailable, not zero.

@@ -2,9 +2,9 @@ const studies = {
   weather: {
     label: "Weather",
     title: "Weather markets",
-    status: "Research tab · data not connected",
-    summary: "Explore how selected weather-market prices compare with forecast probabilities, with station and settlement rules made clear.",
-    detail: "The weather pilot focuses on selected daily temperature buckets. It will show forecast and market observations separately, with their source, time, and calibration limitations.",
+    status: "Synthetic event explorer · 2024–2025",
+    summary: "Browse every generated event, its quote-and-forecast timeline, and comparisons among three model fixtures.",
+    detail: "The Weather tab is a complete synthetic-data visualization rehearsal. Its generated quotes, outcomes, and forecasts are not empirical market evidence.",
   },
   "cross-venue": {
     label: "Polymarket vs Kalshi",
@@ -339,7 +339,7 @@ function render() {
   const route = window.location.hash || "#/";
   if (route === "#/") app.innerHTML = homePage();
   else if (route === "#/studies/options") app.innerHTML = optionsPage();
-  else if (route === "#/studies/weather") app.innerHTML = placeholderPage("weather");
+  else if (route === "#/studies/weather") app.innerHTML = weatherPage();
   else if (route === "#/studies/cross-venue") app.innerHTML = placeholderPage("cross-venue");
   else app.innerHTML = `<section class="state-panel"><h1>Page not found</h1><p>That page is not part of this prototype.</p><a href="#/">Return to the dashboard</a></section>`;
 
@@ -348,6 +348,7 @@ function render() {
     else link.removeAttribute("aria-current");
   }
   if (route === "#/studies/options") mountOptionsControls();
+  if (route === "#/studies/weather") mountWeatherControls();
 }
 
 window.addEventListener("hashchange", render);
