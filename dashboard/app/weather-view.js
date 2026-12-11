@@ -6,8 +6,8 @@
     snowfall: "Snowfall",
   };
   const modelNames = ["Synthetic weather model A", "Synthetic weather model B", "Synthetic weather model C"];
-  const modelColors = ["#087f8c", "#b76a18", "#7160bd"];
-  const marketColor = "#167b56";
+  const modelColors = ["#4bbcff", "#f1c75b", "#b49aff"];
+  const marketColor = "#ff9652";
   let weatherDataPromise;
   let chartSequence = 0;
 
@@ -148,16 +148,26 @@
     const lastMs = Date.parse(`${dates[dates.length - 1]}T00:00:00Z`);
     const totalDays = Math.max(1, Math.floor((lastMs - firstMs) / 86_400_000) + 1);
     const requested = state.windowDays === "all" ? totalDays : Number(state.windowDays) || 90;
-    const span = Math.min(totalDays, Math.max(1, requested));
+    const customSpan = Math.floor((Date.parse(`${state.customEnd}T00:00:00Z`) - Date.parse(`${state.customStart}T00:00:00Z`)) / 86_400_000) + 1;
+    const span = state.customRange && Number.isFinite(customSpan)
+      ? Math.min(totalDays, Math.max(1, customSpan))
+      : Math.min(totalDays, Math.max(1, requested));
     const maxStart = totalDays - span;
     if (state.windowStartDay === null || state.windowStartDay === undefined) state.windowStartDay = maxStart;
+    if (state.customRange && state.customStart) {
+      const requestedStart = Date.parse(`${state.customStart}T00:00:00Z`);
+      state.windowStartDay = Math.max(0, Math.min(maxStart, Math.round((requestedStart - firstMs) / 86_400_000)));
+    }
     state.windowStartDay = Math.max(0, Math.min(maxStart, Number(state.windowStartDay) || 0));
     const startMs = firstMs + state.windowStartDay * 86_400_000;
     const endMs = Math.min(lastMs, startMs + (span - 1) * 86_400_000);
     return {
       start: new Date(startMs).toISOString().slice(0, 10),
       end: new Date(endMs).toISOString().slice(0, 10),
-      firstDay: 0,
+      firstDate: dates[0],
+      lastDate: dates[dates.length - 1],
+      firstMs,
+      lastMs,
       maxStart,
       span,
     };
@@ -165,15 +175,16 @@
 
   function windowControls(range, state) {
     const choices = [[30, "30d"], [90, "90d"], [180, "6m"], [365, "1y"], ["all", "All"]];
-    const active = (value) => String(state.windowDays) === String(value) ? " aria-pressed=\"true\"" : " aria-pressed=\"false\"";
+    const active = (value) => !state.customRange && String(state.windowDays) === String(value) ? " aria-pressed=\"true\"" : " aria-pressed=\"false\"";
     return `<div class="weather-window" aria-label="Chart time window">
-      <div class="weather-window-top"><div><strong>Chart window</strong><span class="weather-window-dates">${esc(formatDateLabel(range.start))} — ${esc(formatDateLabel(range.end))}</span></div>
+      <div class="weather-window-top"><div><strong>Event date range</strong><span class="weather-window-dates">${esc(formatDateLabel(range.start))} — ${esc(formatDateLabel(range.end))}</span></div>
         <div class="weather-window-presets" role="group" aria-label="Choose chart window">${choices.map(([value, label]) => `<button type="button" data-window-span="${value}"${active(value)}>${label}</button>`).join("")}</div>
       </div>
+      <div class="weather-custom-range"><label>From<input type="date" data-window-date="start" min="${esc(range.firstDate || "")}" max="${esc(range.lastDate || "")}" value="${esc(range.start)}"></label><label>Through<input type="date" data-window-date="end" min="${esc(range.firstDate || "")}" max="${esc(range.lastDate || "")}" value="${esc(range.end)}"></label><span>Select exact dates, including any month or partial month.</span></div>
       <div class="weather-window-scroll"><button type="button" data-window-pan="left" aria-label="Move chart window earlier" ${state.windowStartDay <= 0 ? "disabled" : ""}>←</button>
         <input type="range" min="0" max="${range.maxStart}" step="1" value="${state.windowStartDay}" aria-label="Scroll through the available date range" data-window-start ${range.maxStart === 0 ? "disabled" : ""}>
         <button type="button" data-window-pan="right" aria-label="Move chart window later" ${state.windowStartDay >= range.maxStart ? "disabled" : ""}>→</button>
-      </div><p class="control-help">Drag the range to pan. Scroll over a chart to zoom around its center.</p>
+      </div><p class="control-help">This range filters the event register and family timelines. Drag to pan; scroll over a family timeline to zoom.</p>
     </div>`;
   }
 
@@ -282,17 +293,37 @@
     const tickIndices = [...new Set([0, Math.floor((count - 1) / 4), Math.floor((count - 1) / 2), Math.floor(3 * (count - 1) / 4), count - 1])];
     const xTicks = tickIndices.map((index) => `<text class="chart-tick" x="${x(index)}" y="${height - 38}" text-anchor="middle">${esc(labels[index] || "")}</text>`).join("");
     const clipId = `weather-clip-${++chartSequence}`;
+    const bands = series.filter((item) => Array.isArray(item.lower) && Array.isArray(item.upper)).map((item) => {
+      const segments = [];
+      let segment = [];
+      item.lower.forEach((lower, index) => {
+        if (safeNumber(lower) === null || safeNumber(item.upper[index]) === null) {
+          if (segment.length) segments.push(segment);
+          segment = [];
+        } else segment.push(index);
+      });
+      if (segment.length) segments.push(segment);
+      return segments.map((indices) => {
+        const upper = indices.map((index) => `${x(index).toFixed(1)},${y(item.upper[index]).toFixed(1)}`).join(" L");
+        const lower = [...indices].reverse().map((index) => `${x(index).toFixed(1)},${y(item.lower[index]).toFixed(1)}`).join(" L");
+        return `<path d="M${upper} L${lower} Z" fill="${item.bandColor || item.color}" fill-opacity="${item.bandOpacity || 0.16}" stroke="none" clip-path="url(#${clipId})"/>`;
+      }).join("");
+    }).join("");
     const plot = series.map((item) => {
       let path = ""; let drawing = false;
       item.values.forEach((value, index) => {
         if (safeNumber(value) === null) { drawing = false; return; }
-        path += `${drawing ? " L" : " M"}${x(index).toFixed(1)} ${y(Number(value)).toFixed(1)}`;
+        if (drawing && item.step) {
+          const previous = Number(item.values[index - 1]);
+          path += ` L${x(index).toFixed(1)} ${y(previous).toFixed(1)} L${x(index).toFixed(1)} ${y(Number(value)).toFixed(1)}`;
+        } else path += `${drawing ? " L" : " M"}${x(index).toFixed(1)} ${y(Number(value)).toFixed(1)}`;
         drawing = true;
       });
-      const points = labels.length <= 12 || item.showMarkers ? item.values.map((value, index) => safeNumber(value) === null ? "" : `<circle cx="${x(index)}" cy="${y(Number(value))}" r="${labels.length > 12 ? 2.3 : 4}" fill="${item.color}"><title>${esc(item.label)} · ${esc(labels[index])}: ${percent(value)}</title></circle>`).join("") : "";
-      return `<path d="${path}" fill="none" stroke="${item.color}" stroke-width="${item.width || 2.4}" ${item.dash ? `stroke-dasharray="${item.dash}"` : ""} stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="geometricPrecision" clip-path="url(#${clipId})"/>${points}`;
+      const points = labels.length <= 12 || item.showMarkers ? item.values.map((value, index) => safeNumber(value) === null ? "" : `<circle cx="${x(index)}" cy="${y(Number(value))}" r="${labels.length > 12 ? 1.8 : 3}" fill="${item.color}"><title>${esc(item.label)} · ${esc(labels[index])}: ${percent(value)}</title></circle>`).join("") : "";
+      const divergence = item.highlights ? item.values.map((value, index) => item.highlights[index] && safeNumber(value) !== null ? `<circle class="weather-divergence-point" cx="${x(index)}" cy="${y(Number(value))}" r="4"><title>Market midpoint outside illustrative model interval · ${esc(labels[index])}: ${percent(value)}</title></circle>` : "").join("") : "";
+      return `<path d="${path}" fill="none" stroke="${item.color}" stroke-width="${item.width || 1.5}" ${item.dash ? `stroke-dasharray="${item.dash}"` : ""} stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="geometricPrecision" clip-path="url(#${clipId})"/>${points}${divergence}`;
     }).join("");
-    const legend = series.map((item) => `<span class="weather-legend-item"><i style="--series-color:${item.color};${item.dash ? `--series-dash:${item.dash}` : ""}"></i>${esc(item.label)}</span>`).join("");
+    const legend = series.map((item) => `<span class="weather-legend-item"><i style="--series-color:${item.color};${item.dash ? `--series-dash:${item.dash}` : ""};${item.lower ? `--series-band:${item.bandColor || item.color}` : ""}"></i>${esc(item.label)}</span>`).join("");
     return `<section class="panel chart-panel weather-chart-panel">
       <div class="section-heading"><div><p class="eyebrow">Event timeline</p><h2>${esc(title)}</h2></div><span class="evidence-tag">Synthetic</span></div>
       <figure class="weather-figure">
@@ -300,7 +331,7 @@
           <title>${esc(title)}</title><desc>${esc(description)} Generated quote midpoints are shown only when the quote is simulated top-of-book and fresh. Forecast points appear only where fixture alignment checks pass.</desc>
           <defs><clipPath id="${clipId}"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"/></clipPath></defs>
           ${grid}<line class="chart-axis" x1="${left}" y1="${top}" x2="${left}" y2="${top + plotHeight}"/><line class="chart-axis" x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}"/>
-          ${plot}${xTicks}<text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 8}" text-anchor="middle">${esc(axisLabel)}</text>
+          ${bands}${plot}${xTicks}<text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 8}" text-anchor="middle">${esc(axisLabel)}</text>
           <text class="chart-axis-label" transform="translate(19 ${top + plotHeight / 2}) rotate(-90)" text-anchor="middle">YES probability</text>
         </svg>
         <figcaption class="weather-legend">${legend}</figcaption>
@@ -313,13 +344,13 @@
     if (!events.length) return `<section class="state-panel"><h2>No events in this filter</h2><p>Change the family, location, year, or search text to see the time series.</p></section>`;
     const range = dateWindow(events, state);
     const rows = dailyAverageSeries(events).filter((row) => row.label >= range.start && row.label <= range.end);
-    if (!rows.length) return `${windowControls(range, state)}<section class="state-panel"><h2>No comparable generated points in this filter</h2><p>Missing quote or alignment values are shown as unavailable, not zero.</p></section>`;
+    if (!rows.length) return `<section class="state-panel"><h2>No comparable generated points in this filter</h2><p>Missing quote or alignment values are shown as unavailable, not zero.</p></section>`;
     const families = [...new Set(rows.map((row) => row.family))];
-    return `${windowControls(range, state)}<div class="weather-family-trends">${families.map((family) => {
+    return `<div class="weather-family-trends">${families.map((family) => {
       const familyRows = rows.filter((row) => row.family === family);
       const series = [
-        { label: "Synthetic market midpoint · event-date mean", color: marketColor, values: familyRows.map((row) => row.market), width: 2.8 },
-        ...modelNames.map((label, index) => ({ label, color: modelColors[index], dash: index === 1 ? "6 4" : "", values: familyRows.map((row) => row.models[index]), width: 2.2 })),
+        { label: "Synthetic market midpoint · event-date mean", color: marketColor, values: familyRows.map((row) => row.market), width: 1.6 },
+        ...modelNames.map((label, index) => ({ label, color: modelColors[index], dash: index === 1 ? "6 4" : "", values: familyRows.map((row) => row.models[index]), width: 1.2 })),
       ];
       const labels = familyRows.map((row) => formatDateLabel(row.label));
       const xValues = familyRows.map((row) => Date.parse(`${row.label}T00:00:00Z`));
@@ -399,20 +430,33 @@
     const meta = eventMeta(event);
     const points = snapshots(event);
     const history = syntheticMarketHistory(event);
+    const modelValuesByTime = modelNames.map((_, modelIndex) => history.map((point) => carriedModelAtLead(event, modelIndex, point.lead)));
+    const interval = history.map((_, pointIndex) => {
+      const values = modelValuesByTime.map((model) => model[pointIndex]).filter((value) => value !== null);
+      if (!values.length) return { mean: null, lower: null, upper: null };
+      const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+      const variance = values.length > 1 ? values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (values.length - 1) : 0;
+      const radius = Math.max(0.025, 1.96 * Math.sqrt(variance));
+      return { mean, lower: Math.max(0, mean - radius), upper: Math.min(1, mean + radius) };
+    });
+    const outsideInterval = history.map((point, index) => interval[index].lower !== null && (point.mid < interval[index].lower || point.mid > interval[index].upper));
     const modelSeries = modelNames.map((label, index) => ({
       label: `${label} · carried forecast`,
       color: modelColors[index],
-      dash: index === 1 ? "8 5" : "",
-      values: history.map((point) => carriedModelAtLead(event, index, point.lead)),
-      width: 2.1,
+      dash: index === 1 ? "6 4" : "",
+      values: modelValuesByTime[index],
+      width: 1.25,
+      step: true,
     }));
     const series = [
-      { label: "Simulated prediction-market YES midpoint", color: marketColor, width: 2.8, values: history.map((point) => point.mid) },
+      { label: "Synthetic bid–ask range", color: "#ff9652", bandColor: "#ff9652", lower: history.map((point) => point.bid), upper: history.map((point) => point.ask), values: history.map(() => null), bandOpacity: 0.12 },
+      { label: "Illustrative model-disagreement band", color: "#c3a8ff", bandColor: "#a88bff", lower: interval.map((point) => point.lower), upper: interval.map((point) => point.upper), values: interval.map(() => null), bandOpacity: 0.16 },
       ...modelSeries,
+      { label: "Prediction-market YES implied probability", color: marketColor, width: 1.7, step: true, values: history.map((point) => point.mid), highlights: outsideInterval },
     ];
     const labels = history.map((point) => `${point.lead}h`);
     const xValues = history.map((point) => Date.parse(point.time));
-    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)}`, "Hourly synthetic prediction-market price path compared with carried synthetic weather-model forecast snapshots", labels, series, "Decision time (UTC) · hourly simulated market path", { xValues });
+    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)}`, "Synthetic prediction-market implied YES probability through time, compared with three synthetic weather-model fixtures and an illustrative model disagreement band", labels, series, "Decision time (UTC) · synthetic hourly market path", { xValues });
     const latest = latestComparableSnapshot(event);
     const summary = latest ? latestSummary(event) : { market: null, modelMean: null, gap: null };
     const rows = points.map((point) => {
@@ -430,7 +474,7 @@
         ${metricCard("Synthetic resolution", Number(meta[13]) === 1 ? "YES" : "NO", `Generated value ${Number(meta[12]).toFixed(2)} ${esc(meta[6])}; not an observed weather record.`)}
       </div>
       ${chart}
-      <p class="chart-caption weather-event-caption">The hourly price path is generated deterministically between the existing synthetic quote anchors. Model lines carry the last eligible forecast snapshot forward until the next snapshot; these are synthetic fixtures, not observed venue prices or independent production forecasts.</p>
+      <p class="chart-caption weather-event-caption">Outlined markers show times when the synthetic market midpoint sits outside the shaded model interval. That interval is a visualization only: it uses cross-model fixture spread with a 2.5 percentage-point display floor, is not statistically calibrated, and is not a confidence interval for real forecast skill. The hourly market path is generated between synthetic quote anchors; model lines carry the last eligible fixture snapshot forward. Neither is observed venue data.</p>
       <section class="panel weather-snapshot-panel" aria-labelledby="weather-snapshots-title">
         <div class="section-heading"><div><p class="eyebrow">Source fixture points</p><h3 id="weather-snapshots-title">Decision snapshots and model probabilities</h3></div><span class="status-line">${points.length} snapshots · ${history.length} simulated hourly prices · ${modelNames.length} model fixtures</span></div>
         <div class="table-scroll"><table class="weather-snapshot-table"><caption>Generated quote proxy and forecast fixture values at every decision time</caption>
@@ -441,7 +485,9 @@
   }
 
   function renderResults(root, data, state) {
-    const matches = filteredEvents(data, state);
+    const cohortEvents = filteredEvents(data, state);
+    const selectedWindow = dateWindow(cohortEvents, state);
+    const matches = cohortEvents.filter((event) => eventDate(event) >= selectedWindow.start && eventDate(event) <= selectedWindow.end);
     const ids = new Set(matches.map((event) => event[0]));
     if (!ids.has(state.selectedId)) {
       const newest = matches.reduce((current, event) => !current || eventDate(event) > eventDate(current) ? event : current, null);
@@ -452,8 +498,10 @@
     const familyLabel = state.family === "all" ? "All families" : familyNames[state.family];
     const range = matches.length ? `${(page.start + 1).toLocaleString()}–${page.end.toLocaleString()} of ${matches.length.toLocaleString()}` : "0 events";
     root.innerHTML = `
+      ${cohortEvents.length ? windowControls(selectedWindow, state) : ""}
+      ${selected ? eventDetail(selected) : `<section class="state-panel"><h2>No selected event in this date range</h2><p>Expand the chart window or change the filters to inspect an event.</p></section>`}
       <section class="metric-grid weather-summary-metrics" aria-label="Filtered fixture summary">${summaryMetrics(matches)}</section>
-      <section aria-label="Filtered weather event timeline">${cohortChart(matches)}</section>
+      <section aria-label="Filtered weather event timeline">${cohortChart(cohortEvents, state)}</section>
       <section class="panel weather-events-panel" aria-labelledby="weather-events-title">
         <div class="section-heading"><div><p class="eyebrow">Event register</p><h2 id="weather-events-title">Every matching event</h2></div><span class="scope-tag">${esc(familyLabel)} · ${esc(range)}</span></div>
         <p class="status-line">Select an event to inspect all of its decision-time snapshots. The table contains the full filtered event set and is paginated for readability.</p>
@@ -461,8 +509,7 @@
           <thead><tr><th scope="col">Event / location</th><th scope="col">Valid date</th><th scope="col">Generated condition</th><th scope="col">Generated YES midpoint</th><th scope="col">Aligned model mean</th><th scope="col">Model − market</th><th scope="col">Generated outcome</th></tr></thead><tbody>${page.rows}</tbody></table></div>
           <div class="weather-pagination"><span>${esc(range)}</span><div><button type="button" data-page="previous" ${state.page <= 0 ? "disabled" : ""}>Previous</button><span>Page ${state.page + 1} of ${page.totalPages}</span><button type="button" data-page="next" ${state.page + 1 >= page.totalPages ? "disabled" : ""}>Next</button></div></div>`
           : `<div class="state-panel"><h3>No events match these filters</h3><p>Change the family, location, year, or search text. No unavailable values are replaced with zero.</p></div>`}
-      </section>
-      ${selected ? eventDetail(selected) : ""}`;
+      </section>`;
   }
 
   function mountWeatherControls() {
@@ -482,7 +529,7 @@
       const cities = [...new Set(data.events.map((event) => event[1][1]))].sort();
       familyControl.innerHTML += families.map((family) => `<option value="${esc(family)}">${esc(familyNames[family] || family)}</option>`).join("");
       cityControl.innerHTML += cities.map((city) => `<option value="${esc(city)}">${esc(city)}</option>`).join("");
-      const state = { family: "all", city: "all", year: "all", sort: "date-desc", query: "", selectedId: "", page: 0, pageSize: 25, windowDays: 90, windowStartDay: null };
+      const state = { family: "all", city: "all", year: "all", sort: "date-desc", query: "", selectedId: "", page: 0, pageSize: 25, windowDays: 90, windowStartDay: null, customRange: false, customStart: "", customEnd: "" };
       root.dataset.loading = "false";
       root.dataset.loaded = "true";
       const update = (resetPage = true) => {
@@ -506,6 +553,7 @@
       root.addEventListener("click", (event) => {
         const spanButton = event.target.closest("button[data-window-span]");
         if (spanButton) {
+          state.customRange = false;
           state.windowDays = spanButton.dataset.windowSpan === "all" ? "all" : Number(spanButton.dataset.windowSpan);
           state.windowStartDay = null;
           renderResults(root, data, state);
@@ -515,7 +563,11 @@
         if (panButton) {
           const range = dateWindow(filteredEvents(data, state), state);
           const shift = Math.max(1, Math.floor(range.span * 0.35));
-          state.windowStartDay = Math.max(0, Math.min(range.maxStart, state.windowStartDay + (panButton.dataset.windowPan === "right" ? shift : -shift)));
+          const nextStart = Math.max(0, Math.min(range.maxStart, state.windowStartDay + (panButton.dataset.windowPan === "right" ? shift : -shift)));
+          if (state.customRange) {
+            state.customStart = new Date(range.firstMs + nextStart * 86_400_000).toISOString().slice(0, 10);
+            state.customEnd = new Date(range.firstMs + (nextStart + range.span - 1) * 86_400_000).toISOString().slice(0, 10);
+          } else state.windowStartDay = nextStart;
           renderResults(root, data, state);
           return;
         }
@@ -533,8 +585,29 @@
         }
       });
       root.addEventListener("change", (event) => {
+        if (event.target.matches("input[data-window-date]")) {
+          const range = dateWindow(filteredEvents(data, state), state);
+          const role = event.target.dataset.windowDate;
+          state.customRange = true;
+          if (role === "start") state.customStart = event.target.value;
+          else state.customEnd = event.target.value;
+          if (!state.customStart) state.customStart = range.start;
+          if (!state.customEnd) state.customEnd = range.end;
+          if (state.customStart > state.customEnd) {
+            if (role === "start") state.customEnd = state.customStart;
+            else state.customStart = state.customEnd;
+          }
+          state.windowStartDay = null;
+          renderResults(root, data, state);
+          return;
+        }
         if (!event.target.matches("input[data-window-start]")) return;
-        state.windowStartDay = Number(event.target.value);
+        const range = dateWindow(filteredEvents(data, state), state);
+        const nextStart = Number(event.target.value);
+        if (state.customRange) {
+          state.customStart = new Date(range.firstMs + nextStart * 86_400_000).toISOString().slice(0, 10);
+          state.customEnd = new Date(range.firstMs + (nextStart + range.span - 1) * 86_400_000).toISOString().slice(0, 10);
+        } else state.windowStartDay = nextStart;
         renderResults(root, data, state);
       });
       root.addEventListener("wheel", (event) => {
@@ -546,6 +619,7 @@
           ? Math.min(totalDays, Math.max(Math.min(7, totalDays), Math.round(range.span * 0.75)))
           : Math.min(totalDays, Math.round(range.span * 1.3));
         const center = state.windowStartDay + range.span / 2;
+        state.customRange = false;
         state.windowDays = Math.max(1, nextSpan);
         state.windowStartDay = Math.max(0, Math.min(totalDays - nextSpan, Math.round(center - nextSpan / 2)));
         renderResults(root, data, state);
