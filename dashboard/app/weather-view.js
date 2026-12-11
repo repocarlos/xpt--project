@@ -96,6 +96,11 @@
     const firstMs = Date.parse(`${dates[0]}T00:00:00Z`);
     const lastMs = Date.parse(`${dates[dates.length - 1]}T00:00:00Z`);
     const totalDays = Math.max(1, Math.floor((lastMs - firstMs) / 86_400_000) + 1);
+    if (state.customRange) {
+      state.customStart = state.customStart < dates[0] ? dates[0] : state.customStart > dates[dates.length - 1] ? dates[dates.length - 1] : state.customStart;
+      state.customEnd = state.customEnd < dates[0] ? dates[0] : state.customEnd > dates[dates.length - 1] ? dates[dates.length - 1] : state.customEnd;
+      if (state.customEnd < state.customStart) state.customEnd = state.customStart;
+    }
     const requested = state.windowDays === "all" ? totalDays : Number(state.windowDays) || 90;
     const customSpan = Math.floor((Date.parse(`${state.customEnd}T00:00:00Z`) - Date.parse(`${state.customStart}T00:00:00Z`)) / 86_400_000) + 1;
     const span = state.customRange && Number.isFinite(customSpan)
@@ -122,6 +127,54 @@
     };
   }
 
+  function monthKey(value) {
+    return String(value || "").slice(0, 7);
+  }
+
+  function shiftMonth(value, amount) {
+    const date = new Date(`${value || "2000-01"}-01T00:00:00Z`);
+    date.setUTCMonth(date.getUTCMonth() + amount);
+    return date.toISOString().slice(0, 7);
+  }
+
+  function calendarMarkup(range, state) {
+    const firstMonth = monthKey(range.firstDate);
+    const lastMonth = monthKey(range.lastDate);
+    const visibleMonth = state.calendarMonth || shiftMonth(monthKey(state.customRange ? state.customStart : range.end), -1);
+    const month = visibleMonth < firstMonth ? firstMonth : visibleMonth > lastMonth ? shiftMonth(lastMonth, -1) : visibleMonth;
+    const nextMonth = shiftMonth(month, 1);
+    const selectedStart = state.customRange ? state.customStart : range.start;
+    const selectedEnd = state.customRange ? state.customEnd : range.end;
+    const canGoBack = month > firstMonth;
+    const canGoForward = nextMonth < lastMonth;
+    const selectingEnd = state.calendarSelectingEnd;
+    const status = selectingEnd ? `Start ${formatDateLabel(state.customStart)} selected · choose an end date` : state.customRange ? `${formatDateLabel(selectedStart)} — ${formatDateLabel(selectedEnd)}` : "Choose a start date";
+    const renderMonth = (monthKeyValue) => {
+      const first = new Date(`${monthKeyValue}-01T00:00:00Z`);
+      const year = first.getUTCFullYear();
+      const monthIndex = first.getUTCMonth();
+      const days = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+      const offset = first.getUTCDay();
+      const title = first.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+      const cells = Array.from({ length: offset }, () => `<span class="weather-calendar-blank" aria-hidden="true"></span>`);
+      for (let day = 1; day <= days; day += 1) {
+        const date = `${monthKeyValue}-${String(day).padStart(2, "0")}`;
+        const disabled = date < range.firstDate || date > range.lastDate;
+        const inRange = date >= selectedStart && date <= selectedEnd;
+        const endpoint = date === selectedStart || date === selectedEnd;
+        const label = selectingEnd ? `Select ${date} as range end` : `Select ${date} as range start`;
+        const classes = ["weather-calendar-day", inRange ? "is-in-range" : "", endpoint ? "is-endpoint" : ""].filter(Boolean).join(" ");
+        cells.push(`<button type="button" class="${classes}" data-calendar-date="${date}" aria-label="${label}" aria-pressed="${endpoint}" ${disabled ? "disabled" : ""}>${day}</button>`);
+      }
+      return `<section class="weather-calendar-month" aria-label="${esc(title)}"><h4>${esc(title)}</h4><div class="weather-calendar-grid weather-calendar-weekdays" aria-hidden="true">${["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => `<span>${day}</span>`).join("")}</div><div class="weather-calendar-grid">${cells.join("")}</div></section>`;
+    };
+    return `<div class="weather-calendar-popover" role="group" aria-label="Custom date range calendar">
+      <div class="weather-calendar-header"><button type="button" data-calendar-month="-1" aria-label="Show earlier months" ${canGoBack ? "" : "disabled"}>‹</button><p>${esc(status)}</p><button type="button" data-calendar-month="1" aria-label="Show later months" ${canGoForward ? "" : "disabled"}>›</button></div>
+      <div class="weather-calendar-months">${renderMonth(month)}${nextMonth <= lastMonth ? renderMonth(nextMonth) : ""}</div>
+      <p class="weather-calendar-help">Dates outside the filtered event coverage are disabled. Select a start, then an end date.</p>
+    </div>`;
+  }
+
   function windowControls(range, state) {
     const choices = [[30, "30d"], [90, "90d"], [180, "6m"], [365, "1y"], ["all", "All"]];
     const active = (value) => !state.customRange && String(state.windowDays) === String(value) ? " aria-pressed=\"true\"" : " aria-pressed=\"false\"";
@@ -129,11 +182,11 @@
       <div class="weather-window-top"><div><strong>Event date range</strong><span class="weather-window-dates">${esc(formatDateLabel(range.start))} — ${esc(formatDateLabel(range.end))}</span></div>
         <div class="weather-window-presets" role="group" aria-label="Choose chart window">${choices.map(([value, label]) => `<button type="button" data-window-span="${value}"${active(value)}>${label}</button>`).join("")}</div>
       </div>
-      <div class="weather-custom-range"><label>From<input type="date" data-window-date="start" min="${esc(range.firstDate || "")}" max="${esc(range.lastDate || "")}" value="${esc(range.start)}"></label><label>Through<input type="date" data-window-date="end" min="${esc(range.firstDate || "")}" max="${esc(range.lastDate || "")}" value="${esc(range.end)}"></label><span>Select exact dates, including any month or partial month.</span></div>
+      <div class="weather-calendar-picker"><button type="button" class="weather-calendar-toggle" data-calendar-toggle aria-expanded="${state.calendarOpen ? "true" : "false"}" aria-controls="weather-calendar-popover"><span aria-hidden="true">▦</span> Choose custom dates <span class="weather-calendar-current">${esc(formatDateLabel(state.customRange ? state.customStart : range.start))} — ${esc(formatDateLabel(state.customRange ? state.customEnd : range.end))}</span></button>${state.calendarOpen ? `<div id="weather-calendar-popover">${calendarMarkup(range, state)}</div>` : ""}</div>
       <div class="weather-window-scroll"><button type="button" data-window-pan="left" aria-label="Move chart window earlier" ${state.windowStartDay <= 0 ? "disabled" : ""}>←</button>
         <input type="range" min="0" max="${range.maxStart}" step="1" value="${state.windowStartDay}" aria-label="Scroll through the available date range" data-window-start ${range.maxStart === 0 ? "disabled" : ""}>
         <button type="button" data-window-pan="right" aria-label="Move chart window later" ${state.windowStartDay >= range.maxStart ? "disabled" : ""}>→</button>
-      </div><p class="control-help">This range filters the event register and family timelines. Use presets or the date pickers to change the window; drag the slider to pan. Touchpad scrolling moves the page normally.</p>
+      </div><p class="control-help">This range filters the event register and family timelines. Use presets, choose dates in the calendar, or drag the slider to pan. Touchpad scrolling moves the page normally.</p>
     </div>`;
   }
 
@@ -478,7 +531,7 @@
       const cities = [...new Set(data.events.map((event) => event[1][1]))].sort();
       familyControl.innerHTML += families.map((family) => `<option value="${esc(family)}">${esc(familyNames[family] || family)}</option>`).join("");
       cityControl.innerHTML += cities.map((city) => `<option value="${esc(city)}">${esc(city)}</option>`).join("");
-      const state = { family: "all", city: "all", year: "all", sort: "date-desc", query: "", selectedId: "", page: 0, pageSize: 25, windowDays: 90, windowStartDay: null, customRange: false, customStart: "", customEnd: "" };
+      const state = { family: "all", city: "all", year: "all", sort: "date-desc", query: "", selectedId: "", page: 0, pageSize: 25, windowDays: 90, windowStartDay: null, customRange: false, customStart: "", customEnd: "", calendarOpen: false, calendarMonth: "", calendarSelectingEnd: false };
       root.dataset.loading = "false";
       root.dataset.loaded = "true";
       const update = (resetPage = true) => {
@@ -505,6 +558,52 @@
           state.customRange = false;
           state.windowDays = spanButton.dataset.windowSpan === "all" ? "all" : Number(spanButton.dataset.windowSpan);
           state.windowStartDay = null;
+          state.calendarOpen = false;
+          state.calendarSelectingEnd = false;
+          renderResults(root, data, state);
+          return;
+        }
+        const calendarToggle = event.target.closest("button[data-calendar-toggle]");
+        if (calendarToggle) {
+          const range = dateWindow(filteredEvents(data, state), state);
+          state.calendarOpen = !state.calendarOpen;
+          state.calendarSelectingEnd = false;
+          if (state.calendarOpen) {
+            const firstMonth = monthKey(range.firstDate);
+            const lastMonth = monthKey(range.lastDate);
+            const selectedMonth = monthKey(state.customRange ? state.customStart : range.end);
+            const previousMonth = shiftMonth(selectedMonth, -1);
+            state.calendarMonth = previousMonth < firstMonth ? firstMonth : previousMonth > lastMonth ? lastMonth : previousMonth;
+          }
+          renderResults(root, data, state);
+          return;
+        }
+        const calendarNavigation = event.target.closest("button[data-calendar-month]");
+        if (calendarNavigation && !calendarNavigation.disabled) {
+          const range = dateWindow(filteredEvents(data, state), state);
+          const firstMonth = monthKey(range.firstDate);
+          const lastMonth = monthKey(range.lastDate);
+          const next = shiftMonth(state.calendarMonth, Number(calendarNavigation.dataset.calendarMonth));
+          state.calendarMonth = next < firstMonth ? firstMonth : next > lastMonth ? lastMonth : next;
+          renderResults(root, data, state);
+          return;
+        }
+        const calendarDate = event.target.closest("button[data-calendar-date]");
+        if (calendarDate && !calendarDate.disabled) {
+          const date = calendarDate.dataset.calendarDate;
+          state.customRange = true;
+          state.windowStartDay = null;
+          state.windowDays = "all";
+          if (!state.calendarSelectingEnd || date < state.customStart) {
+            state.customStart = date;
+            state.customEnd = date;
+            state.calendarSelectingEnd = true;
+            state.calendarMonth = monthKey(date);
+          } else {
+            state.customEnd = date;
+            state.calendarSelectingEnd = false;
+            state.calendarOpen = false;
+          }
           renderResults(root, data, state);
           return;
         }
@@ -534,22 +633,6 @@
         }
       });
       root.addEventListener("change", (event) => {
-        if (event.target.matches("input[data-window-date]")) {
-          const range = dateWindow(filteredEvents(data, state), state);
-          const role = event.target.dataset.windowDate;
-          state.customRange = true;
-          if (role === "start") state.customStart = event.target.value;
-          else state.customEnd = event.target.value;
-          if (!state.customStart) state.customStart = range.start;
-          if (!state.customEnd) state.customEnd = range.end;
-          if (state.customStart > state.customEnd) {
-            if (role === "start") state.customEnd = state.customStart;
-            else state.customStart = state.customEnd;
-          }
-          state.windowStartDay = null;
-          renderResults(root, data, state);
-          return;
-        }
         if (!event.target.matches("input[data-window-start]")) return;
         const range = dateWindow(filteredEvents(data, state), state);
         const nextStart = Number(event.target.value);
