@@ -9,9 +9,9 @@ const studies = {
   "cross-venue": {
     label: "Polymarket vs Kalshi",
     title: "Cross-venue comparison",
-    status: "Research tab · matched set in progress",
+    status: "Conditional CPI pair · synthetic demo",
     summary: "Compare prices only for contracts with aligned outcomes, settlement rules, and observation times.",
-    detail: "The cross-venue study will distinguish descriptive midpoint gaps from executable prices and validated findings. No matched quote series is connected to this prototype.",
+    detail: "A conditional Core CPI pair is shown with synthetic fixture quotes. No observed quote series is connected to this prototype.",
   },
   options: {
     label: "Options",
@@ -24,6 +24,7 @@ const studies = {
 
 const app = document.querySelector("#main");
 const optionData = window.OptionsStudyData || null;
+const crossVenueData = window.CrossVenueStudyData || null;
 const evidenceLabels = {
   descriptive: "Descriptive",
   model_estimate: "Model estimate",
@@ -42,6 +43,11 @@ function escapeHtml(value) {
 function fmtPercent(value, digits = 1) {
   if (value === null || value === undefined || !Number.isFinite(Number(value))) return "Unavailable";
   return `${(Number(value) * 100).toFixed(digits)}%`;
+}
+
+function fmtPercentagePoints(value, digits = 1) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) return "Unavailable";
+  return `${(Number(value) * 100).toFixed(digits)} pp`;
 }
 
 function fmtPrice(value) {
@@ -98,6 +104,180 @@ function placeholderPage(id) {
       <p>There are no market observations on this tab. Missing data is unavailable, not zero.</p>
     </section>
     <a class="text-link" href="#/">← Back to all three studies</a>`;
+}
+
+function deriveCrossVenueSnapshot(snapshot) {
+  const polymarketBid = snapshot.polymarket.reduce((sum, quote) => sum + Number(quote.bid), 0);
+  const polymarketAsk = snapshot.polymarket.reduce((sum, quote) => sum + Number(quote.ask), 0);
+  const polymarketMid = (polymarketBid + polymarketAsk) / 2;
+  const kalshiBid = Number(snapshot.kalshi.bid);
+  const kalshiAsk = Number(snapshot.kalshi.ask);
+  const kalshiMid = (kalshiBid + kalshiAsk) / 2;
+  return {
+    ...snapshot,
+    polymarketBid,
+    polymarketAsk,
+    polymarketMid,
+    polymarketSpread: polymarketAsk - polymarketBid,
+    kalshiBid,
+    kalshiAsk,
+    kalshiMid,
+    kalshiSpread: kalshiAsk - kalshiBid,
+    signedGap: polymarketMid - kalshiMid,
+    absoluteGap: Math.abs(polymarketMid - kalshiMid),
+    skewSeconds: Math.abs((Date.parse(snapshot.kalshiAt) - Date.parse(snapshot.observedAt)) / 1000),
+  };
+}
+
+function crossVenueSvg(rows) {
+  const width = 920; const height = 360;
+  const left = 78; const right = 28; const top = 25; const bottom = 62;
+  const plotW = width - left - right; const plotH = height - top - bottom;
+  const x = (index) => left + (rows.length < 2 ? plotW / 2 : (index / (rows.length - 1)) * plotW);
+  const y = (value) => top + (1 - Math.max(0, Math.min(1, Number(value)))) * plotH;
+  const ticks = [0, .25, .5, .75, 1];
+  const grid = ticks.map((tick) => `
+    ${axisLine(left, y(tick), width - right, y(tick), "chart-grid")}
+    <text class="chart-tick" x="${left - 12}" y="${y(tick) + 4}" text-anchor="end">${Math.round(tick * 100)}%</text>`).join("");
+  const path = (key) => rows.map((row, index) => `${index ? "L" : "M"}${x(index).toFixed(1)},${y(row[key]).toFixed(1)}`).join(" ");
+  const range = (low, high, className) => {
+    const upper = rows.map((row, index) => `${index ? "L" : "M"}${x(index).toFixed(1)},${y(row[high]).toFixed(1)}`).join(" ");
+    const lower = [...rows].reverse().map((row, reverseIndex) => {
+      const index = rows.length - reverseIndex - 1;
+      return `L${x(index).toFixed(1)},${y(row[low]).toFixed(1)}`;
+    }).join(" ");
+    return `<path class="${className}" d="${upper} ${lower} Z"/>`;
+  };
+  const xLabels = rows.map((row, index) => {
+    const time = new Date(row.observedAt).toISOString().slice(11, 16);
+    return `<text class="chart-tick" x="${x(index)}" y="${height - 30}" text-anchor="middle">${time} UTC</text>`;
+  }).join("");
+  const dots = (key, className, name) => rows.map((row, index) => `<circle class="${className}" cx="${x(index)}" cy="${y(row[key])}" r="5"><title>${name} ${fmtPercent(row[key])} at ${new Date(row.observedAt).toISOString().slice(11, 19)} UTC · synthetic fixture</title></circle>`).join("");
+  const descriptions = rows.map((row, index) => `Snapshot ${index + 1}: Polymarket midpoint ${fmtPercent(row.polymarketMid)}, Kalshi midpoint ${fmtPercent(row.kalshiMid)}, signed gap ${row.signedGap >= 0 ? "+" : ""}${(row.signedGap * 100).toFixed(1)} percentage points`).join(". ");
+  return `<svg class="data-chart cross-venue-chart" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="cross-chart-title cross-chart-desc">
+    <title id="cross-chart-title">Synthetic midpoint comparison with bid and ask ranges</title>
+    <desc id="cross-chart-desc">Hand-authored synthetic demonstration only; no venue observations. Vertical axis is YES quote price as percent of payout. Polymarket price is the sum of five mapped YES outcome quotes. ${escapeHtml(descriptions)}.</desc>
+    ${grid}
+    ${range("polymarketBid", "polymarketAsk", "quote-range quote-range-poly")}
+    ${range("kalshiBid", "kalshiAsk", "quote-range quote-range-kalshi")}
+    ${axisLine(left, top, left, top + plotH)}${axisLine(left, top + plotH, width - right, top + plotH)}
+    <path class="cross-line cross-line-poly" d="${path("polymarketMid")}"/>
+    <path class="cross-line cross-line-kalshi" d="${path("kalshiMid")}"/>
+    ${dots("polymarketMid", "cross-dot cross-dot-poly", "Polymarket mapped-union midpoint")}
+    ${dots("kalshiMid", "cross-dot cross-dot-kalshi", "Kalshi midpoint")}
+    ${xLabels}
+    <text class="chart-axis-label" x="${left + plotW / 2}" y="${height - 5}" text-anchor="middle">Synthetic snapshot time · UTC</text>
+    <text class="chart-axis-label" transform="translate(18 ${top + plotH / 2}) rotate(-90)" text-anchor="middle">YES quote price</text>
+  </svg>`;
+}
+
+function crossVenuePage() {
+  if (!crossVenueData || !Array.isArray(crossVenueData.snapshots) || !crossVenueData.snapshots.length) {
+    return placeholderPage("cross-venue");
+  }
+  const event = crossVenueData.event;
+  const rows = crossVenueData.snapshots.map(deriveCrossVenueSnapshot);
+  const unionOutcomes = event.polymarketOutcomes.map((outcome) => `<li>${escapeHtml(outcome)}</li>`).join("");
+  const snapshotOptions = rows.map((row, index) => `<option value="${escapeHtml(row.id)}" ${index === rows.length - 1 ? "selected" : ""}>${escapeHtml(row.label)} · ${new Date(row.observedAt).toISOString().slice(11, 16)} UTC</option>`).join("");
+  const snapshotRows = rows.map((row) => `
+    <tr><th scope="row">${escapeHtml(row.label)}</th><td>${fmtPercent(row.polymarketBid)}</td><td>${fmtPercent(row.polymarketAsk)}</td><td>${fmtPercent(row.polymarketMid)}</td><td>${fmtPercent(row.kalshiBid)}</td><td>${fmtPercent(row.kalshiAsk)}</td><td>${fmtPercent(row.kalshiMid)}</td><td>${fmtPercentagePoints(row.signedGap)}</td><td>${fmtPercentagePoints(row.absoluteGap)}</td><td>${fmtPercentagePoints(row.polymarketSpread)}</td><td>${fmtPercentagePoints(row.kalshiSpread)}</td><td>${row.skewSeconds.toFixed(0)} sec</td><td>${new Date(row.observedAt).toISOString().slice(11, 19)} / ${new Date(row.kalshiAt).toISOString().slice(11, 19)} UTC</td></tr>`).join("");
+  return `
+    <p class="eyebrow"><a href="#/">Dashboard</a> / Polymarket vs Kalshi</p>
+    <section class="hero study-hero cross-venue-hero" aria-labelledby="page-title">
+      <span class="scope-tag">Conditional pair · synthetic demonstration only</span>
+      <h1 id="page-title">Core CPI: cross-venue comparison</h1>
+      <p class="lede">Compare the Kalshi “Above 2.8%” contract with the mapped Polymarket YES outcomes for December 2026 Core CPI YoY.</p>
+      <div class="hero-facts"><span>Observed synchronized pairs: 0</span><span>Fixture snapshots: ${rows.length}</span><span>Settlement source: BLS</span></div>
+    </section>
+    <section class="state-panel cross-venue-notice" role="note">
+      <strong>Every quote and gap below is invented for interface demonstration.</strong>
+      These values are not current or historical market observations, and they do not establish disagreement, mispricing, a forecast, or a trading opportunity.
+    </section>
+    <section class="panel pair-definition" aria-labelledby="pair-title">
+      <div class="section-heading"><div><p class="eyebrow">Pair definition</p><h2 id="pair-title">A conditional, not fully verified, equivalence</h2></div><span class="evidence-tag">Conditional match</span></div>
+      <p>For the scheduled BLS release, Kalshi <strong>${escapeHtml(event.kalshiContract)}</strong> is mapped to the union of these Polymarket YES outcomes:</p>
+      <ul class="outcome-list">${unionOutcomes}</ul>
+      <p class="status-line">Release is scheduled for Jan 13, 2027 at 8:30 a.m. ET; the reviewed note records a Kalshi close at 8:25 a.m. ET. Polymarket metadata displays Jan 12, while its written resolution is at publication. Its fallback can use the prior month; Kalshi can extend settlement during shutdown delays. Equivalence outside the scheduled release is not established.</p>
+      <p class="source-credit">Underlying resolution source: ${escapeHtml(event.source)}. Venue contracts: <a href="${escapeHtml(event.polymarketUrl)}" rel="noreferrer">Polymarket event page</a> · <a href="${escapeHtml(event.kalshiUrl)}" rel="noreferrer">Kalshi market page</a>. Exact venue IDs are not recorded in the reviewed pair note.</p>
+    </section>
+    <section class="panel cross-venue-controls" aria-labelledby="snapshot-title">
+      <div><p class="eyebrow">Fixture explorer</p><h2 id="snapshot-title">Selected synthetic snapshot</h2></div>
+      <label for="cross-snapshot-select">Snapshot
+        <select id="cross-snapshot-select" aria-label="Choose synthetic quote snapshot">${snapshotOptions}</select>
+        <small class="control-help">Hand-authored fixture; timestamps are illustrative only.</small>
+      </label>
+    </section>
+    <div id="cross-venue-selected" aria-live="polite"></div>
+    <section class="panel chart-panel" aria-labelledby="cross-chart-heading">
+      <div class="section-heading"><div><p class="eyebrow">Descriptive view</p><h2 id="cross-chart-heading">Synthetic midpoints and quote ranges</h2></div><span class="evidence-tag">Synthetic fixture</span></div>
+      <div class="chart-legend"><span><i class="legend-line cross-legend-poly"></i>Polymarket mapped-union midpoint</span><span><i class="legend-line cross-legend-kalshi"></i>Kalshi midpoint</span><span><i class="legend-range cross-range-poly"></i>Polymarket bid–ask range</span><span><i class="legend-range cross-range-kalshi"></i>Kalshi bid–ask range</span></div>
+      ${crossVenueSvg(rows)}
+      <p class="chart-caption">For this invented example only, the mapped Polymarket YES bid and ask are the sums across five component outcomes. Midpoint gaps are descriptive arithmetic on fixture values, not observed market disagreement.</p>
+    </section>
+    <section class="panel session-data-panel" aria-labelledby="quotes-title">
+      <h2 id="quotes-title">Paired synthetic snapshot table</h2>
+      <div class="table-scroll"><table>
+        <caption>All three hand-authored synthetic snapshots · prices as percent of binary payout; gaps and spreads in percentage points</caption>
+        <thead><tr><th scope="col">Snapshot</th><th scope="col">PM union bid</th><th scope="col">PM union ask</th><th scope="col">PM midpoint</th><th scope="col">Kalshi bid</th><th scope="col">Kalshi ask</th><th scope="col">Kalshi midpoint</th><th scope="col">Signed gap</th><th scope="col">Absolute gap</th><th scope="col">PM spread</th><th scope="col">Kalshi spread</th><th scope="col">Timestamp skew</th><th scope="col">PM / Kalshi quote time</th></tr></thead>
+        <tbody>${snapshotRows}</tbody>
+      </table></div>
+      <p class="table-note">The signed gap is Polymarket midpoint minus Kalshi midpoint. Size and depth are unavailable in this fixture; freshness/staleness is not assessed. Missing values are not zero.</p>
+    </section>
+    <section class="panel quote-side-panel" aria-labelledby="quote-side-title">
+      <p class="eyebrow">Separate from midpoint comparison</p>
+      <h2 id="quote-side-title">Synthetic quote-side arithmetic</h2>
+      <p>These crossing-side calculations are shown only to distinguish quote-side math from midpoint gaps. They are pre-fee arithmetic on made-up fixture values, not execution estimates or evidence of an opportunity.</p>
+      <div id="cross-venue-quote-side" class="metric-grid quote-side-grid" aria-live="polite"></div>
+    </section>
+    <section class="panel session-data-panel" aria-labelledby="components-title">
+      <h2 id="components-title">Polymarket union components</h2>
+      <p>The mapped event is represented by five disjoint YES outcomes; their synthetic quotes are summed for this display. The table exposes the components so the aggregation is inspectable.</p>
+      <div class="table-scroll"><table>
+        <caption>Five synthetic component YES quotes for selected snapshot</caption>
+        <thead><tr><th scope="col">Polymarket outcome</th><th scope="col">YES bid</th><th scope="col">YES ask</th><th scope="col">Included in mapped union</th></tr></thead>
+        <tbody id="cross-components-body"></tbody>
+        <tfoot id="cross-components-foot"></tfoot>
+      </table></div>
+    </section>
+    <div class="panel-grid cross-availability-grid">
+      <section class="panel unavailable-panel" aria-labelledby="outcome-title"><p class="eyebrow">Outcome evaluation</p><h2 id="outcome-title">Unavailable</h2><p>The scheduled release has not occurred in this fixture context, and no approved resolved-event dataset is attached. No accuracy score or calibration result is calculated.</p></section>
+      <section class="panel unavailable-panel" aria-labelledby="execution-title"><p class="eyebrow">Execution assessment</p><h2 id="execution-title">Unavailable</h2><p>There are no real quotes, sizes, depth, fee inputs, account access checks, or execution records. Quote-side margins and tradeability are not inferred from these fixture numbers.</p></section>
+    </div>
+    <details class="panel methods-panel"><summary>Method, data quality, and limits</summary>
+      <p><strong>Signed gap:</strong> Polymarket mapped-union midpoint minus Kalshi midpoint. A positive number means only that the synthetic Polymarket midpoint is higher in this example. Absolute gap is its magnitude. Spreads are ask minus bid.</p>
+      <p><strong>Aggregation caveat:</strong> component bid/ask sums are illustrative arithmetic; they are not an executable quote for a portfolio of component contracts. This page does not model component liquidity, fees, settlement risk, or order-book depth.</p>
+      <p><strong>Timing and resolution:</strong> quote-time skew in the fixture is computed from its illustrative timestamps. It does not establish live synchronization or freshness. The pair is conditional for the scheduled CPI publication; Polymarket end-date metadata and Kalshi close time differ, and exceptional resolution fallbacks are not equivalent.</p>
+      <p><strong>Evidence boundary:</strong> no outcome evaluation, validated discrepancy, or executable opportunity is shown. The values cannot support a market claim. Replace only with an approved, reproducible data source and preserve source, timestamp, size, and resolution provenance.</p>
+    </details>
+    <a class="text-link" href="#/">← Back to all three studies</a>`;
+}
+
+function mountCrossVenueControls() {
+  const select = document.querySelector("#cross-snapshot-select");
+  const output = document.querySelector("#cross-venue-selected");
+  if (!select || !output || !crossVenueData) return;
+  const renderSnapshot = () => {
+    const snapshot = crossVenueData.snapshots.find((row) => row.id === select.value);
+    if (!snapshot) return;
+    const row = deriveCrossVenueSnapshot(snapshot);
+    const signed = `${row.signedGap >= 0 ? "+" : "−"}${(Math.abs(row.signedGap) * 100).toFixed(1)} pp`;
+    output.innerHTML = `
+      <section class="metric-grid cross-metric-grid" aria-label="Selected synthetic quote metrics">
+        ${metricCard("Polymarket mapped midpoint", fmtPercent(row.polymarketMid), `Synthetic · ${fmtPercent(row.polymarketBid)} bid / ${fmtPercent(row.polymarketAsk)} ask`)}
+        ${metricCard("Kalshi midpoint", fmtPercent(row.kalshiMid), `Synthetic · ${fmtPercent(row.kalshiBid)} bid / ${fmtPercent(row.kalshiAsk)} ask`)}
+        ${metricCard("Signed midpoint gap", signed, "Polymarket minus Kalshi · synthetic only", "metric-warning")}
+        ${metricCard("Absolute midpoint gap", `${(row.absoluteGap * 100).toFixed(1)} pp`, "Descriptive fixture arithmetic; not an edge")}
+      </section>
+      <section class="state-panel cross-quality-summary" role="note"><strong>Quality context:</strong> synthetic time skew ${row.skewSeconds.toFixed(0)} sec · quote size/depth unavailable · freshness not assessed · observed data none.</section>`;
+    document.querySelector("#cross-venue-quote-side").innerHTML = `
+      ${metricCard("Kalshi bid − PM union ask", fmtPercentagePoints(row.kalshiBid - row.polymarketAsk), "Synthetic gross margin · before fees, with no depth")}
+      ${metricCard("PM union bid − Kalshi ask", fmtPercentagePoints(row.polymarketBid - row.kalshiAsk), "Synthetic gross margin · before fees, with no depth")}`;
+    document.querySelector("#cross-components-body").innerHTML = row.polymarket.map((quote) => `
+      <tr><th scope="row">${escapeHtml(quote.outcome)}</th><td>${fmtPercent(quote.bid)}</td><td>${fmtPercent(quote.ask)}</td><td>Yes</td></tr>`).join("");
+    document.querySelector("#cross-components-foot").innerHTML = `<tr><th scope="row">Mapped union total</th><td>${fmtPercent(row.polymarketBid)}</td><td>${fmtPercent(row.polymarketAsk)}</td><td>Sum of five fixture rows</td></tr>`;
+  };
+  select.addEventListener("change", renderSnapshot);
+  renderSnapshot();
 }
 
 function axisLine(x1, y1, x2, y2, className = "chart-axis") {
@@ -340,7 +520,7 @@ function render() {
   if (route === "#/") app.innerHTML = homePage();
   else if (route === "#/studies/options") app.innerHTML = optionsPage();
   else if (route === "#/studies/weather") app.innerHTML = placeholderPage("weather");
-  else if (route === "#/studies/cross-venue") app.innerHTML = placeholderPage("cross-venue");
+  else if (route === "#/studies/cross-venue") app.innerHTML = crossVenuePage();
   else app.innerHTML = `<section class="state-panel"><h1>Page not found</h1><p>That page is not part of this prototype.</p><a href="#/">Return to the dashboard</a></section>`;
 
   for (const link of document.querySelectorAll(".study-tabs a")) {
@@ -348,6 +528,7 @@ function render() {
     else link.removeAttribute("aria-current");
   }
   if (route === "#/studies/options") mountOptionsControls();
+  if (route === "#/studies/cross-venue") mountCrossVenueControls();
 }
 
 window.addEventListener("hashchange", render);

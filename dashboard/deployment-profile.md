@@ -19,7 +19,7 @@
 | Update/restart procedure | Local: update the checked-out repository, rerun the command above, and stop the server with Ctrl-C. Staging deploy/restart procedure is host-specific and unknown. | Local confirmed; staging unknown |
 | Monitoring | No staging health checks, logs, or alerting are configured. | Host owner to confirm |
 | Cost | Local preview has no hosting charge beyond the machine running it. Staging cost is unknown. | Staging owner to confirm |
-| Data | The repository version contains no market dataset and shows an unavailable state on Options. A separate local-only archive contains the team-approved historical SPY smoothing sample and source-use notice. | Local educational use only; no public hosting or redistribution |
+| Data | The repository contains a hand-authored synthetic CPI quote fixture for the Cross-venue demonstration and no historical Options dataset. A separate local-only archive contains the temporary SPY smoothing sample and source-use notice. | Synthetic fixture is not market data; Options archive is local educational use only |
 
 ## Validation status
 

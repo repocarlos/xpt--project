@@ -27,7 +27,7 @@ The landing page gives a short explanation of the platform and direct navigation
 | Navigation tab | First-release entry | Scope label shown in UI |
 |---|---|---|
 | **Weather** | Daily temperature-bucket markets and the weather probability comparison | “Pilot study: selected daily temperature markets, stations, and dates.” |
-| **Polymarket vs Kalshi** | Matched-contract comparison | “Pilot study: selected pairs with reviewed settlement equivalence.” This is a cross-cutting study, not a market sector. |
+| **Polymarket vs Kalshi** | Conditional December 2026 Core CPI pair, rendered with synthetic quote fixtures | “Conditional pair · synthetic demonstration only.” This is a cross-cutting study, not a market sector. |
 | **Options** | Exploratory SPY daily terminal-threshold smoothing diagnostics | “Exploratory diagnostic: one daily expiry slice at a time; not a matched listed-IV comparison.” |
 
 The data sources and rights for all market tabs remain subject to approval. A navigation entry must not imply that a source is live or authorized when the study uses a frozen, synthetic, or unavailable dataset.
@@ -57,7 +57,7 @@ Only include when it makes the study easier to understand. State venue, exact ma
 
 - **Market detail:** individual contract pages are not in the three-tab MVP; keep contract examples inside each study unless the catalog grows.
 - **Options display:** use the exploratory daily SPY price curve, smoothing sensitivity, candidate IV diagnostics, and explicit data-quality limitations. Keep listed-IV context separate; do not show a direct IV gap without a matched benchmark.
-- **Scope of price display:** the current options view is a frozen local historical analysis, not live quotes. Weather and cross-venue remain placeholders until their reviewed handoffs are integrated.
+- **Scope of price display:** the current options view is a frozen local historical analysis, not live quotes. The cross-venue tab uses synthetic fixtures only and explicitly separates price-gap arithmetic from evidence of an observed discrepancy or execution opportunity. Weather remains a placeholder until its reviewed handoff is integrated.
 
 ## Review
 
