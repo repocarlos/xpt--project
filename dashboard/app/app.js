@@ -3,7 +3,7 @@ const studies = {
     label: "Weather",
     title: "Weather markets",
     status: "Synthetic daily-contract explorer · 2025",
-    summary: "Inspect hourly quote paths for daily weather contracts beside three synthetic daily forecasts.",
+    summary: "Inspect hourly quote paths for daily weather contracts beside three synthetic forecast systems updated every six hours.",
     detail: "The Weather tab is a synthetic visualization rehearsal. Its intraday quotes, outcomes, and forecasts are not empirical market evidence.",
   },
   "cross-venue": {

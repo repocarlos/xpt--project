@@ -217,12 +217,12 @@
       <section class="hero study-hero weather-hero" aria-labelledby="weather-title">
         <span class="scope-tag">Synthetic daily-contract explorer · 2025</span>
         <h1 id="weather-title">Weather markets, event by event</h1>
-        <p class="lede">Inspect the hourly path of a synthetic daily weather contract against the three model forecasts issued for that day, then compare daily contract levels across the year.</p>
+        <p class="lede">Inspect hourly synthetic market quotes against three synthetic ensemble models revised on four daily forecast cycles, then compare daily contract levels across the year.</p>
         <div class="hero-facts"><span>7,300 daily contracts</span><span>4 weather families</span><span>5 U.S. cities</span><span>175,200 hourly quote points</span></div>
       </section>
       <section class="state-panel weather-synthetic-notice" role="note" aria-label="Synthetic data warning">
         <strong>Generated fixture only — not observed market or weather data.</strong>
-        Every quote, daily model forecast, observation, and outcome is simulated for this demonstration. The intraday market path is not from Polymarket, and the three models are not operational forecasts. No live source is queried; this cannot demonstrate market inefficiency or forecast skill.
+        Every quote, model run, observation, and outcome is simulated for this demonstration. The intraday market path is not from Polymarket, and the three models are not operational forecasts. Synthetic runs update at 00, 06, 12, and 18 UTC; real publication delays are not modeled. No live source is queried; this cannot demonstrate market inefficiency or forecast skill.
       </section>
       <section class="panel weather-controls" aria-labelledby="weather-controls-title">
         <div class="section-heading"><div><p class="eyebrow">Narrow the event set</p><h2 id="weather-controls-title">Explore 2025 daily contracts</h2></div><p id="weather-load-status" role="status">Loading generated events…</p></div>
@@ -327,7 +327,7 @@
       <div class="section-heading"><div><p class="eyebrow">Event timeline</p><h2>${esc(title)}</h2></div><span class="evidence-tag">Synthetic</span></div>
       <figure class="weather-figure">
         <svg class="data-chart weather-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(description)}">
-          <title>${esc(title)}</title><desc>${esc(description)} All points are synthetic. The three daily forecast values are aligned to this daily contract and repeated across its hourly quote snapshots.</desc>
+          <title>${esc(title)}</title><desc>${esc(description)} All points are synthetic. Model forecasts update on four daily cycles and the latest run is aligned to each hourly quote snapshot.</desc>
           <defs><clipPath id="${clipId}"><rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}"/></clipPath></defs>
           ${grid}<line class="chart-axis" x1="${left}" y1="${top}" x2="${left}" y2="${top + plotHeight}"/><line class="chart-axis" x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}"/>
           ${bands}${plot}${xTicks}<text class="chart-axis-label" x="${left + plotWidth / 2}" y="${height - 8}" text-anchor="middle">${esc(axisLabel)}</text>
@@ -335,7 +335,7 @@
         </svg>
         <figcaption class="weather-legend">${legend}</figcaption>
       </figure>
-      <p class="chart-caption">Lines show the generated daily market summary across 2025. The market series is the last hourly quote of each daily contract. Model lines show each day's synthetic forecast; none are operational forecasts.</p>
+      <p class="chart-caption">Lines show the generated daily market summary across 2025. The market series is the last hourly quote of each daily contract. Model lines use the latest synthetic cycle available at that quote time; none are operational forecasts.</p>
     </section>`;
   }
 
@@ -380,7 +380,7 @@
       metricCard("Weather families", String(families.size), `${cities.size} U.S. city labels in these filters.`),
       metricCard("Hourly quote points", snapshots.toLocaleString(), "Intraday synthetic quotes across the matching daily contracts."),
       metricCard("Comparable events", quotedEvents.toLocaleString(), "Fresh generated midpoint plus at least one aligned model."),
-      metricCard("Same-day model points", `${alignedModelPoints.toLocaleString()} / ${possibleModelPoints.toLocaleString()}`, "Synthetic daily forecasts attached to hourly contract quotes; not source validation."),
+      metricCard("Cycle-aligned model points", `${alignedModelPoints.toLocaleString()} / ${possibleModelPoints.toLocaleString()}`, "Latest synthetic 00/06/12/18 UTC run paired with each hourly quote."),
     ].join("");
   }
 
@@ -440,7 +440,7 @@
     });
     const outsideInterval = history.map((point, index) => point.mid !== null && interval[index].lower !== null && (point.mid < interval[index].lower || point.mid > interval[index].upper));
     const modelSeries = modelNames.map((label, index) => ({
-      label: `${label} · daily forecast`,
+      label: `${label} · 6-hour cycles`,
       color: modelColors[index],
       dash: index === 1 ? "6 4" : "",
       values: modelValuesByTime[index],
@@ -456,12 +456,12 @@
     ];
     const labels = history.map((point) => formatTimeLabel(point.time));
     const xValues = history.map((point) => Date.parse(point.time));
-    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)} daily contract`, "Hourly synthetic market YES probabilities for one daily contract, compared with the three synthetic model forecasts issued for that UTC day", labels, series, "Time within contract day (UTC)", { xValues });
+    const chart = lineChart(`${meta[1]}, ${meta[2]} · ${eventDate(event)} daily contract`, "Hourly synthetic market YES probabilities for one daily contract, compared with three synthetic models updated every six hours", labels, series, "Time within contract day (UTC)", { xValues });
     const latest = latestComparableSnapshot(event);
     const summary = latest ? latestSummary(event) : { market: null, modelMean: null, gap: null };
     const rows = points.map((point) => {
       const quote = point[1]; const models = point[2];
-      const modelCells = models.map((model, index) => `<td>${percent(model[0])}<small>${model[4] ? "Daily forecast" : `Flagged · ${esc(model[5].replaceAll("_", " "))}`}</small><small>Issued ${esc(model[3])}</small></td>`).join("");
+      const modelCells = models.map((model, index) => `<td>${percent(model[0])}<small>${model[4] ? "Latest cycle" : `Flagged · ${esc(model[5].replaceAll("_", " "))}`}</small><small>Issued ${esc(model[3])}</small></td>`).join("");
       return `<tr><th scope="row">${esc(point[0])}</th><td>${quote[0]}h</td><td>${price(quote[4])} / ${price(quote[5])}<small>Age ${Number(quote[2]).toLocaleString()} sec · ${esc(quote[3].replaceAll("_", " "))}</small></td>${modelCells}</tr>`;
     }).join("");
     const condition = `${meta[5].replaceAll("_", " ")} ${meta[8]} ${meta[7]} ${meta[6]}`;
@@ -469,15 +469,15 @@
       <div class="weather-detail-header"><div><p class="eyebrow">Selected synthetic event</p><h2 id="weather-selected-title">${esc(meta[1])}, ${esc(meta[2])} · ${esc(eventDate(event))}</h2><p class="lede">${esc(condition)} · ${esc(meta[0])}</p></div><span class="scope-tag">Generated event</span></div>
       <div class="metric-grid weather-detail-metrics">
         ${metricCard("Latest quote anchor", percent(summary.market), "Generated YES midpoint from the last hourly quote.")}
-        ${metricCard("Aligned model mean", percent(summary.modelMean), "Mean of the three synthetic daily forecasts.")}
+        ${metricCard("Aligned model mean", percent(summary.modelMean), "Mean of the latest synthetic cycle from each model.")}
         ${metricCard("Model − quote", summary.gap === null ? "Unavailable" : `${summary.gap >= 0 ? "+" : "−"}${percent(Math.abs(summary.gap))}`, "Descriptive difference, not a validated gap or edge.")}
         ${metricCard("Synthetic resolution", Number(meta[13]) === 1 ? "YES" : "NO", `Generated value ${Number(meta[12]).toFixed(2)} ${esc(meta[6])}; not an observed weather record.`)}
       </div>
       ${chart}
-      <p class="chart-caption weather-event-caption">Each selected daily contract has 24 hourly quote snapshots. The three daily forecast values issued at 00:00 UTC are held constant across that contract day so intraday market movement can be compared against the day's model estimates. Outlined markers show hourly market midpoints outside the shaded model range. The range is the cross-model mean ± 1.96 sample standard deviations with a 2.5 percentage-point floor; it is illustrative disagreement among three synthetic series, not a calibrated confidence interval or a real bid–ask estimate. All market and forecast values are generated.</p>
+      <p class="chart-caption weather-event-caption">Each selected daily contract has 24 hourly quote snapshots. Three synthetic models issue four distinct forecast runs at 00, 06, 12, and 18 UTC; each quote is paired with the latest cycle available at its decision time. Values stay flat between cycles, then step when a new run arrives. Outlined markers show hourly market midpoints outside the shaded model range. The range is the cross-model mean ± 1.96 sample standard deviations with a 2.5 percentage-point floor; it is illustrative disagreement among three synthetic series, not a calibrated confidence interval or a real bid–ask estimate. Run times assume immediate availability. All market and forecast values are generated.</p>
       <section class="panel weather-snapshot-panel" aria-labelledby="weather-snapshots-title">
-        <div class="section-heading"><div><p class="eyebrow">Intraday series</p><h3 id="weather-snapshots-title">Hourly market quotes · daily model forecasts</h3></div><span class="status-line">${history.length} hourly quotes · ${modelNames.length} daily model runs</span></div>
-        <div class="table-scroll"><table class="weather-snapshot-table"><caption>Hourly synthetic quote proxies and the daily model forecast records used for comparison</caption>
+        <div class="section-heading"><div><p class="eyebrow">Intraday series</p><h3 id="weather-snapshots-title">Hourly market quotes · six-hourly model cycles</h3></div><span class="status-line">${history.length} hourly quotes · ${modelNames.length * 4} model runs</span></div>
+        <div class="table-scroll"><table class="weather-snapshot-table"><caption>Hourly synthetic quote proxies and the latest 00/06/12/18 UTC model cycle used for comparison</caption>
           <thead><tr><th scope="col">Decision time UTC</th><th scope="col">Lead</th><th scope="col">Generated YES bid / ask</th>${modelNames.map((name) => `<th scope="col">${esc(name)} probability</th>`).join("")}</tr></thead><tbody>${rows}</tbody>
         </table></div>
       </section>

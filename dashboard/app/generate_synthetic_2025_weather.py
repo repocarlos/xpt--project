@@ -92,13 +92,35 @@ def make_event(family: str, city: tuple, day: date) -> list:
         valid_end.isoformat().replace("+00:00", "Z"), observed, outcome,
     ]
 
-    model_biases = [-0.035, 0.0, 0.04]
-    model_spread = [rng.gauss(0, 0.045) for _ in MODEL_NAMES]
-    model_probabilities = [clamp(latent_probability + model_biases[i] + model_spread[i]) for i in range(3)]
-    issue_at = valid_start.isoformat().replace("+00:00", "Z")
-    models = [
-        [round(model_probabilities[i], 5), expected_value, round(0.08 + abs(model_spread[i]), 4), issue_at, True, "daily_2025_synthetic"]
-        for i in range(3)
+    # Real global ensembles are initialized in multiple daily cycles. Represent
+    # four forecast updates and let each hourly market quote use the latest run
+    # available by its decision time. The values remain entirely synthetic.
+    model_biases = [-0.28, 0.0, 0.24]
+    target_logit = math.log(latent_probability / (1 - latent_probability))
+    value_scales = {"temperature": 10.0, "precipitation": 0.7, "wind": 12.0, "snowfall": 4.0}
+    model_runs = []
+    for model_index, model_name in enumerate(MODEL_NAMES):
+        forecast_logit = target_logit + model_biases[model_index] + rng.gauss(0, 0.48)
+        runs = []
+        for cycle_index, cycle_hour in enumerate((0, 6, 12, 18)):
+            if cycle_index:
+                # Forecasts tend to move toward the synthetic event's latent
+                # distribution as the valid period approaches, with fresh
+                # cycle-to-cycle noise so revisions are not monotonic.
+                forecast_logit += 0.32 * (target_logit + model_biases[model_index] - forecast_logit) + rng.gauss(0, 0.34)
+            probability = clamp(sigmoid(forecast_logit))
+            value = expected_value + (probability - latent_probability) * value_scales[family]
+            value += rng.gauss(0, value_scales[family] * (0.035 + 0.012 * (3 - cycle_index)))
+            uncertainty = max(0.035, 0.12 - 0.014 * cycle_index + abs(rng.gauss(0, 0.012)))
+            issue_at = (valid_start + timedelta(hours=cycle_hour)).isoformat().replace("+00:00", "Z")
+            runs.append([
+                round(probability, 5), round(value, 2), round(uncertainty, 4),
+                issue_at, True, f"{model_name}_cycle_{cycle_hour:02d}z_synthetic",
+            ])
+        model_runs.append(runs)
+    models_by_cycle = [
+        [model_runs[model_index][cycle_index] for model_index in range(len(MODEL_NAMES))]
+        for cycle_index in range(4)
     ]
 
     # The market path is hourly for the full UTC day of each daily contract.
@@ -121,7 +143,8 @@ def make_event(family: str, city: tuple, day: date) -> list:
             "simulated_top_of_book", round(bid, 3), round(ask, 3),
             round(1 - ask, 3), round(1 - bid, 3), yes_spread,
         ]
-        snapshots.append([quote[1], quote, models])
+        latest_cycle = hour // 6
+        snapshots.append([quote[1], quote, models_by_cycle[latest_cycle]])
     return [event_id, metadata, snapshots]
 
 
@@ -139,6 +162,7 @@ def build() -> dict:
             "claim_status": "synthetic",
             "fixture_sha256": "",
             "row_count": len(events) * 24 * len(MODEL_NAMES),
+            "unique_model_forecast_count": len(events) * 4 * len(MODEL_NAMES),
             "event_count": len(events),
             "snapshot_count": len(events) * 24,
             "city_count": len(CITIES),
@@ -146,7 +170,9 @@ def build() -> dict:
             "years": [2025],
             "market_observations_per_contract": 24,
             "market_observation_cadence": "hourly UTC within each daily contract day",
-            "model_forecast_cadence": "one daily issue per contract at 00:00 UTC",
+            "model_forecast_cadence": "four synthetic runs per contract at 00, 06, 12, and 18 UTC; each market snapshot uses the latest run",
+            "model_issue_cycles_utc": ["00:00", "06:00", "12:00", "18:00"],
+            "model_run_availability_assumption": "synthetic runs are treated as available at their nominal cycle time; operational publication delays are not modeled",
             "models": MODEL_NAMES,
             "source_used": False,
             "empirical": False,
