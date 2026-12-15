@@ -46,11 +46,15 @@
     return `
       <p class="eyebrow"><a href="#/">Dashboard</a> / Weather</p>
       <section class="hero study-hero weather-hero" aria-labelledby="weather-title">
-        <span class="scope-tag">Reading card · NYC daily high</span>
-        <h1 id="weather-title">What is the weather market saying?</h1>
-        <p class="lede">A temperature market is a ladder of ranges. Read together, the prices form the crowd's forecast. We put it next to NOAA's calibrated forecast, check the ordinary reasons the two can differ, and show what acting would cost.</p>
+        <span class="scope-tag">Weather markets · every city, every contract type</span>
+        <h1 id="weather-title">Which weather markets can you trust?</h1>
+        <p class="lede">Each temperature and rain market is scored against what actually happened and against NOAA's free forecast: is it calibrated, does it beat NOAA, does it ignore NOAA, and do its errors move with other cities?</p>
       </section>
-      <div id="weather-card" aria-live="polite"><section class="state-panel" role="status"><h2>Loading the reading card…</h2><p>No live market request is made.</p></section></div>`;
+      <div class="weather-views" role="group" aria-label="Weather views">
+        <button type="button" data-weather-view="league" aria-pressed="true">League table · all markets</button>
+        <button type="button" data-weather-view="card" aria-pressed="false">Reading card · one event</button>
+      </div>
+      <div id="weather-body" aria-live="polite"><section class="state-panel" role="status"><h2>Loading…</h2><p>No live market request is made.</p></section></div>`;
   }
 
   function distributionChart(rows) {
@@ -177,12 +181,27 @@
       </details>`;
   }
 
-  function mountWeatherControls() {
-    const root = document.querySelector("#weather-card");
-    if (!root) return;
+  function showCard(root) {
     loadCard().then((card) => { root.innerHTML = cardHtml(card); }).catch((error) => {
       root.innerHTML = `<section class="state-panel" role="alert"><h2>Reading card unavailable</h2><p>${esc(error.message)}</p><p>Build it with <code>python3 -m weather.explainer.build_card</code> from the repository root.</p></section>`;
     });
+  }
+
+  function mountWeatherControls() {
+    const root = document.querySelector("#weather-body");
+    const switcher = document.querySelector(".weather-views");
+    if (!root || !switcher) return;
+    const show = (view) => {
+      switcher.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.weatherView === view)));
+      root.onclick = null; root.onchange = null;
+      if (view === "card") showCard(root);
+      else if (global.WeatherLeague) global.WeatherLeague.render(root);
+    };
+    switcher.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-weather-view]");
+      if (button) show(button.dataset.weatherView);
+    });
+    show("league");
   }
 
   global.weatherPage = weatherPage;

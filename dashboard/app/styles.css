@@ -454,3 +454,37 @@ footer {
 .weather-command { overflow-x: auto; padding: .8rem 1rem; border-radius: 8px; background: var(--surface-soft); border: 1px solid var(--line); }
 .weather-track-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
 .weather-track-grid figure { margin: 0; }
+
+/* Weather league */
+.weather-views { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.weather-views button, .weather-window-presets button { padding: .55rem .9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface); cursor: pointer; font: inherit; }
+.weather-views button[aria-pressed="true"], .weather-window-presets button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.weather-window-presets { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.league-synthetic { border-left-color: var(--danger); background: #2a1c24; }
+.league-findings ul { margin: .25rem 0 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.league-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; }
+.league-controls label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.league-controls select { padding: .45rem .6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font: inherit; }
+.league-controls .control-help { flex: 1 1 320px; margin: 0; }
+.league-table th small, .league-table td small { display: block; color: var(--muted); font-size: .76rem; font-weight: 400; }
+.league-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.league-table td:last-child { white-space: normal; min-width: 170px; }
+.league-sort, .league-pick { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.league-pick { color: var(--accent); }
+.league-trust { min-width: 120px; }
+.league-bar { display: block; height: 4px; margin-top: .3rem; border-radius: 2px; background: var(--line); }
+.league-bar i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+.league-grade { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 6px; font-weight: 700; font-size: .8rem; }
+.league-grade-A { color: var(--accent-ink); background: var(--accent); }
+.league-grade-B { color: #062b34; background: #9be7c9; }
+.league-grade-C { color: #3a2a08; background: var(--warning); }
+.league-grade-D { color: #3b0d0d; background: var(--danger); }
+.league-badge { display: inline-block; margin: .1rem 0; padding: .1rem .45rem; border-radius: 999px; font-size: .74rem; font-weight: 600; border: 1px solid; }
+.league-badge-bad { color: #ffd0ca; background: #4a2226; border-color: #8a4048; }
+.league-badge-warn { color: #ffe0a3; background: #45351f; border-color: #80603a; }
+.league-badge-good { color: #b9f5e9; background: #10403c; border-color: #2c7a6f; }
+.league-detail-grid { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 1.5rem; align-items: start; }
+.league-detail-grid figure { margin: 0; }
+.league-heatmap-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 1.5rem; align-items: start; }
+.league-pairs { padding-left: 1.2rem; display: grid; gap: .35rem; }
+@media (max-width: 860px) { .league-detail-grid, .league-heatmap-wrap { grid-template-columns: 1fr; } }

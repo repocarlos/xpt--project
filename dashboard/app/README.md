@@ -28,28 +28,19 @@ The Options tab presents one daily expiry slice at a time. Readers can select a 
 
 The results are exploratory model diagnostics. Raw curves are non-monotone in 82 of 83 sessions; inferred volatility changes substantially across smoothing choices. The curves do not use historical bid/ask or depth, and the fitted forward comes from the same PM prices. The tab does not show a PM-versus-listed IV gap, claim executable prices, or recommend a trade. A separate text card describes the limitations of post-close listed-IV context; it is not a matched benchmark.
 
-## Weather reading card
+## Weather
 
-The Weather tab explains one NYC daily-high event from a stored snapshot, in five steps:
+The Weather tab has two views:
 
-1. **What is the bet?** Settlement station, official source, which hours count, and the rule text. It also warns that Polymarket's NYC market settles at LaGuardia, not Central Park, so the two venues are not the same bet.
-2. **What the market and NOAA expect.** The ladder of range prices, rescaled to 100%, is shown as the market's forecast next to NOAA's National Blend of Models (NBM) station guidance. NOAA publishes whole degrees, so each forecast bar carries the span that its rounding allows. A one-sentence verdict says whether any gap exceeds that span.
-3. **Ordinary reasons for a gap.** Station, hours counted, forecast freshness, weather already observed, spreads, prices summing above 100%, trading volume, rounding.
-4. **What acting would cost.** Bid/ask, Kalshi taker fee, and the break-even probability for buying YES or NO. A range is marked a *paper candidate* only if the forecast's whole rounding span clears that hurdle. That is a research flag, not advice.
-5. **Track record.** Reliability diagrams and Brier scores from resolved history, once collected.
+- **League table · all markets** (`weather-league.js`, data in `weather-league.json`). Every city's temperature and rain market is scored against outcomes and against NOAA's National Blend of Models. The view shows calibration, skill vs NOAA with date-bootstrap intervals, an encompassing test for markets that ignore NOAA, information value, after-fee paper P&L, a by-station comparison, and correlation heatmaps of market errors and of disagreement with NOAA. Until real history is collected it shows a clearly labeled **synthetic method check** with planted behaviors.
+- **Reading card · one event** (`weather-view.js`, data in `weather-card.json`). One NYC event explained in five steps from the stored October 28 snapshot.
 
-The card is `weather-card.json`, built by `weather/explainer` (standard-library Python):
+Build both from the repository root (details in `weather/explainer/README.md`):
 
 ```sh
-python3 -m weather.explainer.build_card            # from the repository root
+python3 -m weather.explainer.pipeline --days 180   # real data; needs internet; writes git-ignored weather/data/
+python3 -m weather.explainer.build_card            # reading card
 python3 -m unittest weather.explainer.test_explainer
-```
-
-To fill the track record, run the history collector on a machine with internet access. Its output stays in the git-ignored `weather/data/` until source-use permission is recorded (GRO-73):
-
-```sh
-python3 -m weather.explainer.fetch_kalshi --days 120
-python3 -m weather.explainer.build_card --history weather/data/kalshi_history.csv
 ```
 
 The earlier synthetic 2025 explorer (7,300 generated contracts) was removed from the app; it remains in git history. Synthetic fixtures are still the right tool for testing calculations, but they cannot support conclusions about real markets.

@@ -130,7 +130,7 @@ class FetchTests(unittest.TestCase):
         rows = [{"end_period_ts": 100, "yes_bid": {"close_dollars": "0.40"}, "yes_ask": {"close_dollars": "0.42"}},
                 {"end_period_ts": 200, "yes_bid": {"close_dollars": "0.90"}, "yes_ask": {"close_dollars": "0.92"}}]
         self.assertEqual(quote_at(rows, 150)[:2], (0.40, 0.42))
-        self.assertEqual(quote_at(rows, 50), (None, None, None))
+        self.assertEqual(quote_at(rows, 50), (None, None, None, None))
 
     def test_integer_cent_candles(self):
         rows = [{"end_period_ts": 1, "yes_bid": {"close": 1}, "yes_ask": {"close": 2}}]
@@ -139,3 +139,108 @@ class FetchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TrustEngineTests(unittest.TestCase):
+    """The engine must recover the behaviors planted in the synthetic panel."""
+
+    @classmethod
+    def setUpClass(cls):
+        import csv, tempfile
+        from weather.explainer import synthetic_panel, trust
+        from weather.explainer.fetch_kalshi import FIELDS
+        from weather.explainer.panel import MODEL_FIELDS
+        rows = synthetic_panel.generate(days=240)
+        cls.tmp = Path(tempfile.mkdtemp()) / "panel.csv"
+        with cls.tmp.open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=FIELDS + MODEL_FIELDS)
+            writer.writeheader(); writer.writerows(rows)
+        cls.league = trust.league(trust.load_observations(cls.tmp), "synthetic_method_check", "test")
+        cls.rows = {(r["key"], r["lead"]): r for r in cls.league["markets"]}
+
+    def m(self, key, lead="day_before_noon"):
+        return self.rows[(f"kalshi:{key}", lead)]
+
+    def test_market_that_ignores_model_fails_encompassing(self):
+        self.assertTrue(self.m("high:KDEN")["fails_with_model"])
+        self.assertTrue(self.m("rain_day:KHOU")["fails_with_model"])
+
+    def test_informed_market_beats_model_and_does_not_fail(self):
+        nyc = self.m("high:KNYC")
+        self.assertGreater(nyc["bss_ci"][0], 0)
+        self.assertFalse(nyc["fails_with_model"])
+
+    def test_overconfidence_detected(self):
+        self.assertTrue(self.m("high:KMIA")["overconfident"])
+        self.assertFalse(self.m("high:KLAX")["overconfident"])
+
+    def test_copying_markets_pass(self):
+        for key in ("high:KLAX", "high:KMDW", "low:KNYC"):
+            self.assertFalse(self.m(key)["fails_with_model"], key)
+
+    def test_thin_market_has_lowest_liquidity(self):
+        primary = [r for r in self.league["markets"] if r["lead"] == "day_before_noon"]
+        self.assertEqual(min(primary, key=lambda r: r["trust"]["liquidity"])["station"], "KAUS")
+
+    def test_shared_behavioral_error_is_top_gap_correlation(self):
+        top = self.league["correlations"]["gap"]["top_pairs"][0]
+        self.assertEqual({top["a"], top["b"]}, {"kalshi:high:KNYC", "kalshi:high:KPHL"})
+
+    def test_logistic_recovers_known_coefficients(self):
+        import random
+        from weather.explainer.trust import logistic_fit, sigmoid
+        rng = random.Random(3)
+        x = [[1.0, rng.gauss(0, 1)] for _ in range(4000)]
+        y = [1 if rng.random() < sigmoid(-0.5 + 1.5 * r[1]) else 0 for r in x]
+        fit = logistic_fit(x, y, [str(i // 10) for i in range(4000)])
+        self.assertAlmostEqual(fit["beta"][1], 1.5, delta=0.15)
+        self.assertAlmostEqual(fit["beta"][0], -0.5, delta=0.12)
+
+    def test_benjamini_hochberg(self):
+        from weather.explainer.trust import benjamini_hochberg
+        self.assertEqual(benjamini_hochberg([0.001, 0.2, None, 0.04], q=0.10), [True, False, False, True])
+
+
+class NBMParserTests(unittest.TestCase):
+    def test_positional_parsing_and_percentile_bounds(self):
+        from weather.explainer import nbm
+        block = list(nbm.iter_blocks((ROOT / "nbm_knyc_nbp_bulletin.txt").read_text().splitlines() + [""]))[0]
+        self.assertEqual(block["fields"]["TXNMN"][:2], [61, 50])          # max at 00Z, min at 12Z
+        self.assertIsNone(block["fields"]["Q24P5"][0])                     # QPF only in 12Z columns
+        central, low, high = nbm.exceedance_from_percentiles([0, 0, 0.11, 0.85, 2.07], 0.01)
+        self.assertEqual((low, high), (0.5, 0.75))                         # 25th pct is 0, median 0.11: P(X>=0.01) in [50%, 75%]
+        self.assertTrue(low <= central <= high)
+
+
+class PipelineJoinTests(unittest.TestCase):
+    def test_panel_uses_nbm_run_public_at_decision_time(self):
+        import tempfile
+        from weather.explainer import nbm
+        from weather.explainer.panel import NBMArchive, model_for_row
+        folder = Path(tempfile.mkdtemp())
+        block = list(nbm.iter_blocks((ROOT / "nbm_knyc_nbp_bulletin.txt").read_text().splitlines() + [""]))[0]
+        (folder / "20261028_01.json").write_text(json.dumps({"stations": {"KNYC": block}}))
+        archive = NBMArchive(folder)
+        row = {"station": "KNYC", "variable": "high", "event_date": "2026-10-28", "ticker": "T",
+               "strike_type": "between", "floor_strike": "60", "cap_strike": "61"}
+        early = model_for_row({**row, "decision_time_utc": "2026-10-28T02:00:00+00:00"}, archive)
+        self.assertEqual(early["model_prob"], "")                     # 01Z run not yet published at 02:00Z
+        later = model_for_row({**row, "decision_time_utc": "2026-10-28T05:37:00+00:00"}, archive)
+        self.assertAlmostEqual(later["model_prob"], 0.62466, places=4)
+        self.assertEqual(later["model_age_h"], 4.62)
+        low = model_for_row({**row, "variable": "low", "event_date": "2026-10-29", "floor_strike": "50", "cap_strike": "51",
+                             "decision_time_utc": "2026-10-28T05:37:00+00:00"}, archive)
+        self.assertGreater(low["model_prob"], 0.3)                    # min column (mean 50) used for lows
+
+
+class RegistryTests(unittest.TestCase):
+    def test_station_read_from_rules_not_city(self):
+        from weather.explainer.registry import classify_series, station_from_rules
+        snapshot = json.loads((ROOT / "kalshi_market_snapshot.json").read_text())
+        self.assertEqual(station_from_rules(snapshot["markets"][0]["rules_primary"]), "KNYC")
+        self.assertEqual(station_from_rules("recorded at Chicago Midway Airport"), "KMDW")
+        self.assertEqual(station_from_rules("rain at Chicago O'Hare International Airport"), "KORD")
+        self.assertIsNone(station_from_rules("somewhere unknown"))
+        self.assertEqual(classify_series("KXHIGHNY", "Highest temperature in NYC"), "high")
+        self.assertEqual(classify_series("KXRAINNYCM", "Rain in NYC this month?"), "rain_month")
+        self.assertEqual(classify_series("KXRAIN", "Where will it rain today?"), "rain_day")

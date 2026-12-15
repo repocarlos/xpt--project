@@ -2,9 +2,9 @@ const studies = {
   weather: {
     label: "Weather",
     title: "Weather markets",
-    status: "Reading card · NYC daily high",
-    summary: "Read a temperature market as the crowd's forecast, set it beside NOAA's calibrated forecast, and see whether any gap survives rounding, timing, and trading costs.",
-    detail: "The Weather tab explains one event at a time from a stored snapshot. It does not show live quotes.",
+    status: "Trust league · temperature and rain",
+    summary: "Score every city's temperature and rain market against outcomes and NOAA's free forecast: which are calibrated, which beat NOAA, which ignore it, and which move together.",
+    detail: "The Weather tab scores resolved markets and explains single events. It does not show live quotes.",
   },
   "cross-venue": {
     label: "Polymarket vs Kalshi",
