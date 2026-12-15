@@ -2,9 +2,9 @@ const studies = {
   weather: {
     label: "Weather",
     title: "Weather markets",
-    status: "Synthetic daily-contract explorer · 2025",
-    summary: "Inspect hourly quote paths for daily weather contracts beside three synthetic forecast systems updated every six hours.",
-    detail: "The Weather tab is a synthetic visualization rehearsal. Its intraday quotes, outcomes, and forecasts are not empirical market evidence.",
+    status: "Reading card · NYC daily high",
+    summary: "Read a temperature market as the crowd's forecast, set it beside NOAA's calibrated forecast, and see whether any gap survives rounding, timing, and trading costs.",
+    detail: "The Weather tab explains one event at a time from a stored snapshot. It does not show live quotes.",
   },
   "cross-venue": {
     label: "Polymarket vs Kalshi",

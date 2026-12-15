@@ -430,3 +430,27 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Weather reading card */
+.weather-legend-item i { height: .7rem; border-radius: 2px; }
+.weather-bet .data-list q { color: var(--muted); font-size: .9rem; }
+.weather-venue-note { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--warning); background: var(--surface-soft); }
+.weather-reading-lines { list-style: none; padding: 0; margin: .5rem 0 1rem; display: grid; gap: .5rem; font-size: 1.05rem; }
+.weather-reading-lines li { display: flex; gap: .6rem; align-items: baseline; }
+.weather-dot { flex: none; width: .7rem; height: .7rem; border-radius: 50%; background: var(--dot); transform: translateY(.05rem); }
+.weather-verdict-text { margin: 0 0 1rem; }
+.weather-verdict-ok { color: #b9f5e9; background: #10403c; border-color: #2c7a6f; }
+.weather-verdict-mid { color: #ffe0a3; background: #45351f; border-color: #80603a; }
+.weather-verdict-diff { color: #ffd0ca; background: #4a2226; border-color: #8a4048; }
+.weather-checks { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .6rem; }
+.weather-check { display: flex; gap: .8rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+.weather-check p { margin: .2rem 0 0; color: var(--muted); }
+.weather-check-icon { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-weight: 700; }
+.weather-check-ok .weather-check-icon { color: var(--accent-ink); background: var(--accent); }
+.weather-check-check .weather-check-icon { color: #3a2a08; background: var(--warning); }
+.weather-check-unknown .weather-check-icon { color: var(--ink); background: var(--line); }
+.weather-check-word { margin-left: .4rem; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.weather-cost-table small { display: block; color: var(--muted); }
+.weather-command { overflow-x: auto; padding: .8rem 1rem; border-radius: 8px; background: var(--surface-soft); border: 1px solid var(--line); }
+.weather-track-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.weather-track-grid figure { margin: 0; }
