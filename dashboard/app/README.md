@@ -32,4 +32,4 @@ The listed study tabs are placeholders until their reviewed data and findings ar
 
 ## Options terminology help
 
-Small “i” buttons define technical terms in the Options controls, diagnostics, charts, tables, contract description, listed-options context, and methods. Hover a button or focus it with the keyboard; on touch devices, tap to focus. Press Escape to dismiss a focused definition. Definitions explain the displayed metric or assumption and do not change the underlying calculations or make the exploratory outputs validated forecasts or trade signals.
+One small “i” button in each relevant Options section opens a numbered list of definitions. Superscript numbers beside specialist terms point to the matching definition. Hover or keyboard-focus the button to open the list; on touch devices, tap to focus. Press Escape to dismiss a focused list. Definitions clarify the displayed method and do not change calculations or make exploratory outputs validated forecasts or trade signals.

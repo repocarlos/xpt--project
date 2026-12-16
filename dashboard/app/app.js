@@ -24,59 +24,55 @@ const studies = {
 
 const app = document.querySelector("#main");
 const optionData = window.OptionsStudyData || null;
-const optionTermDefinitions = {
-  "raw-upward-steps": { label: "Raw upward steps", definition: "The count of adjacent strike pairs where the unadjusted PM price rises as the strike rises. A close-above curve is expected to stay flat or fall." },
-  "median-point-age": { label: "Median point age", definition: "The middle time gap between the requested snapshot target and each archived price point in this session. It describes archive timing, not current quote freshness." },
-  "largest-smoothing-move": { label: "Largest smoothing move", definition: "The largest absolute difference between a smoothed price and its raw price across strikes, expressed in percentage points." },
-  "saturated-prices": { label: "Saturated prices", definition: "Raw prices at or near 0% or 100%. Values at these probability boundaries can make volatility calculations unstable or unavailable." },
-  "smoothing-lambda": { label: "Smoothing strength (λ)", definition: "A setting that controls how strongly the fit is penalized for bending. Higher values generally make a smoother curve; the values here are sensitivity cases, not a chosen optimum." },
-  "tail-assumption": { label: "Call-tail assumption", definition: "How the analysis estimates the call value beyond the highest observed strike. Different assumptions can change derived IV values." },
-  "session-date": { label: "Session date", definition: "The trading session and expiry date for this one-day threshold-contract slice. Different dates are separate expiries." },
-  "yes-price": { label: "YES price", definition: "The observed price of a contract that pays $1 if YES resolves and $0 if NO. It is shown as a percentage of payout, and is not automatically an unbiased event probability." },
-  "strike": { label: "Strike", definition: "The SPY price threshold in the contract. This study's contract resolves YES only if the referenced close is strictly above the strike; equality resolves NO." },
-  "historical-pm-price": { label: "Historical PM price", definition: "An archived Polymarket point price. The sample has no historical bid, ask, or order-book depth, so this is not an executable midpoint." },
-  "monotone-smoothed-curve": { label: "Monotone smoothed curve", definition: "A fitted price curve constrained not to rise as strike increases, with a penalty on sharp bends. It is a model estimate based on historical PM prices." },
-  "one-lognormal-fit": { label: "One-lognormal fit", definition: "A single lognormal price-distribution model fitted to the daily strike curve to estimate one volatility. It is not a separate volatility for each strike or a volatility smile." },
-  "candidate-iv": { label: "Candidate IV", definition: "A Black–Scholes-equivalent volatility derived from the smoothed PM curve under stated assumptions. It is exploratory, not a listed-options quote or validated forecast." },
-  "iv": { label: "Implied volatility (IV)", definition: "The volatility input that makes an option-pricing model reproduce an option price. Here, candidate values are derived from prediction-market prices and model assumptions, not traded option quotes." },
-  "black-scholes-equivalent": { label: "Black–Scholes-equivalent", definition: "A value produced by using the Black–Scholes model to invert a derived synthetic call price. The result depends on the model and its inputs." },
-  "rmse": { label: "Root mean squared error (RMSE)", definition: "A summary of price-fit error: differences between fitted and raw prices are squared, averaged, and square-rooted. Larger errors count more heavily; this is not a forecast score." },
-  "successful-strike-cells": { label: "Successful strike cells", definition: "The count of strike-level volatility inversions that returned a numeric result. It counts model outputs, not correct predictions or validated results." },
-  "expiry": { label: "Expiry", definition: "The contract's final date or time. Each plotted daily slice uses one expiry; unlike expiry dates are not combined into a multi-maturity surface." },
-  "daily-slice": { label: "Daily slice", definition: "One session's set of threshold prices across strikes for a single expiry." },
-  "snapshot-age": { label: "Snapshot age", definition: "The elapsed time from the requested archive time to the selected historical price point. It is not a live quote-age or staleness measure." },
-  "call-tail": { label: "Upper-tail assumption", definition: "The rule used for strikes above the observed range when integrating threshold prices into synthetic call values." },
-  "synthetic-call": { label: "Synthetic call", definition: "A calculated call value assembled from threshold-price estimates. It is not a listed option quote or a tradeable instrument." },
-  "forward": { label: "Forward price", definition: "A model-implied underlying price for the expiry date, accounting for financing and distributions. In this sample it is inferred from the PM curve, not independently observed." },
-  "spot": { label: "Spot price", definition: "The underlying's current market price. An independent spot input is not available in this sample." },
-  "carry": { label: "Carry", definition: "Financing, dividends, and related costs that affect the relationship between today's spot price and a forward price." },
-  "intrinsic-value": { label: "Intrinsic value", definition: "The value a call option would have if it expired immediately: the greater of spot price minus strike and zero. A price below this floor cannot be inverted to a valid call volatility." },
-  "inversion-status": { label: "Inversion status", definition: "Whether the numerical step that solves for a model volatility succeeded or why it returned unavailable. A successful inversion is not evidence that the estimate is accurate." },
-  "full-sample-sensitivity": { label: "Full-sample sensitivity", definition: "A comparison of results across all sessions and several smoothing settings. It shows how assumptions affect outputs; it does not select a validated setting." },
-  "median": { label: "Median", definition: "The middle value after observations are sorted from smallest to largest." },
-  "atm-iv": { label: "At-the-money IV (ATM IV)", definition: "Implied volatility for an option whose strike is near the underlying price, as defined by the source dataset. It is a summary and not a full strike-by-expiry quote surface." },
-  "front-expiry": { label: "Front-expiry", definition: "The nearest listed option expiration included by the source dataset. This sample excludes same-day expiry for that measure." },
-  "maturity": { label: "Maturity", definition: "The time remaining until an option expires. Different maturities represent different horizons and should not be treated as one slice." },
-  "delta-iv": { label: "ΔIV", definition: "A difference in implied volatility between two matched sources. This page does not calculate one because the displayed listed-options summaries are not matched to the PM snapshot and expiry." },
-  "pyth-reference": { label: "Pyth reference", definition: "The Pyth SPY/USD close is the price source named by the contract for resolution; the archived market price is a separate observation." },
-  "lognormal": { label: "Lognormal model", definition: "A model that assumes the underlying price has a lognormal distribution at expiry. This is a modeling assumption, not a claim about observed future outcomes." },
-  "exploratory-diagnostic": { label: "Exploratory diagnostic", definition: "An early-stage calculation used to inspect patterns and assumptions. It has not been established as a calibrated forecast or tradeable signal." },
-  "polymarket": { label: "Polymarket (PM)", definition: "The prediction-market venue that supplies the historical point prices used in this study." },
-  "strictly-above": { label: "Strictly above", definition: "The referenced close must be greater than the strike. If it equals the strike, the contract resolves NO." },
-  "bid-ask": { label: "Bid and ask", definition: "The best displayed buy and sell prices at a particular time. This historical dataset contains point prices, not archived bid/ask quotes." },
-  "depth": { label: "Order-book depth", definition: "The quantity available at different bid and ask prices. This dataset does not include historical depth." },
-  "midpoint": { label: "Midpoint", definition: "The average of a bid and ask. The historical point prices shown here are not bid/ask midpoints." },
-  "second-differences": { label: "Second differences", definition: "A measure of how quickly a curve's slope changes between neighboring strikes; penalizing it discourages sharp bends." },
-  "probability-price-error": { label: "Probability-price error", definition: "The difference between a model's price and the observed PM point price. These fit errors do not measure forecast accuracy." },
-  "strike-smile": { label: "Volatility smile", definition: "A curve of implied volatility across strikes for the same expiry. The one-volatility fit is not a strike-by-strike smile." },
-  "one-vol-fit": { label: "One-vol fit", definition: "One fitted volatility for a daily expiry slice, rather than a separate volatility estimate for each strike." },
-  "boundary-case": { label: "Boundary case", definition: "An input at a mathematical limit, such as a price near 0 or 100%, where an implied-volatility solution may fail or become unstable." },
-  "log-moneyness": { label: "Log-moneyness", definition: "A log-scale comparison between strike and underlying or forward price. This page labels the horizontal axis in strike dollars instead." },
-  "iv-surface": { label: "IV surface", definition: "A grid of implied-volatility estimates across multiple strikes and expiry dates. This page shows one daily expiry slice and exploratory candidate values, not a validated surface." },
-  "model-estimate": { label: "Model estimate", definition: "A value calculated from data using a model and assumptions. It is distinct from a directly observed market price." },
-  "probability-forecast": { label: "Probability forecast", definition: "An estimate of how likely an event is, evaluated against resolved outcomes. The price fits on this page have not been calibrated as forecasts." },
-  "close-above": { label: "Close-above contract", definition: "A binary contract that resolves YES when the named underlying's closing price is greater than a chosen strike, and NO otherwise." },
-  "digital-curve": { label: "Digital curve", definition: "A curve of prices for binary contracts paying on whether the underlying finishes above each strike. This study uses it as an input to derive call values." },
+const optionHelpSections = {
+  controls: { title: "Control terms", items: [
+    "Smoothing strength (λ) controls how much the fitted curve is penalized for bending; the settings are sensitivity cases, not an optimized choice.",
+    "The call-tail assumption describes how prices beyond the highest observed strike are estimated before deriving call values.",
+    "A lognormal fit assumes the underlying's expiry price follows a lognormal distribution; it is a model assumption.",
+  ] },
+  diagnostics: { title: "Diagnostic terms", items: [
+    "Raw upward steps count adjacent strike pairs where the unadjusted YES price rises as strike rises. A close-above curve should stay flat or decline.",
+    "Median point age is the middle gap between the requested snapshot time and archived point times. It is not live quote freshness.",
+    "Largest smoothing move is the greatest absolute difference between a raw price and its smoothed value, in percentage points.",
+    "Saturated prices are near 0% or 100%, where volatility calculations can become unstable or unavailable.",
+  ] },
+  priceCurve: { title: "Price-curve terms", items: [
+    "A monotone-smoothed curve is fitted to historical prices and constrained not to rise as strike increases.",
+    "A one-lognormal fit estimates one volatility for the expiry slice under a lognormal price-distribution model.",
+    "RMSE (root mean squared error) summarizes differences between fitted and observed point prices; it is not forecast accuracy.",
+  ] },
+  candidateIv: { title: "Candidate IV terms", items: [
+    "Candidate IV is a model-equivalent volatility derived from prediction-market prices and assumptions, not a listed-options quote.",
+    "A synthetic call is a calculated call value built from binary threshold prices; it is not a traded option.",
+    "Inversion status says whether the pricing equation returned a numeric volatility. Success alone does not establish accuracy.",
+    "The upper-tail assumption estimates prices beyond the observed strike range when calculating call values.",
+  ] },
+  sensitivity: { title: "Sensitivity-table terms", items: [
+    "λ is the smoothing-strength setting varied in this sensitivity table.",
+    "A one-vol fit uses one volatility for the expiry slice rather than a separate estimate at every strike.",
+    "Candidate strike IV is a model-derived volatility from prediction-market prices, not a listed-options quote.",
+    "RMSE summarizes fitted-versus-observed price differences and does not measure forecast accuracy.",
+    "Successful strike cells count per-strike IV calculations that returned a number, not validated results.",
+  ] },
+  contract: { title: "Contract and timing terms", items: [
+    "Pyth is the price feed named by this contract's settlement rule for the SPY closing value.",
+    "The snapshot target is the approximate archive time used to select each daily Polymarket price point; it is not a matched listed-options quote time.",
+  ] },
+  listedOptions: { title: "Listed-options terms", items: [
+    "ATM IV is implied volatility for an option whose strike is near the underlying price.",
+    "Front expiry is the nearest listed option expiration in this dataset; the reported measure excludes same-day expiry.",
+    "ΔIV means the difference between two implied-volatility measures. It is not calculated here because the datasets are not time- and expiry-matched.",
+  ] },
+  methods: { title: "Method terms", items: [
+    "Probability-price error is the difference between a fitted model price and an observed prediction-market point price.",
+    "Second differences measure how quickly the curve's slope changes across neighboring strikes; penalizing them discourages sharp bends.",
+    "A digital curve is made from prices of binary contracts paying according to whether the underlying finishes above each strike.",
+    "A one-lognormal fit applies one lognormal distribution to the expiry's strike prices and estimates one volatility for the whole slice.",
+    "A forward is a model-based underlying price for expiry; it is estimated here rather than independently observed.",
+    "Carry represents financing and distribution effects between spot and forward.",
+    "Intrinsic value is a call's immediate exercise value: the greater of spot minus strike and zero. A price below it has no valid call-volatility solution.",
+    "A synthetic call is a calculated option value assembled from binary threshold prices, not a traded option.",
+  ] },
 };
 let optionTooltipSequence = 0;
 const evidenceLabels = {
@@ -94,15 +90,17 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function optionInfo(key) {
-  const term = optionTermDefinitions[key];
-  if (!term) return "";
-  const id = `options-tooltip-${++optionTooltipSequence}`;
-  return `<span class="info-tip-wrap"><button class="info-tip" type="button" aria-label="Definition of ${escapeHtml(term.label)}" aria-describedby="${id}">i</button><span class="info-tooltip" role="tooltip" id="${id}">${escapeHtml(term.definition)}</span></span>`;
+function optionInfo(sectionKey) {
+  const section = optionHelpSections[sectionKey];
+  if (!section) return "";
+  const id = `options-help-${++optionTooltipSequence}`;
+  const definitions = section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  return `<div class="section-help-wrap"><button class="section-help-button" type="button" aria-label="Definitions for ${escapeHtml(section.title)}" aria-describedby="${id}">i</button><div class="section-help-popover" role="tooltip" id="${id}"><strong>${escapeHtml(section.title)}</strong><ol>${definitions}</ol></div></div>`;
 }
 
-function optionTerm(label, key) {
-  return `<span class="term-with-info">${escapeHtml(label)}${optionInfo(key)}</span>`;
+function optionTerm(label, key = "", reference = 0) {
+  const marker = reference ? `<sup class="term-reference" aria-hidden="true">${reference}</sup>` : "";
+  return `${escapeHtml(label)}${marker}`;
 }
 
 function fmtPercent(value, digits = 1) {
@@ -238,8 +236,8 @@ function selectedSession(date) {
   return optionData && optionData.sessions.find((session) => session.date === date);
 }
 
-function metricCard(label, value, caption, className = "", termKey = "") {
-  return `<article class="metric-card ${className}"><p class="metric-label">${escapeHtml(label)}${termKey ? optionInfo(termKey) : ""}</p><strong>${escapeHtml(value)}</strong><span>${escapeHtml(caption)}</span></article>`;
+function metricCard(label, value, caption, className = "", reference = 0) {
+  return `<article class="metric-card ${className}"><p class="metric-label">${optionTerm(label, "", reference)}</p><strong>${escapeHtml(value)}</strong><span>${escapeHtml(caption)}</span></article>`;
 }
 
 function sensitivityTable() {
@@ -253,9 +251,9 @@ function sensitivityTable() {
     </tr>`).join("");
   return `<div class="table-scroll"><table class="sensitivity-table">
     <caption>Full-sample sensitivity by smoothing strength · medians across dates</caption>
-    <thead><tr><th scope="col">λ</th><th scope="col">One-vol fit</th><th scope="col">Candidate strike IV*</th><th scope="col">Price RMSE</th><th scope="col">Successful strike cells</th></tr></thead>
+    <thead><tr><th scope="col">λ<sup class="term-reference" aria-hidden="true">1</sup></th><th scope="col">One-vol fit<sup class="term-reference" aria-hidden="true">2</sup></th><th scope="col">Candidate strike IV*<sup class="term-reference" aria-hidden="true">3</sup></th><th scope="col">Price RMSE<sup class="term-reference" aria-hidden="true">4</sup></th><th scope="col">Successful strike cells<sup class="term-reference" aria-hidden="true">5</sup></th></tr></thead>
     <tbody>${rows}</tbody>
-  </table></div><p class="table-note">*Candidate strike-IV medians use the fitted-lognormal upper-tail assumption. They are not listed IVs. “Successful” counts are inversion outputs, not validation. Definitions: ${optionTerm("λ", "smoothing-lambda")}, ${optionTerm("One-vol fit", "one-vol-fit")}, ${optionTerm("Candidate strike IV", "candidate-iv")}, ${optionTerm("RMSE", "rmse")}, ${optionTerm("Successful strike cells", "successful-strike-cells")}, and ${optionTerm("median", "median")}.</p>`;
+  </table></div><p class="table-note">*Candidate strike-IV medians use the fitted-lognormal upper-tail assumption. They are not listed IVs. Successful counts are inversion outputs, not validation.</p>`;
 }
 
 function optionsPage() {
@@ -282,42 +280,42 @@ function optionsPage() {
       Smoothing strength materially changes candidate volatility. ${optionTerm("PM", "polymarket")} history contains point prices, not archived ${optionTerm("bid/ask", "bid-ask")} quotes or ${optionTerm("depth", "depth")}. No PM-versus-${optionTerm("listed IV", "iv")} gap or trade signal is shown.
     </section>
     <section class="panel options-controls" aria-labelledby="controls-title">
-      <div><p class="eyebrow">Choose a slice</p><h2 id="controls-title">Daily view</h2></div>
+      <div class="options-controls-heading"><div><p class="eyebrow">Choose a slice</p><h2 id="controls-title">Daily view</h2></div>${optionInfo("controls")}</div>
       <div class="options-control">
-        <div class="control-label-row"><label for="session-select">Session date</label>${optionInfo("session-date")}</div>
+        <div class="control-label-row"><label for="session-select">Session date</label></div>
         <input id="session-select" type="date" min="${escapeHtml(firstDate)}" max="${escapeHtml(latest)}" value="${escapeHtml(latest)}" aria-label="Choose SPY session date" aria-describedby="session-date-help">
         <small class="control-help" id="session-date-help">Saved sessions: ${escapeHtml(firstDate)} to ${escapeHtml(latest)}. Dates without an archived session will be marked unavailable.</small>
       </div>
       <div class="options-control">
-        <div class="control-label-row"><label for="lambda-select">Smoothing λ</label>${optionInfo("smoothing-lambda")}</div>
+        <div class="control-label-row"><label for="lambda-select">Smoothing ${optionTerm("λ", "smoothing-lambda", 1)}</label></div>
         <select id="lambda-select" aria-label="Choose smoothing strength">
           ${optionData.lambdas.map((value) => `<option value="${escapeHtml(value)}" ${String(value) === "1.0" ? "selected" : ""}>${escapeHtml(value)}</option>`).join("")}
         </select>
       </div>
       <div class="options-control">
-        <div class="control-label-row"><label for="tail-select">Call-tail assumption</label>${optionInfo("tail-assumption")}</div>
+        <div class="control-label-row"><label for="tail-select">${optionTerm("Call-tail assumption", "tail-assumption", 2)}</label></div>
         <select id="tail-select" aria-label="Choose upper-tail assumption">
           <option value="fitted_lognormal" selected>Fitted lognormal</option>
           <option value="zero">Zero beyond observed strikes</option>
         </select>
-        <small class="control-help">Fitted ${optionTerm("lognormal", "lognormal")} or zero beyond the observed strike range.</small>
+        <small class="control-help">Fitted ${optionTerm("lognormal", "lognormal", 3)} or zero beyond the observed strike range.</small>
       </div>
     </section>
     <div id="options-dashboard" aria-live="polite"></div>
     <section class="panel rules-panel" aria-labelledby="contract-title">
-      <h2 id="contract-title">What these contracts resolve on</h2>
-      <p>Each selected ${optionTerm("Polymarket", "polymarket")} contract pays ${optionTerm("YES", "yes-price")} if the ${optionTerm("Pyth", "pyth-reference")} SPY close for that session is ${optionTerm("strictly above", "strictly-above")} its ${optionTerm("strike", "strike")}; exact equality resolves NO. The archived points target approximately 15:45 ET. November 27, 2026 is excluded because the exchange closed early, before that target.</p>
+      <div class="section-heading"><h2 id="contract-title">What these contracts resolve on</h2>${optionInfo("contract")}</div>
+      <p>Each selected ${optionTerm("Polymarket", "polymarket")} contract pays ${optionTerm("YES", "yes-price")} if the ${optionTerm("Pyth", "pyth-reference", 1)} SPY close for that session is ${optionTerm("strictly above", "strictly-above")} its ${optionTerm("strike", "strike")}; exact equality resolves NO. The ${optionTerm("snapshot target", "snapshot-age", 2)} is approximately 15:45 ET. November 27, 2026 is excluded because the exchange closed early, before that target.</p>
       <p class="status-line">The plotted values are ${optionTerm("historical PM prices", "historical-pm-price")}, not bid/ask ${optionTerm("midpoints", "midpoint")}. ${optionTerm("Point age", "snapshot-age")} is the distance from the requested snapshot time to the selected archived point.</p>
     </section>
     <section class="panel listed-context" aria-labelledby="listed-title">
-      <p class="eyebrow">Separate reference · not a matched benchmark</p>
-      <h2 id="listed-title">Listed-options context</h2>
-      <p>A free SPY dataset provides post-close 30-day ${optionTerm("ATM IV", "atm-iv")} for 73 of 74 overlapping sessions and ${optionTerm("front-expiry ATM IV", "front-expiry")} for 72. Those summaries are not strike-by-expiry quotes, do not align to the PM snapshot, and the front-expiry measure excludes ${optionTerm("same-day expiry", "expiry")}. They are context only; no ${optionTerm("ΔIV", "delta-iv")} is calculated.</p>
+      <div class="section-heading"><div><p class="eyebrow">Separate reference · not a matched benchmark</p><h2 id="listed-title">Listed-options context</h2></div>${optionInfo("listedOptions")}</div>
+      <p>A free SPY dataset provides post-close 30-day ${optionTerm("ATM IV", "atm-iv", 1)} for 73 of 74 overlapping sessions and ${optionTerm("front-expiry ATM IV", "front-expiry", 2)} for 72. Those summaries are not strike-by-expiry quotes, do not align to the PM snapshot, and the front-expiry measure excludes same-day expiry. They are context only; no ${optionTerm("ΔIV", "delta-iv", 3)} is calculated.</p>
       <p class="source-credit">SpyForecast sample: <a href="https://github.com/spyforecast/History-of-options-positioning" rel="noreferrer">dataset</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noreferrer">CC BY-NC-SA 4.0</a> · <a href="https://spyforecast.com/terms.html" rel="noreferrer">terms</a>. This local prototype is temporary and non-public.</p>
     </section>
     <details class="panel methods-panel"><summary>Method, source, and limits</summary>
-      <p>The ${optionTerm("monotone", "monotone-smoothed-curve")} curve minimizes equal-weight ${optionTerm("probability-price error", "probability-price-error")} plus ${optionTerm("λ", "smoothing-lambda")} times squared ${optionTerm("second differences", "second-differences")}, constrained to be non-increasing in ${optionTerm("strike", "strike")} and between zero and one. λ values are sensitivity cases, not a selected optimum. The ${optionTerm("one-lognormal fit", "one-lognormal-fit")} estimates one volatility per daily ${optionTerm("expiry", "expiry")}; it is not a ${optionTerm("volatility smile", "strike-smile")}.</p>
-      <p>${optionTerm("Candidate strike IVs", "candidate-iv")} are produced by integrating the smoothed digital curve into ${optionTerm("synthetic calls", "synthetic-call")} and inverting ${optionTerm("Black–Scholes", "black-scholes-equivalent")}. The ${optionTerm("upper-tail assumption", "call-tail")} affects results. The PM price curve itself estimates the ${optionTerm("forward", "forward")}; independent ${optionTerm("spot", "spot")} and ${optionTerm("carry", "carry")} inputs are unavailable in this sample. Failed, ${optionTerm("boundary", "boundary-case")}, and below-${optionTerm("intrinsic value", "intrinsic-value")} cases remain unavailable.</p>
+      <div class="methods-help-row">${optionInfo("methods")}</div>
+      <p>The ${optionTerm("monotone", "monotone-smoothed-curve")} curve minimizes equal-weight ${optionTerm("probability-price error", "probability-price-error", 1)} plus ${optionTerm("λ", "smoothing-lambda")} times squared ${optionTerm("second differences", "second-differences", 2)}, constrained to be non-increasing in ${optionTerm("strike", "strike")} and between zero and one. λ values are sensitivity cases, not a selected optimum. The ${optionTerm("one-lognormal fit", "one-lognormal-fit", 4)} estimates one volatility per daily ${optionTerm("expiry", "expiry")}; it is not a ${optionTerm("volatility smile", "strike-smile")}.</p>
+      <p>${optionTerm("Candidate strike IVs", "candidate-iv")} are produced by integrating the smoothed ${optionTerm("digital curve", "digital-curve", 3)} into ${optionTerm("synthetic calls", "synthetic-call", 8)} and inverting ${optionTerm("Black–Scholes", "black-scholes-equivalent")}. The upper-tail assumption affects results. The PM price curve itself estimates the ${optionTerm("forward", "forward", 5)}; independent spot and ${optionTerm("carry", "carry", 6)} inputs are unavailable in this sample. Failed, boundary, and below-${optionTerm("intrinsic value", "intrinsic-value", 7)} cases remain unavailable.</p>
       <p>Sources: <a href="https://docs.polymarket.com/market-data/prices-order-books" rel="noreferrer">Polymarket historical price points</a>; <a href="https://pythdata.app/explore/Equity.US.SPY%2FUSD" rel="noreferrer">Pyth SPY close</a> for the contract resolution reference. This local educational sample is for temporary, non-public use only. Do not republish or use the figures as executable quotes, validated volatility, or evidence of mispricing.</p>
     </details>`;
 }
@@ -341,34 +339,37 @@ function sessionResultsHtml(session, lambda) {
   const ivTable = callRows.map((row) => `
     <tr><th scope="row">$${Number(row.strike).toFixed(0)}</th><td>${fmtPrice(row.raw)}</td><td>${fmtPercent(row.candidateIv)}</td><td><span class="result-status ${row.status === "ok" ? "status-ok" : "status-unavailable"}">${escapeHtml((row.status || "unknown").replaceAll("_", " "))}</span></td></tr>`).join("");
   return `
-    <section class="metric-grid" aria-label="Selected session diagnostics">
-      ${metricCard("Raw upward steps", String(upward), "A close-above curve should not rise with strike.", upward ? "metric-warning" : "", "raw-upward-steps")}
-      ${metricCard("Median point age", ageMedian === null ? "Unavailable" : `${Math.round(ageMedian)} sec`, "Price point age from the snapshot target.", "", "median-point-age")}
-      ${metricCard("Largest smoothing move", `${(maxAdjustment * 100).toFixed(1)} pp`, `λ = ${lambda}; no optimum is selected.`, "", "largest-smoothing-move")}
-      ${metricCard("Saturated prices", `${saturated} / ${session.pointDetails.length}`, "Raw values at or near a probability boundary.", "", "saturated-prices")}
+    <section class="panel diagnostics-panel" aria-labelledby="diagnostics-title">
+      <div class="section-heading"><h2 id="diagnostics-title">Selected session diagnostics</h2>${optionInfo("diagnostics")}</div>
+      <div class="metric-grid" aria-label="Selected session diagnostics">
+      ${metricCard("Raw upward steps", String(upward), "A close-above curve should not rise with strike.", upward ? "metric-warning" : "", 1)}
+      ${metricCard("Median point age", ageMedian === null ? "Unavailable" : `${Math.round(ageMedian)} sec`, "Price point age from the snapshot target.", "", 2)}
+      ${metricCard("Largest smoothing move", `${(maxAdjustment * 100).toFixed(1)} pp`, `λ = ${lambda}; no optimum is selected.`, "", 3)}
+      ${metricCard("Saturated prices", `${saturated} / ${session.pointDetails.length}`, "Raw values at or near a probability boundary.", "", 4)}
+      </div>
     </section>
     <section class="panel chart-panel" aria-labelledby="price-curve-title">
-      <div class="section-heading"><div><p class="eyebrow">Observed price + fitted curves</p><h2 id="price-curve-title">${optionTerm("YES price", "yes-price")} by SPY ${optionTerm("strike", "strike")}</h2></div><span class="evidence-tag">${optionTerm("Model estimate", "model-estimate")}</span></div>
-      <div class="chart-legend"><span><i class="legend-dot"></i>${optionTerm("Historical PM price", "historical-pm-price")}</span><span><i class="legend-line legend-smooth"></i>${optionTerm("Monotone smoothed", "monotone-smoothed-curve")}</span><span><i class="legend-line legend-fit"></i>${optionTerm("One-lognormal fit", "one-lognormal-fit")}</span></div>
+      <div class="section-heading"><div><p class="eyebrow">Observed price + fitted curves</p><h2 id="price-curve-title">${optionTerm("YES price", "yes-price")} by SPY ${optionTerm("strike", "strike")}</h2></div><div class="section-heading-tools"><span class="evidence-tag">Model estimate</span>${optionInfo("priceCurve")}</div></div>
+      <div class="chart-legend"><span><i class="legend-dot"></i>Historical PM price</span><span><i class="legend-line legend-smooth"></i>${optionTerm("Monotone smoothed", "monotone-smoothed-curve", 1)}</span><span><i class="legend-line legend-fit"></i>${optionTerm("One-lognormal fit", "one-lognormal-fit", 2)}</span></div>
       ${curveSvg(points)}
-      <p class="chart-caption">Observed historical price points and two fits for ${escapeHtml(session.date)}. One-lognormal fit: ${fmtPercent(daily.singleVol)}; ${optionTerm("median", "median")} curve ${optionTerm("RMSE", "rmse")}: ${((Number(daily.rmse) || 0) * 100).toFixed(1)} pp. Neither curve is a calibrated ${optionTerm("probability forecast", "probability-forecast")}.</p>
+      <p class="chart-caption">Observed historical price points and two fits for ${escapeHtml(session.date)}. One-lognormal fit: ${fmtPercent(daily.singleVol)}; median curve ${optionTerm("RMSE", "rmse", 3)}: ${((Number(daily.rmse) || 0) * 100).toFixed(1)} pp. Neither curve is a calibrated probability forecast.</p>
     </section>
     <section class="panel chart-panel" aria-labelledby="iv-curve-title">
-      <div class="section-heading"><div><p class="eyebrow">Derived diagnostic</p><h2 id="iv-curve-title">${optionTerm("Candidate", "candidate-iv")} ${optionTerm("strike", "strike")} ${optionTerm("IV", "iv")}</h2></div><span class="evidence-tag">Exploratory</span></div>
-      <p>Candidate ${optionTerm("Black–Scholes-equivalent IV", "black-scholes-equivalent")} from ${optionTerm("synthetic calls", "synthetic-call")}. Values above 500% are clipped in the chart; unavailable ${optionTerm("volatility inversions", "inversion-status")} are omitted from the plot and shown with their status in the table.</p>
+      <div class="section-heading"><div><p class="eyebrow">Derived diagnostic</p><h2 id="iv-curve-title">${optionTerm("Candidate strike IV", "candidate-iv", 1)}</h2></div><div class="section-heading-tools"><span class="evidence-tag">Exploratory</span>${optionInfo("candidateIv")}</div></div>
+      <p>Candidate Black–Scholes-equivalent IV from ${optionTerm("synthetic calls", "synthetic-call", 2)}. Values above 500% are clipped in the chart; unavailable volatility inversions are omitted from the plot and shown with their ${optionTerm("inversion status", "inversion-status", 3)} in the table.</p>
       ${ivSvg(ivRows)}
-      <p class="chart-caption">${optionTerm("Tail assumption", "tail-assumption")}: ${session.selectedTail === "zero" ? "zero beyond observed strikes" : "fitted lognormal"}. ${escapeHtml(statusLabels)}.</p>
+      <p class="chart-caption">${optionTerm("Upper-tail assumption", "tail-assumption", 4)}: ${session.selectedTail === "zero" ? "zero beyond observed strikes" : "fitted lognormal"}. ${escapeHtml(statusLabels)}.</p>
       <div class="table-scroll"><table>
         <caption>Selected-date strike diagnostics</caption>
-        <thead><tr><th scope="col">Strike</th><th scope="col">Raw PM YES</th><th scope="col">Candidate IV</th><th scope="col">Inversion status</th></tr></thead>
+        <thead><tr><th scope="col">Strike</th><th scope="col">Raw PM YES</th><th scope="col">Candidate IV<sup class="term-reference" aria-hidden="true">1</sup></th><th scope="col">Inversion status<sup class="term-reference" aria-hidden="true">3</sup></th></tr></thead>
         <tbody>${ivTable}</tbody>
       </table></div>
-      <p class="table-note">Definitions: ${optionTerm("strike", "strike")}, ${optionTerm("raw PM YES price", "historical-pm-price")}, ${optionTerm("candidate IV", "candidate-iv")}, and ${optionTerm("inversion status", "inversion-status")}.</p>
+      <p class="table-note">Unavailable values are omitted from the chart and shown with their status in the table.</p>
     </section>
     <section class="panel sensitivity-panel" aria-labelledby="sensitivity-title">
       <p class="eyebrow">Do not select a curve by appearance</p>
-      <h2 id="sensitivity-title">${optionTerm("Full-sample smoothing sensitivity", "full-sample-sensitivity")}</h2>
-      <p>As ${optionTerm("λ", "smoothing-lambda")} increases the curve is smoother, but fit error rises and ${optionTerm("implied volatility", "iv")} shifts substantially. The selected λ above is one scenario, not a validated setting.</p>
+      <div class="section-heading"><h2 id="sensitivity-title">Full-sample smoothing sensitivity</h2>${optionInfo("sensitivity")}</div>
+      <p>As λ increases the curve is smoother, but fit error rises and implied volatility shifts substantially. The selected λ above is one scenario, not a validated setting.</p>
       ${sensitivityTable()}
     </section>
     <section class="panel session-data-panel" aria-labelledby="coverage-title">
@@ -421,12 +422,12 @@ function render() {
   if (route === "#/studies/options") mountOptionsControls();
 }
 
-function positionInfoTooltip(button) {
+function positionSectionHelp(button) {
   const tooltip = document.getElementById(button.getAttribute("aria-describedby"));
   if (!tooltip) return;
   const bounds = button.getBoundingClientRect();
   const margin = 12;
-  const width = Math.min(288, window.innerWidth - margin * 2);
+  const width = Math.min(352, window.innerWidth - margin * 2);
   tooltip.style.width = `${width}px`;
   const left = Math.min(window.innerWidth - width - margin, Math.max(margin, bounds.left + (bounds.width - width) / 2));
   const tipHeight = tooltip.getBoundingClientRect().height || 88;
@@ -439,23 +440,23 @@ function positionInfoTooltip(button) {
 }
 
 document.addEventListener("focusin", (event) => {
-  const button = event.target.closest?.(".info-tip");
-  if (button) requestAnimationFrame(() => positionInfoTooltip(button));
+  const button = event.target.closest?.(".section-help-button");
+  if (button) requestAnimationFrame(() => positionSectionHelp(button));
 });
 document.addEventListener("mouseover", (event) => {
-  const button = event.target.closest?.(".info-tip");
-  if (button) requestAnimationFrame(() => positionInfoTooltip(button));
+  const button = event.target.closest?.(".section-help-button");
+  if (button) requestAnimationFrame(() => positionSectionHelp(button));
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && document.activeElement.matches(".info-tip")) {
+  if (event.key === "Escape" && document.activeElement.matches(".section-help-button")) {
     document.activeElement.blur();
   }
 });
 window.addEventListener("resize", () => {
-  if (document.activeElement.matches(".info-tip")) positionInfoTooltip(document.activeElement);
+  if (document.activeElement.matches(".section-help-button")) positionSectionHelp(document.activeElement);
 });
 window.addEventListener("scroll", () => {
-  if (document.activeElement.matches(".info-tip")) positionInfoTooltip(document.activeElement);
+  if (document.activeElement.matches(".section-help-button")) positionSectionHelp(document.activeElement);
 }, true);
 
 window.addEventListener("hashchange", render);
