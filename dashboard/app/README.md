@@ -29,3 +29,7 @@ The Options tab presents one daily expiry slice at a time. Readers can select a 
 The results are exploratory model diagnostics. Raw curves are non-monotone in 82 of 83 sessions; inferred volatility changes substantially across smoothing choices. The curves do not use historical bid/ask or depth, and the fitted forward comes from the same PM prices. The tab does not show a PM-versus-listed IV gap, claim executable prices, or recommend a trade. A separate text card describes the limitations of post-close listed-IV context; it is not a matched benchmark.
 
 The listed study tabs are placeholders until their reviewed data and findings are integrated. The app never makes market-data requests. Missing data is shown as unavailable, not zero.
+
+## Options terminology help
+
+Small “i” buttons define technical terms in the Options controls, diagnostics, charts, tables, contract description, listed-options context, and methods. Hover a button or focus it with the keyboard; on touch devices, tap to focus. Press Escape to dismiss a focused definition. Definitions explain the displayed metric or assumption and do not change the underlying calculations or make the exploratory outputs validated forecasts or trade signals.
