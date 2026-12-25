@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Daily SPY close-above study</title>
+  <style>
+    :root { color-scheme: light; --ink:#17222d; --muted:#526271; --line:#d7e0e7; --panel:#fff; --bg:#f3f6f8; --blue:#1769aa; --amber:#744b00; --amber-bg:#fff4d6; --red:#8b2b22; --red-bg:#fff0ed; --green:#24613e; --green-bg:#e9f6ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1180px; margin:0 auto; padding:24px 18px 48px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(1.65rem,3vw,2.25rem); line-height:1.15; margin-bottom:8px; }
+    h2 { font-size:1.25rem; margin-bottom:12px; }
+    h3 { font-size:1rem; margin-bottom:6px; }
+    .lede { color:var(--muted); max-width:78ch; }
+    .banner { border:1px solid #d6b75f; background:var(--amber-bg); color:#493300; border-radius:8px; padding:12px 14px; margin:16px 0; }
+    .banner strong { display:block; }
+    .controls,.panel,.status-card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+    .controls { display:flex; flex-wrap:wrap; align-items:end; gap:16px; margin:16px 0; }
+    label { display:block; font-weight:650; margin-bottom:5px; }
+    input,select,button { font:inherit; min-height:42px; border:1px solid #8b9aa7; border-radius:6px; padding:7px 10px; background:#fff; color:var(--ink); }
+    input[type=file] { max-width:100%; }
+    button { cursor:pointer; background:#eef5fa; border-color:#7e9bb1; font-weight:650; }
+    button:hover { background:#e1edf5; }
+    :focus-visible { outline:3px solid #155da2; outline-offset:2px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr); gap:16px; }
+    .panel { min-width:0; margin-bottom:16px; }
+    .panel p:last-child { margin-bottom:0; }
+    .chart-wrap { width:100%; overflow-x:auto; }
+    svg { display:block; width:100%; min-width:520px; height:auto; }
+    .axis { stroke:#647482; stroke-width:1; }
+    .gridline { stroke:#e1e8ed; stroke-width:1; }
+    .point { fill:var(--blue); stroke:#fff; stroke-width:2; }
+    .tick,.axis-label { fill:#30404d; font:13px system-ui,sans-serif; }
+    .axis-label { font-weight:650; }
+    .metric-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .metric { background:#f7f9fa; border-radius:7px; padding:10px; }
+    .metric dt { color:var(--muted); font-size:.88rem; }
+    .metric dd { margin:2px 0 0; font-size:1.2rem; font-weight:700; }
+    .status-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 16px; }
+    .status-card { border-top:4px solid #778897; }
+    .status-card.unavailable { border-top-color:#ad7621; }
+    .status-label { display:inline-block; border-radius:99px; padding:2px 9px; background:var(--amber-bg); color:var(--amber); font-size:.84rem; font-weight:700; }
+    .status-card p { color:var(--muted); margin:8px 0 0; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    caption { text-align:left; font-weight:700; padding:0 0 8px; }
+    th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    thead th { background:#eef3f6; }
+    tbody th { font-weight:650; }
+    .ok { color:var(--green); font-weight:650; }
+    .warn { color:var(--amber); font-weight:650; }
+    .error { color:var(--red); background:var(--red-bg); border:1px solid #e8b5ad; border-radius:7px; padding:10px 12px; }
+    .muted { color:var(--muted); }
+    .small { font-size:.9rem; }
+    a { color:#075b9a; }
+    [hidden] { display:none !important; }
+    @media(max-width:780px) { .grid { grid-template-columns:1fr; } .status-row { grid-template-columns:1fr; } .metric-grid { grid-template-columns:1fr; } main { padding:18px 12px 36px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="small muted">Prediction markets · options study</p>
+    <h1>Daily SPY close-above contracts</h1>
+    <p class="lede">Explore one terminal-threshold expiry at a time. Daily expiries form a rolling series of one-day slices, not a single multi-maturity surface.</p>
+  </header>
+
+  <section class="banner" aria-label="Evidence and prototype notice">
+    <strong id="data-label">No data loaded</strong>
+    This local prototype reads only a CSV that you choose. It makes no network requests. Price-history points are not historical bids, asks, depth, or executable quotes.
+  </section>
+
+  <section class="controls" aria-label="Study data controls">
+    <div>
+      <label for="csv-file">Load a local GRO-46 input-panel CSV</label>
+      <input id="csv-file" type="file" accept=".csv,text/csv">
+    </div>
+    <div>
+      <label for="session-picker">Expiry date</label>
+      <select id="session-picker" disabled><option value="">Load data first</option></select>
+    </div>
+    <button id="sample-button" type="button">Show synthetic example</button>
+  </section>
+  <p id="load-error" class="error" role="alert" hidden></p>
+  <p id="live-status" role="status" aria-live="polite" class="small muted">Choose a CSV or load the clearly labeled synthetic example.</p>
+
+  <div id="study" hidden>
+    <section class="panel" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">Contract and observation</h2>
+      <p id="contract-title"></p>
+      <dl class="metric-grid">
+        <div class="metric"><dt>Underlying / expiry</dt><dd id="expiry-value"></dd></div>
+        <div class="metric"><dt>Settlement rule</dt><dd id="rule-value"></dd></div>
+        <div class="metric"><dt>Reference source</dt><dd id="source-value"></dd></div>
+      </dl>
+      <p class="small muted" id="snapshot-value"></p>
+    </section>
+
+    <section class="status-row" aria-label="Option comparison availability">
+      <article class="status-card unavailable">
+        <h3>PM-derived BS-equivalent IV</h3><span class="status-label" id="pm-iv-status">Unavailable</span>
+        <p id="pm-iv-note">Not computed for this input. Aligned spot, carry, rights, and curve-quality gates are required.</p>
+      </article>
+      <article class="status-card unavailable">
+        <h3>Listed SPY IV</h3><span class="status-label" id="listed-iv-status">Unavailable</span>
+        <p id="listed-iv-note">No licensed same-expiry SPY chain and reviewed American-exercise/dividend treatment is present.</p>
+      </article>
+      <article class="status-card unavailable">
+        <h3>Common-model ΔIV</h3><span class="status-label" id="delta-status">Not calculated</span>
+        <p id="delta-note">A difference is shown only when both estimates pass the same-expiry, same-underlying, and common-model checks.</p>
+      </article>
+    </section>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="curve-heading">
+        <h2 id="curve-heading">Observed PM YES price by threshold</h2>
+        <p class="small muted">Dots are observed historical price points. No curve is smoothed or interpolated here. Missing and stale observations stay missing.</p>
+        <div class="chart-wrap" id="chart-wrap"></div>
+        <p id="chart-summary" class="small muted"></p>
+      </section>
+      <section class="panel" aria-labelledby="quality-heading">
+        <h2 id="quality-heading">Coverage and data quality</h2>
+        <dl class="metric-grid">
+          <div class="metric"><dt>Observed strikes</dt><dd id="coverage-value"></dd></div>
+          <div class="metric"><dt>Raw upward steps</dt><dd id="violation-value"></dd></div>
+          <div class="metric"><dt>Maximum point age</dt><dd id="age-value"></dd></div>
+        </dl>
+        <p id="book-note" class="warn">Historical bid/ask, size, and depth are unavailable; volume is not used as liquidity.</p>
+        <p id="rights-note" class="small muted"></p>
+      </section>
+    </div>
+
+    <section class="panel table-wrap" aria-labelledby="table-heading">
+      <h2 id="table-heading">Strike observations</h2>
+      <table>
+        <caption id="table-caption">Observed PM price points for selected expiry</caption>
+        <thead><tr><th scope="col">Strike K</th><th scope="col">YES price</th><th scope="col">Observed time</th><th scope="col">Age</th><th scope="col">Data status</th></tr></thead>
+        <tbody id="observation-rows"></tbody>
+      </table>
+    </section>
+    <p class="small muted">Interpretation: PM market price convention and listed-option risk-neutral IV are different measures. Any later IV-equivalent gap is exploratory until rights, payoff alignment, model comparability, and executable costs are established.</p>
+  </div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const required = ["session_date", "pm_threshold_strike", "pm_yes_price_point", "pm_selected_price_time_utc", "pm_snapshot_target_local", "pm_selected_point_age_seconds", "pm_resolution_source", "pm_rule_text", "pm_expiry_date"];
+  let records = [];
+  let dataKind = "";
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+  const num = (value) => { if (value === null || value === undefined || String(value).trim() === "") return null; const n = Number(value); return Number.isFinite(n) ? n : null; };
+  const truthy = (value) => [true, 1, "1", "true", "yes"].includes(typeof value === "string" ? value.toLowerCase() : value);
+  function parseCsv(text) {
+    const rows = []; let row = [], field = "", quoted = false;
+    for (let i=0;i<text.length;i++) { const c=text[i];
+      if (quoted) { if(c==='"' && text[i+1]==='"'){field+='"';i++;} else if(c==='"') quoted=false; else field+=c; }
+      else if(c==='"') quoted=true; else if(c===","){row.push(field);field="";} else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";} else if(c!=="\r") field+=c;
+    }
+    if(field.length || row.length){row.push(field);rows.push(row);}
+    if(rows.length<2) throw new Error("CSV needs a header and at least one data row.");
+    const headers=rows.shift().map(h=>h.trim());
+    return rows.filter(r=>r.some(v=>v.trim()!=="")).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i] ?? ""])));
+  }
+  const formatPrice = (value) => { const n=num(value); return n===null ? "Unavailable" : n.toFixed(3); };
+  const displayTime = (value) => { if(!value) return "Unavailable"; const d=new Date(value); return Number.isNaN(d.valueOf()) ? String(value) : d.toLocaleString("en-US",{timeZone:"America/New_York",year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZoneName:"short"}); };
+  function setError(message=""){ const target=byId("load-error"); target.textContent=message; target.hidden=!message; }
+  function useRows(rows, kind) {
+    setError("");
+    if(!rows.length) throw new Error("No data rows found.");
+    const headers=new Set(Object.keys(rows[0]));
+    const missing=required.filter(k=>!headers.has(k));
+    if(missing.length) throw new Error("Missing required panel columns: "+missing.join(", "));
+    records=rows; dataKind=kind;
+    byId("data-label").textContent=kind==="synthetic" ? "Synthetic example — not observed market data" : "Local file loaded — user-selected data";
+    const dates=[...new Set(records.map(r=>String(r.session_date).slice(0,10)).filter(Boolean))].sort();
+    const picker=byId("session-picker"); picker.replaceChildren();
+    for(const date of dates){ const option=document.createElement("option"); option.value=date; option.textContent=date; picker.append(option); }
+    picker.disabled=false; byId("study").hidden=false; render(dates[dates.length-1]);
+    byId("live-status").textContent=`Loaded ${records.length} rows across ${dates.length} expiry dates. Select an expiry to inspect one slice.`;
+  }
+  function svgChart(rows) {
+    const valid=rows.filter(r=>num(r.pm_threshold_strike)!==null && num(r.pm_yes_price_point)!==null && num(r.pm_yes_price_point)>=0 && num(r.pm_yes_price_point)<=1 && truthy(r.pm_snapshot_usable));
+    const W=760,H=350,L=72,R=20,T=20,B=62, iw=W-L-R,ih=H-T-B;
+    const strikes=rows.map(r=>num(r.pm_threshold_strike)).filter(n=>n!==null);
+    if(!valid.length || !strikes.length) return `<p class="muted">No usable observed points for this expiry. Missing or stale rows are retained in the table.</p>`;
+    let minK=Math.min(...strikes),maxK=Math.max(...strikes); if(minK===maxK){minK-=1;maxK+=1;}
+    const x=(k)=>L+(k-minK)/(maxK-minK)*iw, y=(p)=>T+(1-p)*ih;
+    let parts=[`<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">Observed SPY prediction-market YES prices by threshold</title><desc id="svg-desc">Scatter plot with ${valid.length} usable observed price points out of ${rows.length} contracts. There are no connecting lines or interpolated values.</desc>`];
+    for(let tick=0;tick<=4;tick++){ const p=tick/4, yy=y(p); parts.push(`<line class="gridline" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text class="tick" x="${L-12}" y="${yy+4}" text-anchor="end">${p.toFixed(2)}</text>`); }
+    for(const k of [...new Set([minK,(minK+maxK)/2,maxK])]) parts.push(`<text class="tick" x="${x(k)}" y="${H-B+22}" text-anchor="middle">${k.toFixed(0)}</text>`);
+    parts.push(`<line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/><line class="axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/>`);
+    for(const row of valid){ const k=num(row.pm_threshold_strike),p=num(row.pm_yes_price_point); parts.push(`<circle class="point" cx="${x(k)}" cy="${y(p)}" r="6"><title>K ${k}: YES price ${p.toFixed(3)}</title></circle>`); }
+    parts.push(`<text class="axis-label" x="${L+iw/2}" y="${H-14}" text-anchor="middle">Threshold strike K (USD)</text><text class="axis-label" transform="translate(20 ${T+ih/2}) rotate(-90)" text-anchor="middle">Observed YES price</text></svg>`);
+    return parts.join("");
+  }
+  function statusFor(row){
+    const price=num(row.pm_yes_price_point), age=num(row.pm_selected_point_age_seconds);
+    if(price===null) return {text:row.pm_snapshot_issue_code || "Price unavailable",className:"warn"};
+    if(!truthy(row.pm_snapshot_usable) || (age!==null && age>900)) return {text:`Stale/unsupported price point (${age===null?"age unknown":`${Math.round(age)} s`})`,className:"warn"};
+    return {text:"Observed price point; no historical book",className:"ok"};
+  }
+  function render(date){
+    const rows=records.filter(r=>String(r.session_date).slice(0,10)===date).sort((a,b)=>(num(a.pm_threshold_strike)??0)-(num(b.pm_threshold_strike)??0));
+    if(!rows.length) return;
+    const first=rows[0], usable=rows.filter(r=>num(r.pm_yes_price_point)!==null && truthy(r.pm_snapshot_usable));
+    const prices=usable.map(r=>num(r.pm_yes_price_point));
+    const upward=prices.slice(1).reduce((n,p,i)=>n+(p>prices[i]+1e-12?1:0),0);
+    const ages=rows.map(r=>num(r.pm_selected_point_age_seconds)).filter(n=>n!==null);
+    const maxAge=ages.length?Math.max(...ages):null;
+    byId("contract-title").textContent=first.pm_event_title || first.pm_event_slug || "SPY terminal close-above threshold contracts";
+    byId("expiry-value").textContent=`SPY · ${first.pm_expiry_date || date}`;
+    byId("rule-value").textContent=first.pm_terminal_comparison || "Strict close-above threshold; verify contract rules";
+    const source=first.pm_resolution_source || "Unavailable";
+    byId("source-value").innerHTML=/^https:\/\//i.test(source) ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source)}</a>` : escapeHtml(source);
+    const target=first.pm_snapshot_target_local || "Unavailable";
+    byId("snapshot-value").textContent=`Expiry date ${date}. Requested snapshot: ${target}. Selected price points may be asynchronous; each row retains its actual timestamp and age.`;
+    byId("coverage-value").textContent=`${usable.length} / ${rows.length}`;
+    byId("violation-value").textContent=prices.length>1?String(upward):"Unavailable";
+    byId("age-value").textContent=maxAge===null?"Unavailable":`${Math.round(maxAge)} s`;
+    byId("chart-wrap").innerHTML=svgChart(rows);
+    byId("chart-summary").textContent=prices.length>1?`${upward} upward price step${upward===1?"":"s"} across adjacent supported strikes; raw points only.`:"Curve shape unavailable: insufficient supported strikes.";
+    byId("rights-note").textContent=first.pm_rights_basis ? `Recorded data-use basis: ${first.pm_rights_basis}. This is a source-use record, not an independent rights determination.` : "Data-use basis is not included in this input file.";
+    const body=byId("observation-rows"); body.replaceChildren();
+    for(const row of rows){
+      const tr=document.createElement("tr"), status=statusFor(row);
+      const cells=[
+        `<th scope="row">${escapeHtml(formatPrice(row.pm_threshold_strike))}</th>`,
+        `<td>${escapeHtml(formatPrice(row.pm_yes_price_point))}</td>`,
+        `<td>${escapeHtml(displayTime(row.pm_selected_price_time_utc))}</td>`,
+        `<td>${num(row.pm_selected_point_age_seconds)===null?"Unavailable":`${Math.round(num(row.pm_selected_point_age_seconds))} s`}</td>`,
+        `<td class="${status.className}">${escapeHtml(status.text)}</td>`
+      ]; tr.innerHTML=cells.join(""); body.append(tr);
+    }
+    const ivRows=rows.filter(r=>truthy(r.iv_quality_gate_pass) && num(r.pm_bs_equivalent_iv_decimal)!==null);
+    byId("pm-iv-status").textContent=ivRows.length?"Model-gated values present":"Unavailable";
+    byId("pm-iv-note").textContent=ivRows.length?"Values are PM-price-implied Black–Scholes equivalents, not listed IV or real-world forecasts.":"No qualified PM-derived IV values in the selected slice. Aligned spot, carry, rights, and curve-quality gates are required.";
+    const listedRows=rows.filter(r=>num(r.listed_option_vendor_iv)!==null
+      && String(r.listed_option_data_status||"").toLowerCase()==="available"
+      && String(r.listed_option_display_rights_status||"").toLowerCase()==="approved"
+      && String(r.listed_option_model_status||"").toLowerCase()==="reviewed");
+    byId("listed-iv-status").textContent=listedRows.length?"Listed observations present":"Unavailable";
+    byId("listed-iv-note").textContent=listedRows.length?"Listed values remain separate from PM-derived model equivalents.":"No authorized same-expiry SPY chain and reviewed American-exercise/dividend treatment are present.";
+    const deltaRows=rows.filter(r=>truthy(r.common_model_delta_iv_available) && num(r.delta_iv)!==null);
+    byId("delta-status").textContent=deltaRows.length?"Common-model values present":"Not calculated";
+    byId("delta-note").textContent=deltaRows.length?"Only common-model, same-expiry comparison values are shown.":"A difference is shown only when both estimates pass the same-expiry, same-underlying, and common-model checks.";
+    byId("table-caption").textContent=`${dataKind==="synthetic"?"Synthetic example — ":""}SPY price points for expiry ${date}`;
+  }
+  byId("csv-file").addEventListener("change", async (event)=>{
+    const file=event.target.files?.[0]; if(!file)return;
+    try { useRows(parseCsv(await file.text()),"file"); }
+    catch(err){ byId("study").hidden=true; setError(err.message || "Could not read this CSV."); byId("live-status").textContent="CSV could not be loaded."; }
+  });
+  byId("session-picker").addEventListener("change", (event)=>render(event.target.value));
+  byId("sample-button").addEventListener("click", ()=>{
+    const common={underlying:"SPY",pm_event_title:"Synthetic SPY close-above example",pm_event_slug:"synthetic-example",pm_terminal_comparison:"close > strike; equality resolves no",pm_resolution_source:"Synthetic fixture only",pm_rule_text:"Synthetic fixture: strict close above K at the regular-session close",pm_expiry_date:"2026-08-03",pm_snapshot_target_local:"2026-08-03 15:45 ET",pm_rights_basis:"Synthetic fixture; no market data"};
+    const sample=[
+      [100,0.88,"2026-08-03T19:44:15Z",45,true,"none"],[105,0.72,"2026-08-03T19:44:10Z",50,true,"none"],[110,0.77,"2026-08-03T19:44:09Z",51,true,"none"],[115,0.31,"2026-08-03T19:44:14Z",46,true,"none"],[120,"","", "",false,"missing_price_point"],[125,0.50,"2026-08-03T19:27:00Z",1080,false,"history_point_too_old"]
+    ].map(([k,p,t,a,usable,issue])=>({...common,session_date:"2026-08-03",pm_threshold_strike:k,pm_yes_price_point:p,pm_selected_price_time_utc:t,pm_selected_point_age_seconds:a,pm_snapshot_usable:usable,pm_snapshot_issue_code:issue}));
+    try{useRows(sample,"synthetic");}catch(err){setError(err.message);}
+  });
+})();
+</script>
+</body>
+</html>
