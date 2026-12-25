@@ -1,0 +1,121 @@
+family,city_id,city,forecast_model,candidate_forecast_rows,expected_aligned_rows,expected_rejected_rows,lookahead_negative_rows,unit_mismatch_rows,timezone_mismatch_rows,evidence_class
+precipitation,atlanta-ga,Atlanta,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,atlanta-ga,Atlanta,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,atlanta-ga,Atlanta,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,chicago-il,Chicago,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,chicago-il,Chicago,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,chicago-il,Chicago,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,dallas-tx,Dallas,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,dallas-tx,Dallas,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,dallas-tx,Dallas,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,denver-co,Denver,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,denver-co,Denver,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,denver-co,Denver,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,los-angeles-ca,Los Angeles,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,los-angeles-ca,Los Angeles,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,los-angeles-ca,Los Angeles,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,miami-fl,Miami,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,miami-fl,Miami,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,miami-fl,Miami,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,minneapolis-mn,Minneapolis,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,minneapolis-mn,Minneapolis,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,minneapolis-mn,Minneapolis,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,new-york-ny,New York,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,new-york-ny,New York,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,new-york-ny,New York,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,phoenix-az,Phoenix,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,phoenix-az,Phoenix,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,phoenix-az,Phoenix,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+precipitation,seattle-wa,Seattle,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+precipitation,seattle-wa,Seattle,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+precipitation,seattle-wa,Seattle,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,atlanta-ga,Atlanta,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,atlanta-ga,Atlanta,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,atlanta-ga,Atlanta,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,chicago-il,Chicago,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,chicago-il,Chicago,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,chicago-il,Chicago,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,dallas-tx,Dallas,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,dallas-tx,Dallas,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,dallas-tx,Dallas,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,denver-co,Denver,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,denver-co,Denver,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,denver-co,Denver,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,los-angeles-ca,Los Angeles,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,los-angeles-ca,Los Angeles,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,los-angeles-ca,Los Angeles,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,miami-fl,Miami,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,miami-fl,Miami,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,miami-fl,Miami,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,minneapolis-mn,Minneapolis,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,minneapolis-mn,Minneapolis,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,minneapolis-mn,Minneapolis,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,new-york-ny,New York,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,new-york-ny,New York,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,new-york-ny,New York,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,phoenix-az,Phoenix,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,phoenix-az,Phoenix,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,phoenix-az,Phoenix,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+snowfall,seattle-wa,Seattle,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+snowfall,seattle-wa,Seattle,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+snowfall,seattle-wa,Seattle,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,atlanta-ga,Atlanta,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,atlanta-ga,Atlanta,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,atlanta-ga,Atlanta,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,chicago-il,Chicago,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,chicago-il,Chicago,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,chicago-il,Chicago,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,dallas-tx,Dallas,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,dallas-tx,Dallas,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,dallas-tx,Dallas,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,denver-co,Denver,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,denver-co,Denver,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,denver-co,Denver,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,los-angeles-ca,Los Angeles,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,los-angeles-ca,Los Angeles,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,los-angeles-ca,Los Angeles,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,miami-fl,Miami,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,miami-fl,Miami,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,miami-fl,Miami,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,minneapolis-mn,Minneapolis,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,minneapolis-mn,Minneapolis,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,minneapolis-mn,Minneapolis,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,new-york-ny,New York,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,new-york-ny,New York,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,new-york-ny,New York,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,phoenix-az,Phoenix,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,phoenix-az,Phoenix,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,phoenix-az,Phoenix,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+temperature,seattle-wa,Seattle,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+temperature,seattle-wa,Seattle,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+temperature,seattle-wa,Seattle,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,atlanta-ga,Atlanta,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,atlanta-ga,Atlanta,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,atlanta-ga,Atlanta,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,chicago-il,Chicago,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,chicago-il,Chicago,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,chicago-il,Chicago,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,dallas-tx,Dallas,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,dallas-tx,Dallas,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,dallas-tx,Dallas,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,denver-co,Denver,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,denver-co,Denver,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,denver-co,Denver,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,los-angeles-ca,Los Angeles,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,los-angeles-ca,Los Angeles,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,los-angeles-ca,Los Angeles,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,miami-fl,Miami,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,miami-fl,Miami,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,miami-fl,Miami,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,minneapolis-mn,Minneapolis,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,minneapolis-mn,Minneapolis,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,minneapolis-mn,Minneapolis,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,new-york-ny,New York,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,new-york-ny,New York,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,new-york-ny,New York,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,phoenix-az,Phoenix,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,phoenix-az,Phoenix,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,phoenix-az,Phoenix,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only
+wind,seattle-wa,Seattle,fixture-model-a,2924,2852,72,0,0,72,synthetic_fixture_only
+wind,seattle-wa,Seattle,fixture-model-b,2924,2844,80,0,80,0,synthetic_fixture_only
+wind,seattle-wa,Seattle,fixture-model-c,2924,2796,128,128,0,0,synthetic_fixture_only

@@ -1,0 +1,41 @@
+family,city_id,city,state,us_region,timezone,event_date_start,event_date_end,synthetic_event_count,synthetic_forecast_snapshot_rows,synthetic_model_count,synthetic_lead_count,fixture_cohort_status,real_research_status
+precipitation,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+precipitation,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+snowfall,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+temperature,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,atlanta-ga,Atlanta,GA,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,chicago-il,Chicago,IL,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,dallas-tx,Dallas,TX,South,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,denver-co,Denver,CO,Mountain West,America/Denver,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,los-angeles-ca,Los Angeles,CA,West,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,miami-fl,Miami,FL,Southeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,minneapolis-mn,Minneapolis,MN,Midwest,America/Chicago,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,new-york-ny,New York,NY,Northeast,America/New_York,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,phoenix-az,Phoenix,AZ,Southwest,America/Phoenix,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review
+wind,seattle-wa,Seattle,WA,Pacific Northwest,America/Los_Angeles,2024-01-01,2025-12-31,731,8772,3,4,synthetic_demo_candidate,pending_real_source_and_cohort_review

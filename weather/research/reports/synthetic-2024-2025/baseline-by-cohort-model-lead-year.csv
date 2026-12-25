@@ -1,0 +1,961 @@
+family,city_id,city,year,forecast_model,forecast_lead_hours,all_rows,aligned_fresh_quote_rows,mean_synthetic_forecast_probability,mean_synthetic_yes_midpoint,mean_synthetic_gap_vs_midpoint,mean_synthetic_spread,interpretation
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-a,6,366,346,0.37820776701890335,0.3871501371256554,-0.008942370106751616,0.05300706505455851,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-a,24,366,347,0.4226834201355435,0.43048721466255657,-0.007803794527013817,0.0545762461349738,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-a,48,366,347,0.47236967120938234,0.4761032892487508,-0.0037336180393689735,0.05614020002436776,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-a,72,366,334,0.4957141090325667,0.5050207912316964,-0.009306682199130424,0.05485293735407418,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-b,6,366,345,0.38066093138341417,0.38845002016143976,-0.007789088778025125,0.05300706505455851,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-b,24,366,345,0.4460054321365787,0.43176372651101097,0.014241705625567303,0.0545762461349738,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-b,48,366,346,0.4898132678109412,0.4781937315799356,0.011619536231005425,0.05614020002436776,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-b,72,366,333,0.5163874632409899,0.5036912694540048,0.012696193786984979,0.05485293735407418,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-c,6,366,340,0.4072347008136714,0.38566174506250034,0.021572955751170863,0.05300706505455851,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-c,24,366,340,0.45799536041733396,0.4282702333963884,0.02972512702094568,0.0545762461349738,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-c,48,366,340,0.5045740223802305,0.4722011461544287,0.03237287622580105,0.05614020002436776,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2024,fixture-model-c,72,366,327,0.5173808901955369,0.501523307538907,0.01585758265662972,0.05485293735407418,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-a,6,365,345,0.3876169514606012,0.39225692401862483,-0.004639972558023224,0.05494874070445491,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-a,24,365,344,0.44429660707552543,0.4536307638829447,-0.009334156807419298,0.05447610694789121,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-a,48,365,344,0.48803244616423413,0.5022096147494345,-0.014177168585201105,0.05577790745762928,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-a,72,365,331,0.4876121306278651,0.5116654973604954,-0.024053366732631153,0.0567577738443015,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-b,6,365,344,0.39091415784830985,0.3872891282079169,0.0036250296403931995,0.05494874070445491,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-b,24,365,344,0.45851120251497035,0.45422146710993927,0.004289735405030474,0.05447610694789121,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-b,48,365,343,0.5011873865130907,0.5011248752239094,6.25112891808827e-05,0.05577790745762928,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-b,72,365,330,0.5238292096197477,0.5087119347675885,0.015117274852158647,0.0567577738443015,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-c,6,365,337,0.40394557362406774,0.38655313234082606,0.01739244128324179,0.05494874070445491,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-c,24,365,337,0.4670125070279469,0.4540190165525343,0.012993490475412104,0.05447610694789121,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-c,48,365,337,0.5219066718213607,0.5005388851453773,0.02136778667598298,0.05577790745762928,descriptive_synthetic_comparison_not_signal
+precipitation,atlanta-ga,Atlanta,2025,fixture-model-c,72,365,326,0.5139876524860811,0.5079586128833498,0.00602903960273093,0.0567577738443015,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-a,6,366,346,0.36792348157899973,0.38837029518345745,-0.020446813604457804,0.053881404476472015,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-a,24,366,347,0.38762308079518565,0.4259967791647589,-0.038373698369573314,0.05675497747609457,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-a,48,366,347,0.4726610774796432,0.4704728888875595,0.0021881885920832515,0.05633908447666304,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-a,72,366,334,0.4875501637210177,0.485005046708402,0.002545117012615514,0.05479405553318632,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-b,6,366,345,0.39604233475687983,0.3915786404859808,0.004463694270898882,0.053881404476472015,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-b,24,366,345,0.4475689238449755,0.42756294211898604,0.02000598172598942,0.05675497747609457,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-b,48,366,346,0.4764563485153187,0.47285080059988466,0.003605547915433472,0.05633908447666304,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-b,72,366,333,0.4788525418519036,0.4833117205750934,-0.004459178723189974,0.05479405553318632,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-c,6,366,340,0.3840425979417351,0.38396228793419973,8.031000753525887e-05,0.053881404476472015,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-c,24,366,340,0.4418383621511925,0.4208836764335827,0.02095468571761,0.05675497747609457,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-c,48,366,340,0.4831723963582659,0.4705103578755613,0.012662038482704198,0.05633908447666304,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2024,fixture-model-c,72,366,327,0.4835001780386319,0.47971821784931706,0.003781960189314849,0.05479405553318632,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-a,6,365,345,0.35603514672930203,0.37050252943888723,-0.014467382709585124,0.05305721452574411,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-a,24,365,344,0.39449196702196143,0.4118791207516838,-0.017387153729722857,0.05517302902662884,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-a,48,365,344,0.44290889050283844,0.4679642555054993,-0.02505536500266129,0.05717088386487415,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-a,72,365,331,0.4720047576566234,0.4943698016415685,-0.022365043984944512,0.05667927932928308,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-b,6,365,344,0.36722480439919875,0.37573931182955445,-0.00851450743035586,0.05305721452574411,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-b,24,365,344,0.4364354920122872,0.41660988422569895,0.01982560778658801,0.05517302902662884,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-b,48,365,343,0.46355858348415313,0.47191970458078103,-0.008361121096628395,0.05717088386487415,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-b,72,365,330,0.5103947938387801,0.4989603167496495,0.011434477089130195,0.05667927932928308,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-c,6,365,337,0.3830095549213147,0.3707837165509394,0.012225838370375313,0.05305721452574411,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-c,24,365,337,0.4320445446247229,0.4156389769001817,0.01640556772454077,0.05517302902662884,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-c,48,365,337,0.4950333273677833,0.4686276654415401,0.026405661926243256,0.05717088386487415,descriptive_synthetic_comparison_not_signal
+precipitation,chicago-il,Chicago,2025,fixture-model-c,72,365,326,0.5103911530289686,0.49441582265461725,0.015975330374350824,0.05667927932928308,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-a,6,366,346,0.3073204814852247,0.3288180355789462,-0.021497554093721387,0.05423570818696689,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-a,24,366,347,0.3747440849337865,0.38693547492088914,-0.012191389987102917,0.05515636939689851,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-a,48,366,347,0.42008379026073317,0.44768877553918995,-0.027604985278457072,0.05488050414138275,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-a,72,366,334,0.47170509636421587,0.48537313531666526,-0.01366803895244967,0.05593826509739993,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-b,6,366,345,0.3202045909568998,0.32321718199906097,-0.0030125910421612066,0.05423570818696689,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-b,24,366,345,0.378032419329384,0.37890913466041376,-0.0008767153310301061,0.05515636939689851,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-b,48,366,346,0.44537847336746217,0.4435189991580304,0.0018594742094314755,0.05488050414138275,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-b,72,366,333,0.4908717358964902,0.47882457859937094,0.012047157297118796,0.05593826509739993,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-c,6,366,340,0.3346727860322725,0.3273025121112249,0.007370273921047679,0.05423570818696689,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-c,24,366,340,0.40016475068739693,0.38279192923934535,0.017372821448051412,0.05515636939689851,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-c,48,366,340,0.47810128112463385,0.4457854994373239,0.032315781687309274,0.05488050414138275,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2024,fixture-model-c,72,366,327,0.4971608264441468,0.4810826314009343,0.016078195043212576,0.05593826509739993,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-a,6,365,345,0.34754370675318796,0.35993458756354796,-0.012390880810360001,0.053342572983361126,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-a,24,365,344,0.4018848723260419,0.4100469380945047,-0.008162065768462873,0.05454072209741962,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-a,48,365,344,0.47299366305519436,0.47000900199408846,0.0029846610611057585,0.05647647421317444,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-a,72,365,331,0.47559523151592026,0.48501848959251104,-0.00942325807659106,0.05714188803124384,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-b,6,365,344,0.34694875990715557,0.35385320865741904,-0.006904448750263395,0.053342572983361126,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-b,24,365,344,0.4108623539185572,0.4034464737121199,0.0074158802064371475,0.05454072209741962,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-b,48,365,343,0.4628926586586622,0.46613922422807835,-0.003246565569415942,0.05647647421317444,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-b,72,365,330,0.4777767599464367,0.47689827310026384,0.0008784868461724682,0.05714188803124384,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-c,6,365,337,0.3624406314778404,0.35544886134021836,0.006991770137621978,0.053342572983361126,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-c,24,365,337,0.4054025087224864,0.4012185708472619,0.004183937875224598,0.05454072209741962,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-c,48,365,337,0.47281273632418547,0.46316310228313323,0.009649634041052376,0.05647647421317444,descriptive_synthetic_comparison_not_signal
+precipitation,dallas-tx,Dallas,2025,fixture-model-c,72,365,326,0.48857008976446475,0.4734202700557685,0.015149819708695594,0.05714188803124384,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-a,6,366,346,0.26057585885628065,0.2950870439698524,-0.03451118511357196,0.054249622899811514,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-a,24,366,347,0.32649594365147033,0.3482433748115076,-0.021747431160036898,0.05655820754444421,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-a,48,366,347,0.3929930654175967,0.40768274219793565,-0.014689676780338858,0.057921215045967,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-a,72,366,334,0.4447300027902836,0.44113919793620127,0.003590804854081813,0.05719197505185651,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-b,6,366,345,0.3009120262632655,0.30006176893689945,0.0008502573263656329,0.054249622899811514,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-b,24,366,345,0.34724507647089164,0.35235348450847503,-0.005108408037583349,0.05655820754444421,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-b,48,366,346,0.40998580384915173,0.41243979928000823,-0.0024539954308568437,0.057921215045967,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-b,72,366,333,0.45157756820744255,0.4414625604676145,0.010115007739827861,0.05719197505185651,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-c,6,366,340,0.3008387076831751,0.2963023509520829,0.004536356731092399,0.054249622899811514,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-c,24,366,340,0.3809329762433426,0.348286256572792,0.03264671967055087,0.05655820754444421,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-c,48,366,340,0.41167920955423454,0.4096631071570114,0.002016102397223387,0.057921215045967,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2024,fixture-model-c,72,366,327,0.44091717393023894,0.442329259042539,-0.0014120851123002132,0.05719197505185651,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-a,6,365,345,0.266783909152501,0.28329548781598174,-0.016511578663480558,0.05530006073047124,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-a,24,365,344,0.32872862372954303,0.35254426060835437,-0.023815636878811483,0.056499730485850864,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-a,48,365,344,0.387197941177985,0.3976080143789478,-0.010410073200962345,0.056904256355733866,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-a,72,365,331,0.4266104827532023,0.4293457122371806,-0.0027352294839787126,0.05692768051395006,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-b,6,365,344,0.27376531867127707,0.2815184871202977,-0.0077531684490204774,0.05530006073047124,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-b,24,365,344,0.33801034915743666,0.34811341756740577,-0.010103068409969466,0.056499730485850864,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-b,48,365,343,0.4015389708390514,0.3938526380223416,0.0076863328167098705,0.056904256355733866,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-b,72,365,330,0.44073157055881634,0.42455543493815656,0.016176135620660087,0.05692768051395006,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-c,6,365,337,0.2845919463595682,0.28156695738173815,0.0030249889778298073,0.05530006073047124,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-c,24,365,337,0.3836432752869041,0.3484013112448857,0.03524196404201842,0.056499730485850864,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-c,48,365,337,0.4252299057000115,0.3964706533888938,0.02875925231111775,0.056904256355733866,descriptive_synthetic_comparison_not_signal
+precipitation,denver-co,Denver,2025,fixture-model-c,72,365,326,0.4213868250204379,0.4257849212485694,-0.004398096228131771,0.05692768051395006,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-a,6,366,346,0.2105462899497518,0.23659794787849053,-0.026051657928738963,0.053862958683927535,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-a,24,366,347,0.2823728975771078,0.31752180717783995,-0.03514890960073186,0.05647087631949089,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-a,48,366,347,0.33179192568001725,0.36832720296887694,-0.03653527728886019,0.057369208082915894,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-a,72,366,334,0.38476475861373455,0.41622516616279026,-0.03146040754905547,0.058386760851245036,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-b,6,366,345,0.23949616984601918,0.24080698549335078,-0.0013108156473319809,0.053862958683927535,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-b,24,366,345,0.31226425513965966,0.3167411486138995,-0.004476893474239841,0.05647087631949089,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-b,48,366,346,0.36891051343983083,0.37057517931589123,-0.001664665876060822,0.057369208082915894,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-b,72,366,333,0.4233984871533794,0.41699623054821444,0.006402256605165013,0.058386760851245036,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-c,6,366,340,0.2471166092219809,0.23799553902293782,0.009121070199042928,0.053862958683927535,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-c,24,366,340,0.345054554609073,0.31421414955086,0.030840405058213005,0.05647087631949089,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-c,48,366,340,0.41208438620467897,0.37100086851960173,0.041083517685077044,0.057369208082915894,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2024,fixture-model-c,72,366,327,0.42679943306136725,0.4137860819953216,0.013013351066045903,0.058386760851245036,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-a,6,365,345,0.2610709220767129,0.2828732358683446,-0.021802313791631424,0.05235511848999778,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-a,24,365,344,0.3434429361890896,0.3520436009560859,-0.008600664766996393,0.05554309631717126,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-a,48,365,344,0.3755633668631025,0.39791274418746037,-0.02234937732435789,0.05658211388333346,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-a,72,365,331,0.42889123561414055,0.4319567507331488,-0.003065515119008486,0.05584221550256618,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-b,6,365,344,0.2746750984532124,0.28174526771230235,-0.007070169259089859,0.05235511848999778,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-b,24,365,344,0.35787440326470854,0.35186366669570174,0.006010736569006522,0.05554309631717126,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-b,48,365,343,0.3888347576351239,0.39579347769128054,-0.006958720056156731,0.05658211388333346,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-b,72,365,330,0.4263776756720364,0.4356555885916267,-0.009277912919590415,0.05584221550256618,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-c,6,365,337,0.29785427246735663,0.28382937348163945,0.0140248989857173,0.05235511848999778,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-c,24,365,337,0.3507902983301117,0.35193232175202677,-0.001142023421915093,0.05554309631717126,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-c,48,365,337,0.40594844303035565,0.39510315377711425,0.010845289253241578,0.05658211388333346,descriptive_synthetic_comparison_not_signal
+precipitation,los-angeles-ca,Los Angeles,2025,fixture-model-c,72,365,326,0.4386561603299873,0.4340418945138828,0.004614265816104417,0.05584221550256618,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-a,6,366,346,0.46309652497064824,0.481003172894537,-0.017906647923889376,0.053491221125363586,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-a,24,366,347,0.5137541466797808,0.5136624749529384,9.167172684189217e-05,0.053701442905927585,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-a,48,366,347,0.5371931505921852,0.556447781065418,-0.01925463047323399,0.05501332310761905,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-a,72,366,334,0.5691340947437237,0.5686441753070234,0.0004899194367003026,0.057800095039328314,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-b,6,366,345,0.49102009255191575,0.4782343158947026,0.012785776657212474,0.053491221125363586,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-b,24,366,345,0.513351347952661,0.5112685034915665,0.002082844461094202,0.053701442905927585,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-b,48,366,346,0.5653625691895667,0.5516849294848895,0.013677639704676801,0.05501332310761905,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-b,72,366,333,0.574039444635824,0.5672921113983047,0.006747333237518932,0.057800095039328314,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-c,6,366,340,0.4880489062318097,0.4713648291358355,0.016684077095973394,0.053491221125363586,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-c,24,366,340,0.530393873792287,0.5053646611837714,0.02502921260851496,0.053701442905927585,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-c,48,366,340,0.5653594506066524,0.5497654325073968,0.015594018099254661,0.05501332310761905,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2024,fixture-model-c,72,366,327,0.5792992598859253,0.5593777375315061,0.019921522354419283,0.057800095039328314,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-a,6,365,345,0.4438190082292529,0.4569027906346074,-0.013083782405355028,0.05438759875004701,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-a,24,365,344,0.5027162850340828,0.5070095057089546,-0.004293220674872621,0.055837921681803016,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-a,48,365,344,0.5145638161440347,0.5217667860643018,-0.007202969920267685,0.05672586332862244,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-a,72,365,331,0.5515256228188655,0.5387745720815487,0.01275105073731657,0.05693307617939646,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-b,6,365,344,0.47347489516562624,0.4626242005435892,0.010850694622036368,0.05438759875004701,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-b,24,365,344,0.5179964076900154,0.5148619672382337,0.00313444045178094,0.055837921681803016,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-b,48,365,343,0.5350827097183903,0.5259976953431774,0.009085014375212077,0.05672586332862244,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-b,72,365,330,0.5439731210026102,0.5438184424667611,0.0001546785358486086,0.05693307617939646,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-c,6,365,337,0.47883386316495397,0.4642402820993885,0.014593581065564711,0.05438759875004701,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-c,24,365,337,0.5392639470875233,0.5144666448971618,0.02479730219036067,0.055837921681803016,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-c,48,365,337,0.5537257810458184,0.5286711736396075,0.025054607406210346,0.05672586332862244,descriptive_synthetic_comparison_not_signal
+precipitation,miami-fl,Miami,2025,fixture-model-c,72,365,326,0.5406562583357972,0.5403516739233822,0.00030458441241476564,0.05693307617939646,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-a,6,366,346,0.3374047767219625,0.3532795030376833,-0.015874726315720584,0.05550260415740047,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-a,24,366,347,0.39959416333514636,0.39834816504028525,0.0012459982948610675,0.05601216678546771,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-a,48,366,347,0.4487613912377087,0.4505516311358291,-0.0017902398981203,0.05595783284966622,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-a,72,366,334,0.46858827239902806,0.4665412671995772,0.002047005199450637,0.05594384915329121,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-b,6,366,345,0.34951180141760885,0.35630505730146567,-0.0067932558838566855,0.05550260415740047,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-b,24,366,345,0.3907482772995965,0.4008632936784397,-0.01011501637884326,0.05601216678546771,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-b,48,366,346,0.4314613827013346,0.45099917039484494,-0.019537787693510448,0.05595783284966622,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-b,72,366,333,0.47548121115668684,0.47292623345169066,0.002554977704995949,0.05594384915329121,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-c,6,366,340,0.3632474024287632,0.3503270669442627,0.01292033548450078,0.05550260415740047,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-c,24,366,340,0.41252530667933074,0.3950349709725665,0.017490335706764094,0.05601216678546771,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-c,48,366,340,0.4655989463310776,0.4416781699420341,0.02392077638904349,0.05595783284966622,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2024,fixture-model-c,72,366,327,0.4881196150333402,0.469572692418965,0.018546922614375017,0.05594384915329121,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-a,6,365,345,0.31087875471036747,0.33467842595408603,-0.0237996712437187,0.05486365961565716,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-a,24,365,344,0.3648434913720683,0.3927225547465154,-0.027879063374447267,0.05530905588557889,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-a,48,365,344,0.42707245026353896,0.4447903499872572,-0.017717899723717647,0.057302755184644005,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-a,72,365,331,0.43810321912272715,0.45562084514290396,-0.017517626020176928,0.05574331368612217,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-b,6,365,344,0.31925667585129786,0.32419800110275926,-0.004941325251461181,0.05486365961565716,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-b,24,365,344,0.3869612662093394,0.3841891822574619,0.0027720839518775267,0.05530905588557889,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-b,48,365,343,0.4698881935609511,0.43583642093152763,0.03405177262942353,0.057302755184644005,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-b,72,365,330,0.45721614659581955,0.4542788728869946,0.002937273708824731,0.05574331368612217,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-c,6,365,337,0.339009035844561,0.33452726633728774,0.004481769507273201,0.05486365961565716,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-c,24,365,337,0.4180921587221852,0.3897218186432688,0.028370340078916374,0.05530905588557889,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-c,48,365,337,0.43945331543697075,0.44189635861151977,-0.0024430431745489666,0.057302755184644005,descriptive_synthetic_comparison_not_signal
+precipitation,minneapolis-mn,Minneapolis,2025,fixture-model-c,72,365,326,0.4690629354548344,0.4558158132127023,0.013247122242131782,0.05574331368612217,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-a,6,366,346,0.32506701580032876,0.3537284360886933,-0.028661420288364547,0.054214887821987134,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-a,24,366,347,0.3900172722550499,0.4079000785520656,-0.017882806297015923,0.05508735510653159,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-a,48,366,347,0.41961337801076604,0.459276765607383,-0.039663387596617014,0.05589553917303634,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-a,72,366,334,0.44622307422812896,0.46846006940863133,-0.022236995180502254,0.05769744494155221,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-b,6,366,345,0.35074460331978147,0.3545948442776318,-0.003850240957850335,0.054214887821987134,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-b,24,366,345,0.40479862650033427,0.4070046512489019,-0.002206024748568068,0.05508735510653159,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-b,48,366,346,0.47617669672346963,0.4579189832641601,0.01825771345930919,0.05589553917303634,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-b,72,366,333,0.4757069334514688,0.47071783526554506,0.0049890981859238405,0.05769744494155221,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-c,6,366,340,0.36553029617626387,0.34822917024378214,0.017301125932481613,0.054214887821987134,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-c,24,366,340,0.4356175782870561,0.40257525378930126,0.033042324497754266,0.05508735510653159,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-c,48,366,340,0.4756153033826831,0.45146295236490114,0.02415235101778219,0.05589553917303634,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2024,fixture-model-c,72,366,327,0.484025425364254,0.4673224963866025,0.016702928977651865,0.05769744494155221,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-a,6,365,345,0.36907274712777705,0.4013772654309998,-0.03230451830322266,0.05518230294190924,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-a,24,365,344,0.42921663691381967,0.4453913384640339,-0.016174701550214957,0.05412669298506017,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-a,48,365,344,0.46083665306766297,0.478790393538302,-0.01795374047063908,0.057830076281777776,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-a,72,365,331,0.5114969433596256,0.4878853869343651,0.023611556425260118,0.05578883473839258,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-b,6,365,344,0.40023122692451907,0.40345736690982564,-0.003226139985306832,0.05518230294190924,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-b,24,365,344,0.4482815412059327,0.4465288385555127,0.001752702650419267,0.05412669298506017,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-b,48,365,343,0.49505014931588104,0.48148646580484394,0.01356368351103675,0.057830076281777776,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-b,72,365,330,0.5030614377262826,0.4920341509312224,0.011027286795059824,0.05578883473839258,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-c,6,365,337,0.427533577427192,0.4023107838085057,0.02522279361868584,0.05518230294190924,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-c,24,365,337,0.47508256282109906,0.44811462190353313,0.026967940917565048,0.05412669298506017,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-c,48,365,337,0.4999403069921146,0.4789634822126228,0.020976824779491296,0.057830076281777776,descriptive_synthetic_comparison_not_signal
+precipitation,new-york-ny,New York,2025,fixture-model-c,72,365,326,0.4833659436407148,0.48668520202514803,-0.003319258384433936,0.05578883473839258,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-a,6,366,346,0.1836288671992552,0.2131479430582967,-0.029519075859041805,0.0563572271304952,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-a,24,366,347,0.2803139983731632,0.2915044143953208,-0.01119041602215757,0.05520627690705796,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-a,48,366,347,0.343047038559848,0.345982814682529,-0.0029357761226815556,0.05777271875797702,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-a,72,366,334,0.3760329991617648,0.3905013679914161,-0.014468368829651385,0.05675244059662735,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-b,6,366,345,0.1985348148935871,0.21532931466149322,-0.016794499767906087,0.0563572271304952,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-b,24,366,345,0.29292103498047833,0.2937519100812571,-0.0008308751007787871,0.05520627690705796,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-b,48,366,346,0.3471138647325027,0.34834151382409795,-0.0012276490915952192,0.05777271875797702,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-b,72,366,333,0.38162983615702367,0.39225576755587754,-0.010625931398853835,0.05675244059662735,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-c,6,366,340,0.23137085941971244,0.21261351680363744,0.01875734261607503,0.0563572271304952,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-c,24,366,340,0.29785410812490687,0.2913837203886668,0.006470387736239995,0.05520627690705796,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-c,48,366,340,0.38087422586440134,0.3509128825785457,0.029961343285855785,0.05777271875797702,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2024,fixture-model-c,72,366,327,0.41597678078208344,0.392928968130794,0.02304781265128941,0.05675244059662735,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-a,6,365,345,0.1879942138858053,0.2105466796463998,-0.022552465760594977,0.052480694646705045,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-a,24,365,344,0.27107259003234535,0.3031868570715627,-0.03211426703921757,0.056335097197930464,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-a,48,365,344,0.35024399786501476,0.3580000781495764,-0.007756080284561367,0.05722597067039674,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-a,72,365,331,0.4039562167766151,0.41062128122110764,-0.006665064444492703,0.05543149056905394,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-b,6,365,344,0.19875849648595817,0.21112812420289898,-0.012369627716940834,0.052480694646705045,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-b,24,365,344,0.30396995699100804,0.3077136617410177,-0.003743704750009816,0.056335097197930464,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-b,48,365,343,0.37097784177225634,0.3610970146699624,0.009880827102294152,0.05722597067039674,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-b,72,365,330,0.4234227668119238,0.4168976360508732,0.006525130761050568,0.05543149056905394,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-c,6,365,337,0.22136195980094894,0.2059605027668392,0.015401457034109885,0.052480694646705045,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-c,24,365,337,0.3106273639423913,0.30169490236129326,0.008932461581098072,0.056335097197930464,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-c,48,365,337,0.3507248610457502,0.35668397515385963,-0.005959114108109629,0.05722597067039674,descriptive_synthetic_comparison_not_signal
+precipitation,phoenix-az,Phoenix,2025,fixture-model-c,72,365,326,0.4193583335031374,0.4114371351855347,0.007921198317602449,0.05543149056905394,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-a,6,366,346,0.4781335482045265,0.49120190129147356,-0.013068353086947787,0.055036489664947466,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-a,24,366,347,0.5133085482896795,0.5264676593177873,-0.01315911102810785,0.05406095759220216,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-a,48,366,347,0.5265179692401378,0.53769494392537,-0.011176974685232322,0.05710746328682958,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-a,72,366,334,0.5322535015498886,0.547201989608159,-0.014948488058269906,0.053601210087208306,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-b,6,366,345,0.4859356367505471,0.4928603509703558,-0.006924714219809291,0.055036489664947466,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-b,24,366,345,0.525465860048865,0.5268685653377467,-0.0014027052888819908,0.05406095759220216,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-b,48,366,346,0.5314009999956295,0.5413736882585455,-0.009972688262916696,0.05710746328682958,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-b,72,366,333,0.5706609626927583,0.5461364279857545,0.024524534707003554,0.053601210087208306,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-c,6,366,340,0.498097175154808,0.48393415192751404,0.01416302322729329,0.055036489664947466,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-c,24,366,340,0.5501389629872498,0.5191452206352649,0.030993742351985182,0.05406095759220216,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-c,48,366,340,0.5594736299056109,0.5350506543675179,0.024422975538092837,0.05710746328682958,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2024,fixture-model-c,72,366,327,0.569610857898377,0.5434375743250083,0.02617328357336829,0.053601210087208306,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-a,6,365,345,0.49834237446153845,0.5044930064304061,-0.006150631968868448,0.05479836351979677,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-a,24,365,344,0.5187301292689995,0.5279570599812963,-0.009226930712297009,0.054980147020014566,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-a,48,365,344,0.548156454170652,0.5601078863428224,-0.01195143217217085,0.05615731800976767,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-a,72,365,331,0.6005899731918003,0.5871325267675244,0.01345744642427545,0.055470643493422685,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-b,6,365,344,0.5116684050385586,0.5058658426398851,0.005802562398672408,0.05479836351979677,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-b,24,365,344,0.5494527002171897,0.5314817378748105,0.01797096234237899,0.054980147020014566,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-b,48,365,343,0.5926190273495114,0.5616525283787129,0.030966498970797788,0.05615731800976767,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-b,72,365,330,0.5913158924721412,0.5924953388850185,-0.0011794464128772073,0.055470643493422685,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-c,6,365,337,0.5308981073410436,0.5033046243976861,0.027593482943356278,0.05479836351979677,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-c,24,365,337,0.5481357496148458,0.5258619171229904,0.022273832491855355,0.054980147020014566,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-c,48,365,337,0.5802544551153683,0.5599435056338556,0.020310949481512575,0.05615731800976767,descriptive_synthetic_comparison_not_signal
+precipitation,seattle-wa,Seattle,2025,fixture-model-c,72,365,326,0.6047335411836373,0.5887430934382333,0.015990447745403796,0.055470643493422685,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-a,6,366,346,0.08528000448898441,0.12142373322313864,-0.03614372873415407,0.05598293804299641,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-a,24,366,347,0.1899599626291676,0.21329087211972164,-0.023330909490554053,0.05426503914428803,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-a,48,366,347,0.2586976594423628,0.2790431416952338,-0.020345482252871236,0.05774888503011697,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-a,72,366,334,0.3016650596637045,0.3232450872625633,-0.021580027598858697,0.05776448499804618,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-b,6,366,345,0.09612885500003569,0.12227753260664365,-0.026148677606607836,0.05598293804299641,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-b,24,366,345,0.19742562053317375,0.21283932131027372,-0.015413700777099868,0.05426503914428803,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-b,48,366,346,0.30127769188450393,0.2753848661253929,0.02589282575911109,0.05774888503011697,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-b,72,366,333,0.3352019685610314,0.3232133131658348,0.011988655395196576,0.05776448499804618,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-c,6,366,340,0.13286591497510905,0.12199213923884848,0.010873775736260501,0.05598293804299641,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-c,24,366,340,0.23224142062015224,0.2151986424186385,0.017042778201513828,0.05426503914428803,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-c,48,366,340,0.2852995841206803,0.2747385633758573,0.010561020744822694,0.05774888503011697,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2024,fixture-model-c,72,366,327,0.3493937962469082,0.3238599320040636,0.02553386424284451,0.05776448499804618,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-a,6,365,345,0.07219952632481322,0.1184632103795456,-0.0462636840547324,0.05435009995902322,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-a,24,365,344,0.1816340184556737,0.20555632689463957,-0.02392230843896586,0.055989122475593865,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-a,48,365,344,0.2779229538095246,0.3040687421370676,-0.02614578832754335,0.05764744694479638,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-a,72,365,331,0.3507295621533821,0.3366476974814516,0.014081864671930806,0.05907359321808752,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-b,6,365,344,0.10211905979582211,0.11672359979470139,-0.014604539998879224,0.05435009995902322,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-b,24,365,344,0.2133454803661252,0.20773456214424985,0.005610918221875391,0.055989122475593865,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-b,48,365,343,0.3080208381996515,0.30610034694756333,0.0019204912520878934,0.05764744694479638,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-b,72,365,330,0.32305460681535275,0.3364565583016799,-0.013401951486327003,0.05907359321808752,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-c,6,365,337,0.1320409474293363,0.11699023308504357,0.015050714344292726,0.05435009995902322,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-c,24,365,337,0.21646230223457183,0.2062385886714762,0.010223713563095663,0.055989122475593865,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-c,48,365,337,0.31029354256359093,0.3071735567946079,0.0031199857689828054,0.05764744694479638,descriptive_synthetic_comparison_not_signal
+snowfall,atlanta-ga,Atlanta,2025,fixture-model-c,72,365,326,0.32874324899338275,0.3350511120687767,-0.006307863075393729,0.05907359321808752,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-a,6,366,346,0.13897000436589263,0.18322354622882334,-0.044253541862930505,0.053477799662337906,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-a,24,366,347,0.23702206660703057,0.2584723968594525,-0.021450330252422066,0.05731168379681709,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-a,48,366,347,0.3138372939236212,0.31905101635663546,-0.005213722433014234,0.05738572041576657,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-a,72,366,334,0.3379849440433827,0.36088248661030564,-0.022897542566922748,0.05720637847340224,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-b,6,366,345,0.17716158889127087,0.18572529843899613,-0.008563709547725477,0.053477799662337906,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-b,24,366,345,0.26015763642938144,0.2614131504477752,-0.001255514018393502,0.05731168379681709,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-b,48,366,346,0.3260026883077283,0.32142725840812164,0.004575429899606621,0.05738572041576657,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-b,72,366,333,0.3549498900980523,0.36033453858527675,-0.005384648487224459,0.05720637847340224,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-c,6,366,340,0.1944122253393563,0.1813716721730507,0.013040553166305544,0.053477799662337906,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-c,24,366,340,0.28242744718408047,0.2584640391206569,0.023963408063423723,0.05731168379681709,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-c,48,366,340,0.3377692527021082,0.3196825227162422,0.018086729985866,0.05738572041576657,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2024,fixture-model-c,72,366,327,0.3792666364345911,0.3611021306508694,0.01816450578372177,0.05720637847340224,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-a,6,365,345,0.13080100802370162,0.16053581175761292,-0.029734803733911443,0.0550164322379843,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-a,24,365,344,0.2210448991041089,0.2502403318542012,-0.02919543275009223,0.05585935624376591,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-a,48,365,344,0.32019531869194057,0.3247276724495882,-0.004532353757647951,0.05747615875527196,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-a,72,365,331,0.36726515097773244,0.37280990488842936,-0.005544753910697768,0.05773581521768132,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-b,6,365,344,0.14797607644161817,0.16126621134498717,-0.013290134903369145,0.0550164322379843,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-b,24,365,344,0.2479329093875712,0.25234090716115587,-0.004407997773584752,0.05585935624376591,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-b,48,365,343,0.31767402959984403,0.32077460033490424,-0.003100570735060492,0.05747615875527196,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-b,72,365,330,0.3591984139122072,0.37303565521393073,-0.013837241301723986,0.05773581521768132,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-c,6,365,337,0.1766848995320906,0.1625295167869498,0.014155382745140551,0.0550164322379843,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-c,24,365,337,0.2825403555113491,0.2506536605318931,0.031886694979455794,0.05585935624376591,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-c,48,365,337,0.35025001933815075,0.3216668630527511,0.028583156285399584,0.05747615875527196,descriptive_synthetic_comparison_not_signal
+snowfall,chicago-il,Chicago,2025,fixture-model-c,72,365,326,0.38375374038835786,0.37641107479340885,0.007342665594948528,0.05773581521768132,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-a,6,366,346,0.08420746773599001,0.12178484302849693,-0.037577375292506696,0.05440365280492479,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-a,24,366,347,0.1942354004261698,0.22181448046643398,-0.027579080040264315,0.05568973330248342,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-a,48,366,347,0.2634109470325669,0.3007847505198314,-0.037373803487264795,0.05710807468707555,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-a,72,366,334,0.32830481158002295,0.3525757072223675,-0.02427089564234436,0.05775907534759888,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-b,6,366,345,0.10706450253692039,0.12085922011227145,-0.013794717575351018,0.05440365280492479,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-b,24,366,345,0.20953416254380028,0.22023579783438538,-0.010701635290585303,0.05568973330248342,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-b,48,366,346,0.3160655737526306,0.3030480064692082,0.013017567283422392,0.05710807468707555,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-b,72,366,333,0.37077108929583674,0.3523699439557812,0.018401145340055512,0.05775907534759888,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-c,6,366,340,0.12923586111539406,0.12313391139049976,0.00610194972489435,0.05440365280492479,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-c,24,366,340,0.24539137256945812,0.218335049990861,0.027056322578597088,0.05568973330248342,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-c,48,366,340,0.3308155608870762,0.30163505945685193,0.029180501430224274,0.05710807468707555,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2024,fixture-model-c,72,366,327,0.3514516365882061,0.3525899655907598,-0.0011383290025537968,0.05775907534759888,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-a,6,365,345,0.0846926474650825,0.12495665406753853,-0.0402640066024561,0.0532787093085165,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-a,24,365,344,0.18997715687964753,0.2144684997076951,-0.024491342828047533,0.056863308832599324,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-a,48,365,344,0.2685079273741001,0.2993037175292075,-0.030795790155107337,0.05736425158282949,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-a,72,365,331,0.34334976886439805,0.37545219860072876,-0.032102429736330575,0.05797838781054096,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-b,6,365,344,0.10329182756251161,0.1256168370412967,-0.022325009478785074,0.0532787093085165,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-b,24,365,344,0.2162071362254028,0.21375036258345548,0.0024567736419472473,0.056863308832599324,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-b,48,365,343,0.30377071622752105,0.29250808041835585,0.011262635809165197,0.05736425158282949,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-b,72,365,330,0.4033050371703984,0.38033552127299886,0.02296951589739988,0.05797838781054096,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-c,6,365,337,0.13291319624983408,0.1259363540708146,0.006976842179019222,0.0532787093085165,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-c,24,365,337,0.2312736276155886,0.21594189989598972,0.015331727719598934,0.056863308832599324,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-c,48,365,337,0.29694592670482856,0.2966991235545594,0.00024680315026913066,0.05736425158282949,descriptive_synthetic_comparison_not_signal
+snowfall,dallas-tx,Dallas,2025,fixture-model-c,72,365,326,0.3602533833980513,0.3783914487694635,-0.0181380653714122,0.05797838781054096,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-a,6,366,346,0.11885599036200951,0.16096961139456545,-0.04211362103255562,0.05667819897618173,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-a,24,366,347,0.22784541920996268,0.25877461104094146,-0.03092919183097873,0.05678418418644673,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-a,48,366,347,0.29976726763079437,0.3367504667851196,-0.03698319915432498,0.05698117460929611,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-a,72,366,334,0.34777925774219054,0.37087275425010513,-0.02309349650791454,0.05733910946590228,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-b,6,366,345,0.15292604357056166,0.16235363589095986,-0.009427592320398165,0.05667819897618173,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-b,24,366,345,0.25791365903692726,0.2585016320075356,-0.0005879729706084405,0.05678418418644673,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-b,48,366,346,0.35554165063655074,0.33620309504193785,0.01933855559461306,0.05698117460929611,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-b,72,366,333,0.3701775131792097,0.3735158075494601,-0.003338294370250554,0.05733910946590228,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-c,6,366,340,0.1683054950441374,0.16157264694127962,0.006732848102857838,0.05667819897618173,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-c,24,366,340,0.29569871260402647,0.26029452500137157,0.03540418760265463,0.05678418418644673,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-c,48,366,340,0.346676094023828,0.33960595843419916,0.007070135589628879,0.05698117460929611,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2024,fixture-model-c,72,366,327,0.40972315132999,0.3744597079130484,0.03526344341694124,0.05733910946590228,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-a,6,365,345,0.13113007159649662,0.16722431310604519,-0.03609424150954834,0.05568969094612681,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-a,24,365,344,0.222285484421326,0.2619568905662232,-0.039671406144897337,0.05599045758237351,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-a,48,365,344,0.3021269719808412,0.32602415943121443,-0.023897187450373333,0.05602595176817681,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-a,72,365,331,0.3374785312816116,0.3697066027323144,-0.03222807145070286,0.05724831352823632,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-b,6,365,344,0.16227227259144372,0.16590398653967944,-0.0036317139482357806,0.05568969094612681,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-b,24,365,344,0.26413723881598167,0.26143677282726235,0.0027004659887195246,0.05599045758237351,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-b,48,365,343,0.34352308028673734,0.3279711678318736,0.015551912454863622,0.05602595176817681,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-b,72,365,330,0.3662551456371805,0.36907371806298,-0.002818572425799616,0.05724831352823632,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-c,6,365,337,0.16645518128526327,0.161444440123509,0.005010741161754386,0.05568969094612681,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-c,24,365,337,0.2769904686075072,0.2550918452790447,0.021898623328462628,0.05599045758237351,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-c,48,365,337,0.34133901911055914,0.3257183811220525,0.015620637988506566,0.05602595176817681,descriptive_synthetic_comparison_not_signal
+snowfall,denver-co,Denver,2025,fixture-model-c,72,365,326,0.39538104373354077,0.3685435611345046,0.026837482599035806,0.05724831352823632,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-a,6,366,346,0.06809462323318077,0.10871739286850678,-0.04062276963532595,0.05395497321110588,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-a,24,366,347,0.1799177597956462,0.20789546120486976,-0.027977701409223243,0.054953531713189424,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-a,48,366,347,0.26783867960105295,0.28971675556648485,-0.02187807596543156,0.05620579142193878,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-a,72,366,334,0.3203289094189444,0.34826271557693983,-0.02793380615799529,0.055966057122107477,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-b,6,366,345,0.09245717621838094,0.10959617435219252,-0.017138998133811412,0.05395497321110588,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-b,24,366,345,0.1977783747521279,0.20687633715502568,-0.009097962402897673,0.054953531713189424,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-b,48,366,346,0.27996798919446975,0.29162843174038866,-0.011660442545918923,0.05620579142193878,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-b,72,366,333,0.3457234071889344,0.35168940938610355,-0.005966002197169443,0.055966057122107477,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-c,6,366,340,0.11402808832331304,0.10875566430833097,0.005272424014982036,0.05395497321110588,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-c,24,366,340,0.23796391329258476,0.20857707528403302,0.029386838008552275,0.054953531713189424,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-c,48,366,340,0.31130726445996665,0.2900131766946188,0.021294087765347875,0.05620579142193878,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2024,fixture-model-c,72,366,327,0.3850774104708082,0.3514495364064826,0.033627874064325894,0.055966057122107477,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-a,6,365,345,0.07172799871973856,0.1058208221924506,-0.03409282347271207,0.05468498678790214,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-a,24,365,344,0.17900256328665645,0.2202828229249362,-0.04128025963827994,0.05665671539490397,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-a,48,365,344,0.2744165081534745,0.2922540171176612,-0.017837508964186677,0.057188866274456976,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-a,72,365,331,0.30307900201692606,0.3357611386914099,-0.03268213667448403,0.055978867186993804,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-b,6,365,344,0.10210358534639842,0.10447494600150793,-0.0023713606551096157,0.05468498678790214,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-b,24,365,344,0.21749476461903794,0.2206862152456438,-0.003191450626605752,0.05665671539490397,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-b,48,365,343,0.3060497145930472,0.29371334305274843,0.012336371540298556,0.057188866274456976,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-b,72,365,330,0.3470441597723269,0.33653059465004975,0.010513565122277213,0.055978867186993804,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-c,6,365,337,0.1048139589145788,0.10637174263183706,-0.001557783717258382,0.05468498678790214,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-c,24,365,337,0.2315813447479241,0.2244151750377,0.00716616971022412,0.05665671539490397,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-c,48,365,337,0.3168385821345419,0.29708175879386806,0.019756823340673937,0.057188866274456976,descriptive_synthetic_comparison_not_signal
+snowfall,los-angeles-ca,Los Angeles,2025,fixture-model-c,72,365,326,0.343893031892518,0.3362974576135156,0.0075955742790025475,0.055978867186993804,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-a,6,366,346,0.06816565531292039,0.11305780391070651,-0.044892148597786126,0.05474806835949729,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-a,24,366,347,0.18128925799822107,0.2065010949568822,-0.02521183695866106,0.05573150495971933,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-a,48,366,347,0.28463079354124143,0.3092273563007658,-0.0245965627595243,0.05781896703911819,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-a,72,366,334,0.31789692198752545,0.3367487022440092,-0.01885178025648369,0.05698033447388147,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-b,6,366,345,0.09125077130278053,0.11297077131962367,-0.021720000016843176,0.05474806835949729,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-b,24,366,345,0.19728616410113983,0.20643793778735622,-0.009151773686216318,0.05573150495971933,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-b,48,366,346,0.30236307346212254,0.3115036455219302,-0.00914057205980765,0.05781896703911819,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-b,72,366,333,0.3488627822940408,0.3396456453352063,0.009217136958834657,0.05698033447388147,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-c,6,366,340,0.12140723957248194,0.113676054739831,0.007731184832650782,0.05474806835949729,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-c,24,366,340,0.22514986886445723,0.20669986051944583,0.018450008345011256,0.05573150495971933,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-c,48,366,340,0.3532335568812231,0.308714303032843,0.04451925384838036,0.05781896703911819,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2024,fixture-model-c,72,366,327,0.3430886553132395,0.33959301066311726,0.0034956446501223626,0.05698033447388147,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-a,6,365,345,0.06930496483233571,0.1086219942220618,-0.039317029389725956,0.05467321942386128,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-a,24,365,344,0.19032470281308428,0.21828602790579918,-0.027961325092714925,0.05505621123462748,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-a,48,365,344,0.2626123751078501,0.30737391662766206,-0.0447615415198117,0.05672909351464879,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-a,72,365,331,0.3034161415508597,0.33217302558394035,-0.028756884033080493,0.057208119493742764,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-b,6,365,344,0.09990590936615953,0.10928767653266948,-0.00938176716650983,0.05467321942386128,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-b,24,365,344,0.2240549141797677,0.21719096519300812,0.006863948986759762,0.05505621123462748,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-b,48,365,343,0.33327282495630695,0.3114403948835481,0.021832430072758882,0.05672909351464879,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-b,72,365,330,0.33759431782867516,0.32938639735251285,0.008207920476162674,0.057208119493742764,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-c,6,365,337,0.11625840666931347,0.10997031121880793,0.0062880954505056185,0.05467321942386128,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-c,24,365,337,0.2183310019376884,0.22054814834769634,-0.002217146410007975,0.05505621123462748,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-c,48,365,337,0.32793575752639204,0.3110737847489488,0.016861972777443324,0.05672909351464879,descriptive_synthetic_comparison_not_signal
+snowfall,miami-fl,Miami,2025,fixture-model-c,72,365,326,0.3381054744423431,0.3311886929309465,0.006916781511396976,0.057208119493742764,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-a,6,366,346,0.1430310477674095,0.183526511354269,-0.040495463586859175,0.0539602129003085,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-a,24,366,347,0.2524683300445551,0.2739588561402159,-0.021490526095660913,0.05637506991668758,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-a,48,366,347,0.3250371300520964,0.3440922912017966,-0.019055161149699965,0.05855456768831204,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-a,72,366,334,0.366838423960939,0.3731719368297084,-0.006333512868769487,0.056454617814954,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-b,6,366,345,0.18168667769385094,0.1858473587800813,-0.00416068108623038,0.0539602129003085,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-b,24,366,345,0.2877394227247657,0.27497589186874194,0.012763530856023865,0.05637506991668758,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-b,48,366,346,0.3138810746791665,0.3462344975521449,-0.03235342287297823,0.05855456768831204,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-b,72,366,333,0.36705392766871014,0.37657641284645665,-0.009522485177746488,0.056454617814954,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-c,6,366,340,0.19960297685741712,0.18528902498417157,0.014313951873245578,0.0539602129003085,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-c,24,366,340,0.2752520800521679,0.2745927683518502,0.0006593117003177084,0.05637506991668758,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-c,48,366,340,0.39496375811100937,0.3472657814051375,0.04769797670587212,0.05855456768831204,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2024,fixture-model-c,72,366,327,0.3918476281300044,0.3773607975390232,0.01448683059098145,0.056454617814954,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-a,6,365,345,0.15504144314885837,0.1968095692721706,-0.041768126123312356,0.05620502921919861,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-a,24,365,344,0.24739535606452454,0.28363631956703417,-0.03624096350250998,0.05831724815926443,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-a,48,365,344,0.3580969451854197,0.3602457521992278,-0.002148807013808002,0.057049620730296915,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-a,72,365,331,0.3845979033453884,0.3800318383987274,0.004566064946661399,0.05553220190816826,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-b,6,365,344,0.17801416932012976,0.19946058926887145,-0.02144641994874195,0.05620502921919861,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-b,24,365,344,0.2865002209561274,0.2876333583989982,-0.0011331374428709036,0.05831724815926443,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-b,48,365,343,0.3332694610947476,0.35930640808855563,-0.026036946993808444,0.057049620730296915,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-b,72,365,330,0.3852104846311791,0.38203807352907954,0.003172411102099846,0.05553220190816826,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-c,6,365,337,0.22472271567977647,0.20225250182215854,0.02247021385761782,0.05620502921919861,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-c,24,365,337,0.30708004919583065,0.286701664516405,0.020378384679425803,0.05831724815926443,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-c,48,365,337,0.37610361526122804,0.36259235227592435,0.013511262985303557,0.057049620730296915,descriptive_synthetic_comparison_not_signal
+snowfall,minneapolis-mn,Minneapolis,2025,fixture-model-c,72,365,326,0.3848792872848512,0.3826884852055984,0.0021908020792531656,0.05553220190816826,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-a,6,366,346,0.13576546036645598,0.1654813679061394,-0.029715907539683423,0.05410318732131259,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-a,24,366,347,0.2192098556911208,0.25113861764774653,-0.03192876195662605,0.057642144759367166,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-a,48,366,347,0.3120152460720434,0.3273772886103199,-0.015362042538276542,0.057360392238461344,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-a,72,366,334,0.3605198814910705,0.3627198684879518,-0.002199986996881413,0.05559115153283166,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-b,6,366,345,0.13719099873922375,0.15741670828441187,-0.020225709545188167,0.05410318732131259,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-b,24,366,345,0.23617606338173844,0.24616296915597222,-0.009986905774234061,0.057642144759367166,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-b,48,366,346,0.3231604497073117,0.32463695073420307,-0.001476501026891272,0.057360392238461344,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-b,72,366,333,0.35623946521109173,0.3571901443535788,-0.0009506791424873052,0.05559115153283166,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-c,6,366,340,0.1696725353228575,0.16347954813419036,0.006192987188667062,0.05410318732131259,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-c,24,366,340,0.28107643532713755,0.2469496258846128,0.03412680944252456,0.057642144759367166,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-c,48,366,340,0.338111319783208,0.3273891165149422,0.010722203268265926,0.057360392238461344,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2024,fixture-model-c,72,366,327,0.3679123685342648,0.3630680018962182,0.004844366638046166,0.05559115153283166,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-a,6,365,345,0.1254002876554941,0.15635035274393008,-0.030950065088435983,0.057102694088182304,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-a,24,365,344,0.215674165191896,0.24394347418916462,-0.02826930899726861,0.056898019946341326,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-a,48,365,344,0.30754679942212204,0.33929576142509216,-0.031748962002969866,0.054653535859920006,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-a,72,365,331,0.32977236422404177,0.37054432724875846,-0.04077196302471653,0.05599411448083254,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-b,6,365,344,0.12752494929357,0.15108860989087006,-0.023563660597299994,0.057102694088182304,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-b,24,365,344,0.21513965760215167,0.23806934396604956,-0.022929686363897892,0.056898019946341326,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-b,48,365,343,0.34539371648904743,0.3378295999292964,0.00756411655975138,0.054653535859920006,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-b,72,365,330,0.39681588540333373,0.3652783421377884,0.03153754326554548,0.05599411448083254,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-c,6,365,337,0.1678782125525026,0.15744254141144637,0.010435671141055966,0.057102694088182304,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-c,24,365,337,0.2603344655679799,0.24456641962207934,0.01576804594590052,0.056898019946341326,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-c,48,365,337,0.3466073742688296,0.3406736217215928,0.005933752547236813,0.054653535859920006,descriptive_synthetic_comparison_not_signal
+snowfall,new-york-ny,New York,2025,fixture-model-c,72,365,326,0.3827373420719747,0.3641312277549976,0.01860611431697759,0.05599411448083254,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-a,6,366,346,0.05831437215227342,0.10171104737536524,-0.043396675223091784,0.053224686847227656,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-a,24,366,347,0.1948058925616118,0.21054044010087428,-0.015734547539262556,0.056785638989897136,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-a,48,366,347,0.2875013399361522,0.28250836746269686,0.004992972473455032,0.05641575133417914,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-a,72,366,334,0.32480506793926117,0.33522636025916513,-0.010421292319903496,0.05756956534121612,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-b,6,366,345,0.09607395282222134,0.10173466582866378,-0.005660713006442399,0.053224686847227656,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-b,24,366,345,0.19148771298231787,0.21091055749183696,-0.01942284450951905,0.056785638989897136,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-b,48,366,346,0.28269835064185983,0.2841033112560316,-0.0014049606141717256,0.05641575133417914,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-b,72,366,333,0.3277513225166537,0.33645425952303937,-0.008702937006385286,0.05756956534121612,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-c,6,366,340,0.10573357723181105,0.10233084402711565,0.003402733204695438,0.053224686847227656,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-c,24,366,340,0.2278443274073121,0.21007242481277827,0.017771902594533883,0.056785638989897136,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-c,48,366,340,0.28672526846981267,0.2876231376763761,-0.0008978692065632646,0.05641575133417914,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2024,fixture-model-c,72,366,327,0.33714190370875097,0.33867556578545865,-0.0015336620767076802,0.05756956534121612,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-a,6,365,345,0.06788219763191802,0.10704470532124996,-0.039162507689331855,0.05356310045203542,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-a,24,365,344,0.17261218049076024,0.20855151430075525,-0.03593933380999517,0.057217550575307745,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-a,48,365,344,0.2657437559481814,0.2939170049100235,-0.028173248961842194,0.05666050978741912,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-a,72,365,331,0.30497769802728053,0.3297532147528152,-0.024775516725534612,0.055850977083107885,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-b,6,365,344,0.0918652144260203,0.10650777661433947,-0.014642562188319063,0.05356310045203542,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-b,24,365,344,0.2291329897047174,0.2054119598997717,0.023721029804945833,0.057217550575307745,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-b,48,365,343,0.2763895042227378,0.29195803532417025,-0.015568531101432508,0.05666050978741912,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-b,72,365,330,0.35149958406486903,0.3303822538817917,0.02111733018307711,0.055850977083107885,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-c,6,365,337,0.10829500478642079,0.10705322132676909,0.0012417834596518435,0.05356310045203542,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-c,24,365,337,0.21000847290305355,0.2075831812974955,0.002425291605558215,0.057217550575307745,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-c,48,365,337,0.3144924507842312,0.2943079326316157,0.020184518152615554,0.05666050978741912,descriptive_synthetic_comparison_not_signal
+snowfall,phoenix-az,Phoenix,2025,fixture-model-c,72,365,326,0.35306213714792795,0.33245289061825495,0.02060924652967327,0.055850977083107885,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-a,6,366,346,0.09990002532280623,0.1433207407258477,-0.04342071540304133,0.05435350994851766,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-a,24,366,347,0.1920057096691593,0.22731456288456814,-0.03530885321540901,0.05724393143822957,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-a,48,366,347,0.3175877583705302,0.3232702612245855,-0.005682502854054954,0.05623631681683075,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-a,72,366,334,0.3452626364605635,0.3617089664825644,-0.016446330022001077,0.057895136923436,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-b,6,366,345,0.11578500049742248,0.13937834727808918,-0.023593346780666786,0.05435350994851766,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-b,24,366,345,0.22818581255999731,0.225920792462415,0.002265020097582516,0.05724393143822957,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-b,48,366,346,0.31335199479277437,0.32075676626011657,-0.007404771467341673,0.05623631681683075,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-b,72,366,333,0.3485892935698515,0.357837808011835,-0.009248514441983685,0.057895136923436,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-c,6,366,340,0.1617625598079927,0.1412439877785603,0.020518572029432216,0.05435350994851766,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-c,24,366,340,0.2646684683630184,0.2276940932875102,0.03697437507550841,0.05724393143822957,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-c,48,366,340,0.32158642358640327,0.3153934411386919,0.006192982447711559,0.05623631681683075,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2024,fixture-model-c,72,366,327,0.3923347802968192,0.35776746215831545,0.03456731813850328,0.057895136923436,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-a,6,365,345,0.10699528826215371,0.1479028932071142,-0.04090760494496024,0.05469470587402868,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-a,24,365,344,0.20573484596233446,0.2464903994169836,-0.04075555345464927,0.056771715666754916,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-a,48,365,344,0.31011182023703504,0.33966534900823725,-0.029553528771202296,0.05653569866922494,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-a,72,365,331,0.28958201824717217,0.3337571013297655,-0.04417508308259311,0.057448929646742114,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-b,6,365,344,0.12180166141592637,0.14976046629754422,-0.02795880488161761,0.05469470587402868,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-b,24,365,344,0.26173826857076793,0.2487672295347879,0.01297103903598037,0.056771715666754916,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-b,48,365,343,0.3260713615303235,0.3378899822367705,-0.011818620706447283,0.05653569866922494,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-b,72,365,330,0.3544941743406996,0.3325045463417405,0.021989627998959704,0.057448929646742114,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-c,6,365,337,0.15966698297598558,0.14679932007112173,0.012867662904863872,0.05469470587402868,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-c,24,365,337,0.2668513313613593,0.24791492546038854,0.018936405900970916,0.056771715666754916,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-c,48,365,337,0.37285613628291636,0.3391302646069473,0.033725871675969195,0.05653569866922494,descriptive_synthetic_comparison_not_signal
+snowfall,seattle-wa,Seattle,2025,fixture-model-c,72,365,326,0.37012811350713276,0.3323968387091888,0.03773127479794453,0.057448929646742114,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-a,6,366,346,0.5556200938542393,0.5540394607437106,0.0015806331105285031,0.05359951931951444,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-a,24,366,347,0.5528737619626527,0.5591972618083394,-0.006323499845687446,0.05376484623553779,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-a,48,366,347,0.5507747630189506,0.5632108642831807,-0.012436101264230457,0.05626458075419673,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-a,72,366,334,0.516108860314182,0.5351473246481008,-0.01903846433391848,0.05615821508813554,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-b,6,366,345,0.5778148819116571,0.5561599443714889,0.021654937540167982,0.05359951931951444,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-b,24,366,345,0.5656533125763313,0.561692217799068,0.003961094777262642,0.05376484623553779,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-b,48,366,346,0.5697997622339365,0.5648739445899336,0.0049258176440023504,0.05626458075419673,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-b,72,366,333,0.5543980724138091,0.540781025440928,0.01361704697288144,0.05615821508813554,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-c,6,366,340,0.5556789018274586,0.5509162414203638,0.004762660407094685,0.05359951931951444,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-c,24,366,340,0.5752694039275877,0.5582548199289926,0.017014583998594054,0.05376484623553779,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-c,48,366,340,0.5716904113354494,0.5605663601201032,0.011124051215345128,0.05626458075419673,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2024,fixture-model-c,72,366,327,0.5446399205573099,0.5346831286177886,0.009956791939521682,0.05615821508813554,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-a,6,365,345,0.5803128726940651,0.5775682643192395,0.0027446083748251813,0.053334712348691395,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-a,24,365,344,0.5902372087721127,0.5866721200424131,0.0035650887296989147,0.053528506873573634,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-a,48,365,344,0.5793539845592715,0.5778202373834082,0.0015337471758629186,0.05608295631745793,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-a,72,365,331,0.5483012587754624,0.5509113638520083,-0.0026101050765460934,0.05594340718291806,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-b,6,365,344,0.5725311297681159,0.5769421254291943,-0.004410995661078796,0.053334712348691395,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-b,24,365,344,0.5811237185835142,0.5825239479063457,-0.00140022932283221,0.053528506873573634,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-b,48,365,343,0.5768169915568011,0.574456717522251,0.0023602740345493862,0.05608295631745793,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-b,72,365,330,0.5608630891213201,0.5502294388220704,0.010633650299249035,0.05594340718291806,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-c,6,365,337,0.6013500300770434,0.5795187987195202,0.021831231357522726,0.053334712348691395,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-c,24,365,337,0.6028067572627712,0.5869337083838342,0.015873048878935682,0.053528506873573634,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-c,48,365,337,0.5936841069869506,0.581529896205967,0.012154210780983239,0.05608295631745793,descriptive_synthetic_comparison_not_signal
+temperature,atlanta-ga,Atlanta,2025,fixture-model-c,72,365,326,0.5555753858452904,0.5500773069349847,0.005498078910305469,0.05594340718291806,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-a,6,366,346,0.33802930727152763,0.35138829487429246,-0.013358987602764215,0.05326254385559064,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-a,24,366,347,0.340221492369531,0.35190146195411187,-0.011679969584580327,0.053124128028623006,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-a,48,366,347,0.3427683432764153,0.36332129828663706,-0.02055295501022146,0.05374309454646238,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-a,72,366,334,0.3505422993538169,0.3713293212217523,-0.020787021867935046,0.05501866938663829,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-b,6,366,345,0.3469281312498361,0.354359624928369,-0.007431493678532244,0.05326254385559064,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-b,24,366,345,0.3354527959344401,0.35334927119351084,-0.017896475259070004,0.053124128028623006,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-b,48,366,346,0.37050697027689683,0.36378821026041774,0.006718760016479369,0.05374309454646238,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-b,72,366,333,0.36227271725410404,0.37226438884962865,-0.009991671595524356,0.05501866938663829,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-c,6,366,340,0.3533233117032733,0.35035321810725195,0.0029700935960217632,0.05326254385559064,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-c,24,366,340,0.3517378392625709,0.35244602378614615,-0.0007081845235746637,0.053124128028623006,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-c,48,366,340,0.3508744599534,0.3620990684327722,-0.011224608479371791,0.05374309454646238,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2024,fixture-model-c,72,366,327,0.37623570565557235,0.3710795166750461,0.005156188980526541,0.05501866938663829,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-a,6,365,345,0.3682808659570893,0.377423685349699,-0.00914281939260906,0.052487864074362636,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-a,24,365,344,0.3553452917969969,0.3667094022700404,-0.011364110473042987,0.05501142928266769,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-a,48,365,344,0.36106399311045256,0.3809944538374834,-0.01993046072703058,0.05409542968499041,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-a,72,365,331,0.3832570410758255,0.3816872314248762,0.0015698096509499074,0.054621401297795885,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-b,6,365,344,0.37138660134437973,0.3783617502874377,-0.006975148943057645,0.052487864074362636,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-b,24,365,344,0.34392484858287203,0.36649082625900725,-0.02256597767613495,0.05501142928266769,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-b,48,365,343,0.3666924572454417,0.3791639580641565,-0.012471500818714535,0.05409542968499041,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-b,72,365,330,0.3781290436521459,0.3817306906535892,-0.0036016470014430973,0.054621401297795885,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-c,6,365,337,0.3630095274933629,0.3748493720753274,-0.011839844581964165,0.052487864074362636,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-c,24,365,337,0.3755549645146008,0.36651514709170957,0.009039817422891413,0.05501142928266769,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-c,48,365,337,0.3757330283839708,0.38066163064785347,-0.004928602263882494,0.05409542968499041,descriptive_synthetic_comparison_not_signal
+temperature,chicago-il,Chicago,2025,fixture-model-c,72,365,326,0.370722827979577,0.38311221684196306,-0.012389388862385971,0.054621401297795885,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-a,6,366,346,0.6659081596398121,0.6512831934482304,0.014624966191580444,0.05351781506363454,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-a,24,366,347,0.6561407806613048,0.647069807412448,0.009070973248854997,0.05224957685451236,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-a,48,366,347,0.6491566589786455,0.6400032778039635,0.009153381174680914,0.05387185777345798,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-a,72,366,334,0.6310679152223866,0.6287929818491695,0.0022749333732154484,0.056194319253472305,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-b,6,366,345,0.6528665376294434,0.6483351838792053,0.004531353750237112,0.05351781506363454,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-b,24,366,345,0.6719435084569307,0.6440806794748014,0.027862828982127875,0.05224957685451236,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-b,48,366,346,0.6459130929953582,0.6420479583504957,0.0038651346448613307,0.05387185777345798,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-b,72,366,333,0.6409702049400675,0.6238551384542923,0.01711506648577425,0.056194319253472305,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-c,6,366,340,0.664362468961924,0.6487166343058706,0.015645834656052515,0.05351781506363454,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-c,24,366,340,0.6669397745323419,0.644507472141066,0.02243230239127479,0.05224957685451236,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-c,48,366,340,0.6541419028318678,0.6403452041224716,0.01379669870939481,0.05387185777345798,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2024,fixture-model-c,72,366,327,0.6467958347898767,0.6265785623498764,0.020217272439999184,0.056194319253472305,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-a,6,365,345,0.6441252957335029,0.6318891873657785,0.012236108367723071,0.052680885656722146,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-a,24,365,344,0.6468726044163471,0.6387200564004335,0.008152548015912444,0.05397608083174238,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-a,48,365,344,0.6424135902586808,0.6454714387637612,-0.0030578485050816715,0.05630803698942819,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-a,72,365,331,0.611121286652405,0.6205381428016982,-0.009416856149293747,0.05583715792718944,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-b,6,365,344,0.6479111293838201,0.6351264387932501,0.012784690590568257,0.052680885656722146,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-b,24,365,344,0.6575291908015632,0.6413760372111762,0.016153153590386424,0.05397608083174238,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-b,48,365,343,0.6620892086631506,0.641749038781378,0.020340169881771314,0.05630803698942819,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-b,72,365,330,0.6408741986658174,0.6244403807542035,0.016433817911613212,0.05583715792718944,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-c,6,365,337,0.6415982597738226,0.6314135432898912,0.010184716483929976,0.052680885656722146,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-c,24,365,337,0.663058008059761,0.640155799924969,0.022902208134790294,0.05397608083174238,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-c,48,365,337,0.6679209960439394,0.6422936858851938,0.02562731015874404,0.05630803698942819,descriptive_synthetic_comparison_not_signal
+temperature,dallas-tx,Dallas,2025,fixture-model-c,72,365,326,0.6407341951122405,0.6232298917970928,0.017504303315147008,0.05583715792718944,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-a,6,366,346,0.35586378125166196,0.375227019938894,-0.019363238687230857,0.05261727382293232,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-a,24,366,347,0.36185959619257585,0.37791366431671347,-0.016054068124137098,0.05474929133848956,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-a,48,366,347,0.3653735141650027,0.37611584355175404,-0.010742329386751076,0.054800231630413365,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-a,72,366,334,0.36344362752694054,0.37611245152590767,-0.012668823998966941,0.05445589936778171,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-b,6,366,345,0.35687566690456973,0.3759202864414137,-0.019044619536842857,0.05261727382293232,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-b,24,366,345,0.36472560815362387,0.37817209163787696,-0.0134464834842528,0.05474929133848956,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-b,48,366,346,0.3562717860796688,0.37715000800003956,-0.0208782219203703,0.054800231630413365,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-b,72,366,333,0.36443964351398384,0.3775493976492032,-0.013109754135218912,0.05445589936778171,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-c,6,366,340,0.37620396059820504,0.3767158575861062,-0.0005118969879004344,0.05261727382293232,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-c,24,366,340,0.3650149620782535,0.38272568578390637,-0.017710723705652718,0.05474929133848956,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-c,48,366,340,0.3789268305918209,0.37938841181490435,-0.0004615812230838584,0.054800231630413365,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2024,fixture-model-c,72,366,327,0.38227050751165204,0.38036156067367805,0.001908946837974199,0.05445589936778171,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-a,6,365,345,0.35920855966798415,0.367336314790024,-0.008127755122039417,0.051973161812048634,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-a,24,365,344,0.3587560969071249,0.3742383942963399,-0.01548229738921447,0.05312505173191829,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-a,48,365,344,0.35673134854489136,0.37371817410989866,-0.016986825565006757,0.056652401370343664,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-a,72,365,331,0.3688018937559938,0.38748725791495403,-0.01868536415895993,0.05607829478448161,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-b,6,365,344,0.35094425393961587,0.3675053514163634,-0.01656109747674708,0.051973161812048634,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-b,24,365,344,0.36313781409967316,0.3713831909126825,-0.008245376813008545,0.05312505173191829,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-b,48,365,343,0.3604409491875402,0.3737279401760834,-0.013286990988543152,0.056652401370343664,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-b,72,365,330,0.3942155755291616,0.3861396530739115,0.008075922455249924,0.05607829478448161,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-c,6,365,337,0.3689184583961788,0.3690378060881355,-0.00011934769195632355,0.051973161812048634,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-c,24,365,337,0.36616131938855734,0.37285316644518346,-0.006691847056625705,0.05312505173191829,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-c,48,365,337,0.38135785479523143,0.37501185307673157,0.006346001718500169,0.056652401370343664,descriptive_synthetic_comparison_not_signal
+temperature,denver-co,Denver,2025,fixture-model-c,72,365,326,0.38504074347855594,0.3873863948348426,-0.00234565135628657,0.05607829478448161,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-a,6,366,346,0.6695743533965215,0.6648506081665253,0.0047237452299949785,0.052560455364196755,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-a,24,366,347,0.6784843260566732,0.675294274430402,0.003190051626270309,0.05266238490247114,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-a,48,366,347,0.6358930684623089,0.6550841350824701,-0.019191066620162203,0.0561132895818432,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-a,72,366,334,0.6104582977347836,0.6257476950861832,-0.01528939735140043,0.05562154742345108,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-b,6,366,345,0.6932938474798793,0.6645043645836206,0.028789482896257185,0.052560455364196755,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-b,24,366,345,0.6662467233154177,0.6745773550650478,-0.008330631749631254,0.05266238490247114,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-b,48,366,346,0.6644882448434881,0.6557838211446827,0.008704423698804363,0.0561132895818432,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-b,72,366,333,0.6340410885062224,0.6271933569128328,0.006847731593389088,0.05562154742345108,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-c,6,366,340,0.6811511908879172,0.6634896431207864,0.01766154776712931,0.052560455364196755,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-c,24,366,340,0.6836327347435326,0.671719949234955,0.011912785508576272,0.05266238490247114,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-c,48,366,340,0.6738428818776444,0.6568848709215319,0.01695801095611193,0.0561132895818432,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2024,fixture-model-c,72,366,327,0.6426922402214783,0.6274840036204923,0.015208236600985657,0.05562154742345108,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-a,6,365,345,0.6991085947040993,0.6886286877508718,0.010479906953226271,0.052024191209131335,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-a,24,365,344,0.6710376574218984,0.670203489367566,0.0008341680543310904,0.0544825227402942,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-a,48,365,344,0.6169316178280017,0.6440292727784336,-0.027097654950432485,0.05443562761362441,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-a,72,365,331,0.6314745441927349,0.6158708529969807,0.015603691195753801,0.056264383858205085,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-b,6,365,344,0.7040542742310821,0.693880031750201,0.01017424248087959,0.052024191209131335,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-b,24,365,344,0.6817492992056885,0.6692875452021704,0.012461754003517624,0.0544825227402942,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-b,48,365,343,0.6686024007413425,0.6481071472335181,0.02049525350782375,0.05443562761362441,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-b,72,365,330,0.6190129244004984,0.6151074938961009,0.0039054305043967814,0.056264383858205085,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-c,6,365,337,0.7177626203628947,0.6926120427593606,0.025150577603532967,0.052024191209131335,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-c,24,365,337,0.7007840357834161,0.672816560254766,0.02796747552864871,0.0544825227402942,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-c,48,365,337,0.669034683110118,0.647031949684516,0.02200273342560115,0.05443562761362441,descriptive_synthetic_comparison_not_signal
+temperature,los-angeles-ca,Los Angeles,2025,fixture-model-c,72,365,326,0.6315914908884607,0.6119114253491337,0.01968006553932596,0.056264383858205085,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-a,6,366,346,0.9190289342698089,0.8878311274671515,0.03119780680265526,0.05316612743383143,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-a,24,366,347,0.9067954758362886,0.8772346391371993,0.029560836699086157,0.05260825332236327,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-a,48,366,347,0.8789630366414724,0.859637010994907,0.01932602564656349,0.05273536221738165,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-a,72,366,334,0.8290721944727537,0.8124046734286274,0.01666752104412457,0.0541588353156458,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-b,6,366,345,0.9211817661917878,0.8893675464276094,0.031814219764175915,0.05316612743383143,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-b,24,366,345,0.9124164387427769,0.8776599744662736,0.034756464276500726,0.05260825332236327,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-b,48,366,346,0.882508703423889,0.859819453632628,0.022689249791259657,0.05273536221738165,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-b,72,366,333,0.8332447653577079,0.8129090221118801,0.020335743245825433,0.0541588353156458,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-c,6,366,340,0.9329527589978162,0.8915740025809851,0.04137875641682839,0.05316612743383143,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-c,24,366,340,0.9040908403197211,0.879540938500102,0.024549901819616464,0.05260825332236327,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-c,48,366,340,0.8805823284152,0.8579881086002843,0.0225942198149141,0.05273536221738165,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2024,fixture-model-c,72,366,327,0.8314683946885651,0.8131498026859391,0.018318592002624354,0.0541588353156458,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-a,6,365,345,0.9442292935025368,0.9131295636011666,0.031099729901366727,0.04994590535906507,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-a,24,365,344,0.9296493970302808,0.8948734269563595,0.034775970073918146,0.053174503503469334,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-a,48,365,344,0.880119076065759,0.8621516161883235,0.017967459877433475,0.05369075874093742,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-a,72,365,331,0.8385431699478634,0.8190304041626651,0.019512765785196506,0.05594880157075483,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-b,6,365,344,0.9381769601041587,0.9144293340667768,0.023747626037378622,0.04994590535906507,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-b,24,365,344,0.9194064123664486,0.8935548214285954,0.025851590937849972,0.053174503503469334,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-b,48,365,343,0.8771638478614593,0.8651666564789133,0.011997191382544382,0.05369075874093742,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-b,72,365,330,0.8148242271204629,0.8237521474290606,-0.008927920308598212,0.05594880157075483,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-c,6,365,337,0.9497452680869339,0.9127042305170914,0.03704103756983991,0.04994590535906507,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-c,24,365,337,0.9208010564566715,0.8920450018275781,0.02875605462909048,0.053174503503469334,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-c,48,365,337,0.8809526499664493,0.8615444626323825,0.019408187334064946,0.05369075874093742,descriptive_synthetic_comparison_not_signal
+temperature,miami-fl,Miami,2025,fixture-model-c,72,365,326,0.8424282048396815,0.8186842506181616,0.023743954221519162,0.05594880157075483,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-a,6,366,346,0.3241256470450213,0.3479406922490663,-0.023815045204044115,0.053347662079554006,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-a,24,366,347,0.33673655329257146,0.3526807860226458,-0.01594423273007358,0.05309776759789985,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-a,48,366,347,0.31364649380109066,0.3442989692036381,-0.030652475402546557,0.054945146062559055,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-a,72,366,334,0.3339071801484228,0.3527692708064745,-0.01886209065805107,0.05528633743020951,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-b,6,366,345,0.3256408533025754,0.34464803380748577,-0.019007180504909512,0.053347662079554006,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-b,24,366,345,0.3196906075155219,0.34782644531341894,-0.028135837797896128,0.05309776759789985,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-b,48,366,346,0.344345681538373,0.3418657166653196,0.002479964873053986,0.054945146062559055,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-b,72,366,333,0.34172434894314596,0.3492848386847005,-0.0075604897415539035,0.05528633743020951,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-c,6,366,340,0.34363139448529184,0.345664490984438,-0.002033096499145471,0.053347662079554006,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-c,24,366,340,0.3512247314994429,0.3540762757095348,-0.002851544210091117,0.05309776759789985,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-c,48,366,340,0.3287769798889645,0.34225377197166446,-0.013476792082699049,0.054945146062559055,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2024,fixture-model-c,72,366,327,0.343362562751251,0.3517511162666392,-0.008388553515387975,0.05528633743020951,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-a,6,365,345,0.33015472015386316,0.35371558103095074,-0.023560860877086743,0.05226284571321757,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-a,24,365,344,0.3352051162938837,0.35056721334522006,-0.01536209705133577,0.05316817527100836,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-a,48,365,344,0.3498685408803606,0.3663557323083436,-0.01648719142798246,0.05389510386665137,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-a,72,365,331,0.3400247763288547,0.35286047249344216,-0.012835696164586572,0.054940862674518295,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-b,6,365,344,0.3457106045546753,0.35519532687016997,-0.009484722315493958,0.05226284571321757,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-b,24,365,344,0.33100143791222375,0.3459234182514054,-0.01492198033918095,0.05316817527100836,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-b,48,365,343,0.3496216226718586,0.3636091167120395,-0.013987494040180315,0.05389510386665137,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-b,72,365,330,0.33455328322872835,0.34923148796558134,-0.014678204736852055,0.054940862674518295,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-c,6,365,337,0.3541690612522108,0.3520571194827143,0.0021119417694973335,0.05226284571321757,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-c,24,365,337,0.34119048613968295,0.3488130400051664,-0.007622553865482893,0.05316817527100836,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-c,48,365,337,0.3458049598537629,0.3627062307563757,-0.01690127090261236,0.05389510386665137,descriptive_synthetic_comparison_not_signal
+temperature,minneapolis-mn,Minneapolis,2025,fixture-model-c,72,365,326,0.3370865357503634,0.3480470311797825,-0.010960495429418316,0.054940862674518295,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-a,6,366,346,0.427169732128533,0.4417847370064946,-0.014615004877961227,0.05177176984845158,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-a,24,366,347,0.4457881718549957,0.4454192255775538,0.0003689462774418335,0.054736400847252405,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-a,48,366,347,0.42860299442561184,0.4359797615760217,-0.007376767150409984,0.054501955908973124,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-a,72,366,334,0.44093191226642703,0.44304397177360977,-0.0021120595071825936,0.05625664820797003,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-b,6,366,345,0.4411037250474413,0.44415590015813017,-0.0030521751106885727,0.05177176984845158,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-b,24,366,345,0.4394109284613273,0.44659944268997176,-0.007188514228644045,0.054736400847252405,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-b,48,366,346,0.4351628233752039,0.43913038412912897,-0.00396756075392508,0.054501955908973124,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-b,72,366,333,0.4220078680375964,0.44796901845209686,-0.025961150414499944,0.05625664820797003,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-c,6,366,340,0.45055637375300844,0.44512245968023184,0.005433914072777328,0.05177176984845158,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-c,24,366,340,0.43153905451904384,0.4434312018782868,-0.011892147359242766,0.054736400847252405,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-c,48,366,340,0.4221358542198608,0.43158516296506577,-0.009449308745205129,0.054501955908973124,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2024,fixture-model-c,72,366,327,0.4362151509368719,0.4423955390760991,-0.006180388139226997,0.05625664820797003,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-a,6,365,345,0.4251677716211438,0.43694269085064275,-0.011774919229498635,0.05153471913452675,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-a,24,365,344,0.43140623673443895,0.4476223511517473,-0.016216114417307425,0.053289179909899016,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-a,48,365,344,0.4329660389443044,0.4396474101974086,-0.006681371253103607,0.05395765749954344,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-a,72,365,331,0.44637432965628426,0.4383743977531365,0.007999931903147807,0.05533807127421458,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-b,6,365,344,0.43744080539948815,0.4395520035820845,-0.0021111981825961356,0.05153471913452675,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-b,24,365,344,0.43023980394609834,0.44716046126896575,-0.0169206573228667,0.053289179909899016,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-b,48,365,343,0.44745236232237057,0.4390606138370081,0.008391748485362832,0.05395765749954344,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-b,72,365,330,0.44162612838204884,0.43992022976224404,0.0017058986198051017,0.05533807127421458,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-c,6,365,337,0.4413804054278005,0.43538784932649605,0.005992556101304995,0.05153471913452675,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-c,24,365,337,0.44550251364249904,0.4443196316543211,0.0011828819881784193,0.053289179909899016,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-c,48,365,337,0.4272199243168796,0.4378608956807982,-0.010640971363918107,0.05395765749954344,descriptive_synthetic_comparison_not_signal
+temperature,new-york-ny,New York,2025,fixture-model-c,72,365,326,0.43372222063036864,0.4339232988725972,-0.00020107824222821575,0.05533807127421458,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-a,6,366,346,0.720062939159415,0.7145672667515938,0.00549567240781965,0.05228564605119742,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-a,24,366,347,0.730611511144015,0.7257716575062817,0.004839853637731067,0.053997180764292094,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-a,48,366,347,0.7327744144124915,0.7067110469801702,0.02606336743231973,0.056543507313590036,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-a,72,366,334,0.693505481179057,0.6937997658433611,-0.00029428466430522424,0.055980150927898265,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-b,6,366,345,0.7296065518218953,0.7148849510920784,0.014721600729815034,0.05228564605119742,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-b,24,366,345,0.7404313510036797,0.7267266184788749,0.01370473252480256,0.053997180764292094,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-b,48,366,346,0.7166220761055434,0.7077251083671275,0.008896967738414552,0.056543507313590036,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-b,72,366,333,0.714862689684337,0.6942075593463513,0.020655130337984693,0.055980150927898265,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-c,6,366,340,0.744582303633927,0.7167091133922509,0.027873190241674273,0.05228564605119742,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-c,24,366,340,0.7516448256421183,0.727353775994703,0.024291049647413222,0.053997180764292094,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-c,48,366,340,0.7218545181502218,0.7042450732523389,0.017609444897882125,0.056543507313590036,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2024,fixture-model-c,72,366,327,0.7081334515025467,0.6917878307629851,0.01634562073956062,0.055980150927898265,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-a,6,365,345,0.7420158496099577,0.7269416764197699,0.01507417319018577,0.05349732835066092,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-a,24,365,344,0.7325479066368735,0.726157272718515,0.006390633918355976,0.05373095079827846,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-a,48,365,344,0.7217318712628917,0.7159010261189224,0.0058308451439675855,0.054469322744751164,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-a,72,365,331,0.719084913153919,0.7088733832646735,0.010211529889244626,0.055131740438312045,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-b,6,365,344,0.7493707543197887,0.726168182660939,0.023202571658847794,0.05349732835066092,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-b,24,365,344,0.7513228498946039,0.7236182239740399,0.027704625920561523,0.05373095079827846,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-b,48,365,343,0.7279837080789762,0.7141414536495746,0.013842254429400026,0.054469322744751164,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-b,72,365,330,0.7120212924741983,0.7060763636880257,0.005944928786171974,0.055131740438312045,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-c,6,365,337,0.7424136987636181,0.721620634697065,0.020793064066551244,0.05349732835066092,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-c,24,365,337,0.7436154609610595,0.7223697174833804,0.02124574347767663,0.05373095079827846,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-c,48,365,337,0.7338328821447808,0.7082966518612536,0.025536230283525554,0.054469322744751164,descriptive_synthetic_comparison_not_signal
+temperature,phoenix-az,Phoenix,2025,fixture-model-c,72,365,326,0.7234226899929576,0.703086705717674,0.02033598427528315,0.055131740438312045,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-a,6,366,346,0.30421408936072675,0.3328184600028237,-0.028604370642096213,0.05479013439686152,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-a,24,366,347,0.3434158875597196,0.361154484922261,-0.017738597362540763,0.05439100851978901,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-a,48,366,347,0.3488799319218128,0.36498794038893656,-0.016108008467123593,0.056361031592772025,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-a,72,366,334,0.3449098402074544,0.35758406169013235,-0.01267422148267781,0.05566951122632818,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-b,6,366,345,0.31537253469266247,0.33355648127697235,-0.018183946584309062,0.05479013439686152,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-b,24,366,345,0.34890123447280946,0.359730148718149,-0.01082891424533893,0.05439100851978901,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-b,48,366,346,0.3472608823482831,0.36669371176751037,-0.019432829419227148,0.056361031592772025,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-b,72,366,333,0.3539502287292658,0.3555648417577896,-0.0016146130285242092,0.05566951122632818,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-c,6,366,340,0.33093993053295134,0.33113192434111915,-0.00019199380816708336,0.05479013439686152,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-c,24,366,340,0.354807444001791,0.36114518785389876,-0.006337743852107381,0.05439100851978901,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-c,48,366,340,0.37248114786559666,0.3656955050985896,0.006785642767007125,0.056361031592772025,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2024,fixture-model-c,72,366,327,0.37624426184655246,0.358885649296824,0.017358612549728404,0.05566951122632818,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-a,6,365,345,0.29025389718505773,0.3175181895826496,-0.02726429239759114,0.05410870747807818,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-a,24,365,344,0.32337701605028957,0.33605620509869694,-0.01267918904840702,0.054422959057023976,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-a,48,365,344,0.3310041254940611,0.3466921589850899,-0.015688033491028576,0.05577300745293001,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-a,72,365,331,0.34761792611043474,0.3804811907898748,-0.0328632646794397,0.056147572197136945,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-b,6,365,344,0.3024057030495808,0.3207081489252406,-0.018302445875658893,0.05410870747807818,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-b,24,365,344,0.32120431084635803,0.33867185681800566,-0.017467545971647288,0.054422959057023976,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-b,48,365,343,0.35139423929819097,0.34639460664406946,0.004999632654121729,0.05577300745293001,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-b,72,365,330,0.38195140887062196,0.37836220591980313,0.0035892029508191327,0.056147572197136945,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-c,6,365,337,0.3174238746423377,0.31810669006436565,-0.0006828154220273504,0.05410870747807818,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-c,24,365,337,0.3340824740773871,0.33772743889016377,-0.003644964812776495,0.054422959057023976,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-c,48,365,337,0.340821254780433,0.34766914625420925,-0.006847891473776236,0.05577300745293001,descriptive_synthetic_comparison_not_signal
+temperature,seattle-wa,Seattle,2025,fixture-model-c,72,365,326,0.3945111042613379,0.3801447920080176,0.014366312253320737,0.056147572197136945,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-a,6,366,346,0.07211971553855485,0.10738475948325425,-0.03526504394469947,0.05248523335413167,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-a,24,366,347,0.10826291902574446,0.13850996857177172,-0.03024704954602709,0.052443057134779925,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-a,48,366,347,0.1593245645602506,0.1892908706889229,-0.02996630612867259,0.05514961552843983,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-a,72,366,334,0.22198721152128784,0.2489688867867905,-0.026981675265502943,0.056357105443520274,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-b,6,366,345,0.07609900049446015,0.10902762031193204,-0.03292861981747145,0.05248523335413167,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-b,24,366,345,0.11078435673949168,0.13909585757969312,-0.028311500840201252,0.052443057134779925,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-b,48,366,346,0.18097429982718008,0.1913330308525669,-0.01035873102538707,0.05514961552843983,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-b,72,366,333,0.251291100431718,0.24886041319867405,0.0024306872330437496,0.056357105443520274,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-c,6,366,340,0.07770517519292389,0.1097661217336721,-0.032060946540748037,0.05248523335413167,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-c,24,366,340,0.12959183883090802,0.13905578543820965,-0.009463946607301587,0.052443057134779925,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-c,48,366,340,0.1803587470027023,0.1924630622925772,-0.012104315289875099,0.05514961552843983,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2024,fixture-model-c,72,366,327,0.2489585765840393,0.2505165097858562,-0.0015579332018171579,0.056357105443520274,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-a,6,365,345,0.06176524828966609,0.10437913791648598,-0.042613889626820126,0.053176211857287436,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-a,24,365,344,0.0943554034625504,0.13317424581812656,-0.03881884235557585,0.05348677100043967,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-a,48,365,344,0.16739226923606063,0.19074992924850795,-0.023357660012447677,0.056688408454828254,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-a,72,365,331,0.22250707230407904,0.23097386957565236,-0.008466797271573671,0.05592380047201111,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-b,6,365,344,0.06474594936731311,0.10086276118288663,-0.0361168118155736,0.053176211857287436,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-b,24,365,344,0.10794505875503278,0.13280196564873317,-0.024856906893700303,0.05348677100043967,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-b,48,365,343,0.17182014509911772,0.19108789289685726,-0.01926774779773995,0.056688408454828254,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-b,72,365,330,0.22408621891917638,0.22899438311265782,-0.004908164193481519,0.05592380047201111,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-c,6,365,337,0.09091300408657343,0.101877297551777,-0.010964293465203227,0.053176211857287436,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-c,24,365,337,0.12444691561666356,0.13332640845180185,-0.00887949283513811,0.05348677100043967,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-c,48,365,337,0.1861443593017922,0.1900832722806687,-0.003938912978876645,0.056688408454828254,descriptive_synthetic_comparison_not_signal
+wind,atlanta-ga,Atlanta,2025,fixture-model-c,72,365,326,0.2365468236492986,0.2268140241891609,0.00973279946013773,0.05592380047201111,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-a,6,366,346,0.11618810365778515,0.16072768637834278,-0.04453958272055732,0.05255219593798767,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-a,24,366,347,0.16402392379606048,0.1982820304008451,-0.03425810660478501,0.05489628321732598,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-a,48,366,347,0.21686373312064172,0.23999836170501906,-0.023134628584377502,0.05600813758116847,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-a,72,366,334,0.2746074033704149,0.29794919898140587,-0.023341795610991048,0.05616624072033798,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-b,6,366,345,0.13677516949243032,0.16136266836525281,-0.024587498872822557,0.05255219593798767,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-b,24,366,345,0.16634277313797804,0.19922919740046327,-0.03288642426248559,0.05489628321732598,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-b,48,366,346,0.21110460498732045,0.23773050618570868,-0.02662590119838825,0.05600813758116847,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-b,72,366,333,0.2769398026107753,0.3004375542770482,-0.023497751666272895,0.05616624072033798,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-c,6,366,340,0.14950984723892255,0.16068632108577482,-0.011176473846852596,0.05255219593798767,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-c,24,366,340,0.20511279783955613,0.19772746186858245,0.007385335970973363,0.05489628321732598,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-c,48,366,340,0.24814324040891703,0.2400055509759064,0.008137689433010516,0.05600813758116847,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2024,fixture-model-c,72,366,327,0.30732721165533755,0.29941746163734534,0.007909750017992262,0.05616624072033798,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-a,6,365,345,0.1181050371547819,0.15503335333404997,-0.036928316179268034,0.05252786679070174,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-a,24,365,344,0.15819865912718398,0.20303881941750146,-0.04484016029031804,0.05535736612361131,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-a,48,365,344,0.20541282384278273,0.2368721613618906,-0.03145933751910796,0.057348486742284425,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-a,72,365,331,0.2546039617356133,0.26880930431526323,-0.014205342579649899,0.057240446879712886,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-b,6,365,344,0.13283387677164757,0.15971141516233253,-0.026877538390685584,0.05252786679070174,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-b,24,365,344,0.19099007694474526,0.2070149191084991,-0.016024842163754258,0.05535736612361131,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-b,48,365,343,0.22154297168187015,0.24036705844294162,-0.018824086761071373,0.057348486742284425,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-b,72,365,330,0.2867358511141378,0.2723154577762862,0.0144203933378517,0.057240446879712886,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-c,6,365,337,0.1341338794374147,0.15523630003021527,-0.021102420592801072,0.05252786679070174,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-c,24,365,337,0.19524163011077503,0.20374729991650303,-0.00850566980572813,0.05535736612361131,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-c,48,365,337,0.2722879862196603,0.23771954997517292,0.03456843624448737,0.057348486742284425,descriptive_synthetic_comparison_not_signal
+wind,chicago-il,Chicago,2025,fixture-model-c,72,365,326,0.2734106039399561,0.2689996073346158,0.00441099660534067,0.057240446879712886,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-a,6,366,346,0.07659783321366284,0.12498663421425257,-0.04838880100058951,0.05319729747514919,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-a,24,366,347,0.12952819893458764,0.1605781187190203,-0.03104991978443261,0.055026942760610785,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-a,48,366,347,0.19984785511649045,0.21591224721895796,-0.016064392102467663,0.05517561949282803,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-a,72,366,334,0.2448020085131695,0.2551887861593054,-0.010386777646135803,0.056392166752292174,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-b,6,366,345,0.09827254587771304,0.1264590706331778,-0.028186524755464477,0.05319729747514919,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-b,24,366,345,0.141436335472586,0.16046115121572446,-0.019024815743138548,0.055026942760610785,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-b,48,366,346,0.20119325642882796,0.2162134855442455,-0.015020229115417463,0.05517561949282803,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-b,72,366,333,0.22793833900150978,0.25519112599797317,-0.027252786996463354,0.056392166752292174,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-c,6,366,340,0.10255586502169078,0.1219266917924424,-0.019370826770751394,0.05319729747514919,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-c,24,366,340,0.15831305357413056,0.15437430473705935,0.003938748837070999,0.055026942760610785,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-c,48,366,340,0.20315521448757198,0.21493604387789092,-0.011780829390319164,0.05517561949282803,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2024,fixture-model-c,72,366,327,0.2820990892343061,0.2538465282060361,0.028252561028270628,0.056392166752292174,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-a,6,365,345,0.08940846674183897,0.1280014558177211,-0.03859298907588179,0.05395216663921654,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-a,24,365,344,0.10531543990627257,0.15732468392335194,-0.05200924401707931,0.05442818548562508,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-a,48,365,344,0.17185328316986326,0.2009209055099703,-0.029067622340107402,0.05444354305928036,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-a,72,365,331,0.2416771807290012,0.2479687053180103,-0.006291524589009052,0.05490636791656136,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-b,6,365,344,0.09081691171291971,0.12679700432564806,-0.035980092612727985,0.05395216663921654,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-b,24,365,344,0.13841296782022852,0.15572529651753014,-0.017312328697302194,0.05442818548562508,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-b,48,365,343,0.1936952353266109,0.1998072971093375,-0.0061120617827266095,0.05444354305928036,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-b,72,365,330,0.23870612715675296,0.24731196265874908,-0.008605835501996293,0.05490636791656136,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-c,6,365,337,0.10386060096504077,0.1272306184303037,-0.023370017465262634,0.05395216663921654,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-c,24,365,337,0.15122332318673065,0.15302891478858943,-0.0018055916018592062,0.05442818548562508,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-c,48,365,337,0.2166965341798957,0.19721699956233402,0.019479534617561613,0.05444354305928036,descriptive_synthetic_comparison_not_signal
+wind,dallas-tx,Dallas,2025,fixture-model-c,72,365,326,0.24430481041181973,0.24642664850254897,-0.0021218380907293464,0.05490636791656136,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-a,6,366,346,0.11946336610156233,0.15851395168355717,-0.039050585581994784,0.05467858252377207,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-a,24,366,347,0.1667630724587076,0.20602338783029134,-0.03926031537158399,0.054510479959832284,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-a,48,366,347,0.22928407353842456,0.2490196462828725,-0.0197355727444483,0.05694269553024596,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-a,72,366,334,0.26032438824358695,0.29271484896924854,-0.032390460725661825,0.05695940021419734,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-b,6,366,345,0.13422610107746288,0.15409881606733722,-0.019872714989874283,0.05467858252377207,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-b,24,366,345,0.1874403460824012,0.20165008732525677,-0.014209741242855876,0.054510479959832284,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-b,48,366,346,0.25020348308414686,0.24811625769230589,0.002087225391841036,0.05694269553024596,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-b,72,366,333,0.2855526243792785,0.2880245750640556,-0.002471950684776904,0.05695940021419734,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-c,6,366,340,0.14594169799471052,0.15381457852514308,-0.007872880530432507,0.05467858252377207,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-c,24,366,340,0.1946810239394937,0.20059335468915315,-0.005912330749659728,0.054510479959832284,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-c,48,366,340,0.25863725199324955,0.24984884079298295,0.008788411200266393,0.05694269553024596,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2024,fixture-model-c,72,366,327,0.31252407994840153,0.29133316261274017,0.021190917335661544,0.05695940021419734,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-a,6,365,345,0.1253769686720278,0.1618134180348814,-0.0364364493628537,0.05341001406039874,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-a,24,365,344,0.15514110066517076,0.18263024125120045,-0.027489140586030185,0.054297199708582204,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-a,48,365,344,0.18319181953233413,0.21997990428912925,-0.03678808475679549,0.05649789263782071,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-a,72,365,331,0.265556344530136,0.2741681631784594,-0.008611818648323562,0.056718797941645645,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-b,6,365,344,0.14149882052317964,0.1649361266218807,-0.023437306098701448,0.05341001406039874,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-b,24,365,344,0.16860860219749438,0.18478330076411054,-0.01617469856661649,0.054297199708582204,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-b,48,365,343,0.22422599857723421,0.2212870821172535,0.002938916459980573,0.05649789263782071,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-b,72,365,330,0.2776645436536808,0.27671014767278707,0.0009543959808935904,0.056718797941645645,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-c,6,365,337,0.14660384424275108,0.16043547960681115,-0.013831635364060478,0.05341001406039874,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-c,24,365,337,0.17869420954101733,0.1802237332205552,-0.0015295236795384224,0.054297199708582204,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-c,48,365,337,0.23271436950827998,0.22015813489921998,0.012556234609059842,0.05649789263782071,descriptive_synthetic_comparison_not_signal
+wind,denver-co,Denver,2025,fixture-model-c,72,365,326,0.2732417115345543,0.2693415802046447,0.003900131329909551,0.056718797941645645,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-a,6,366,346,0.060564491053729554,0.09141699379327337,-0.030852502739543965,0.05281025434891649,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-a,24,366,347,0.0694228142898941,0.11442236670597038,-0.044999552416076366,0.052596336467510885,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-a,48,366,347,0.11845069133205467,0.1537472537521055,-0.035296562420050755,0.0544031772384646,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-a,72,366,334,0.19621155319579928,0.1996409699753474,-0.0034294167795484317,0.05611968721185224,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-b,6,366,345,0.05160046866132851,0.09215112900356547,-0.04055066034223739,0.05281025434891649,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-b,24,366,345,0.08994551671246014,0.1160119066739029,-0.026066389961442414,0.052596336467510885,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-b,48,366,346,0.14481155499169834,0.15355526667932884,-0.008743711687630766,0.0544031772384646,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-b,72,366,333,0.17033139983906506,0.19746288655945793,-0.027131486720393002,0.05611968721185224,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-c,6,366,340,0.07452474227896856,0.09198896804741671,-0.017464225768447948,0.05281025434891649,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-c,24,366,340,0.11343312681226848,0.115921010951517,-0.002487884139248419,0.052596336467510885,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-c,48,366,340,0.16329798708430168,0.15853509349926667,0.004762893585034626,0.0544031772384646,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2024,fixture-model-c,72,366,327,0.205418938089626,0.1978585382474774,0.007560399842148429,0.05611968721185224,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-a,6,365,345,0.045420370990731734,0.08604489492687009,-0.04062452393613883,0.05225681324863816,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-a,24,365,344,0.07022203452041248,0.10795304107154254,-0.03773100655112992,0.05290607724117466,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-a,48,365,344,0.12239746953879084,0.15349091055287492,-0.03109344101408409,0.05514339552402239,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-a,72,365,331,0.17128001494311934,0.19136830137771701,-0.020088286434597962,0.05531650564228662,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-b,6,365,344,0.048826339007656275,0.08808584295074073,-0.03925950394308476,0.05225681324863816,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-b,24,365,344,0.07410565872006482,0.10805759065155109,-0.03395193193148632,0.05290607724117466,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-b,48,365,343,0.15071422838782095,0.15566642153311316,-0.004952193145292417,0.05514339552402239,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-b,72,365,330,0.18136006420084128,0.1922714852435798,-0.010911421042738444,0.05531650564228662,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-c,6,365,337,0.05148851773295129,0.08713655732421843,-0.035648039591267444,0.05225681324863816,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-c,24,365,337,0.09338450133951279,0.10898183530335291,-0.015597333963839775,0.05290607724117466,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-c,48,365,337,0.1582639435510548,0.15328640597335633,0.0049775375776984,0.05514339552402239,descriptive_synthetic_comparison_not_signal
+wind,los-angeles-ca,Los Angeles,2025,fixture-model-c,72,365,326,0.2027858434873429,0.19257487733887058,0.01021096614847229,0.05531650564228662,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-a,6,366,346,0.11407432011329374,0.14984897755048276,-0.03577465743718858,0.05189002965691309,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-a,24,366,347,0.15303584202294973,0.1855103222167115,-0.03247448019376233,0.05599857734027276,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-a,48,366,347,0.20545764576240869,0.228995790184594,-0.02353814442218564,0.05376903236849699,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-a,72,366,334,0.2534026319254217,0.2656251628186941,-0.012222530893272663,0.0557041894276199,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-b,6,366,345,0.11722857442216723,0.14904174485991714,-0.03181317043774959,0.05189002965691309,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-b,24,366,345,0.1577268241249544,0.18632624174845341,-0.028599417623499237,0.05599857734027276,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-b,48,366,346,0.21804230851725817,0.2248160230953212,-0.006773714578063257,0.05376903236849699,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-b,72,366,333,0.242099442314183,0.2616989627559857,-0.01959952044180275,0.0557041894276199,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-c,6,366,340,0.13189437852392635,0.1488673995783905,-0.01697302105446418,0.05189002965691309,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-c,24,366,340,0.19595162849044037,0.18701476442971768,0.008936864060722407,0.05599857734027276,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-c,48,366,340,0.22145144584500953,0.22808546459599371,-0.006634018750984525,0.05376903236849699,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2024,fixture-model-c,72,366,327,0.26063885460794367,0.25979800181444357,0.0008408527935000287,0.0557041894276199,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-a,6,365,345,0.08100196260295535,0.12699154192767173,-0.04598957932471605,0.05398665672230688,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-a,24,365,344,0.13516353184864294,0.16558542162642692,-0.030421889777784063,0.05489872825871981,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-a,48,365,344,0.19177199535040554,0.2226369484568539,-0.03086495310644835,0.05640493415291641,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-a,72,365,331,0.23592530879402293,0.26371266639147256,-0.027787357597449915,0.05764976086353313,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-b,6,365,344,0.08431523160312585,0.1239862088303041,-0.039670977227178154,0.05398665672230688,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-b,24,365,344,0.14820324479859484,0.16103261867731103,-0.012829373878716369,0.05489872825871981,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-b,48,365,343,0.21518816269503319,0.22014403193701862,-0.004955869241985393,0.05640493415291641,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-b,72,365,330,0.23001275743456628,0.26105808827395155,-0.031045330839385463,0.05764976086353313,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-c,6,365,337,0.10283492781431147,0.1211180991131902,-0.018283171298878513,0.05398665672230688,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-c,24,365,337,0.1557090754538906,0.15631116208186072,-0.0006020866279704152,0.05489872825871981,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-c,48,365,337,0.21414330431750286,0.2172572696805882,-0.00311396536308538,0.05640493415291641,descriptive_synthetic_comparison_not_signal
+wind,miami-fl,Miami,2025,fixture-model-c,72,365,326,0.28407218060285594,0.26083924445324386,0.023232936149612124,0.05764976086353313,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-a,6,366,346,0.0759104065109883,0.1183002420475935,-0.042389835536604914,0.053240137197530006,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-a,24,366,347,0.12558893777342248,0.15722225276092358,-0.03163331498750116,0.05456496762715174,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-a,48,366,347,0.19782887288610468,0.2111548921301701,-0.013326019244065583,0.05611569489522944,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-a,72,366,334,0.2538685903681253,0.2600192548745946,-0.006150664506469221,0.05451348903712774,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-b,6,366,345,0.0887651025628196,0.11563004293534723,-0.02686494037252741,0.053240137197530006,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-b,24,366,345,0.12399241942586596,0.15488905183464513,-0.030896632408779004,0.05456496762715174,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-b,48,366,346,0.17822075908435583,0.20441254857229157,-0.026191789487936157,0.05611569489522944,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-b,72,366,333,0.25588561281714045,0.2514525761817012,0.004433036635439421,0.05451348903712774,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-c,6,366,340,0.10347273780500281,0.11861630189486586,-0.015143564089862917,0.053240137197530006,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-c,24,366,340,0.1508500287873806,0.15946554335863466,-0.008615514571254432,0.05456496762715174,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-c,48,366,340,0.2201417073265383,0.2092275949035151,0.010914112423023141,0.05611569489522944,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2024,fixture-model-c,72,366,327,0.2522258631315789,0.2596006746339646,-0.0073748115023852985,0.05451348903712774,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-a,6,365,345,0.10285285334522852,0.14948191006468514,-0.04662905671945637,0.052745623812855795,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-a,24,365,344,0.15606259432463476,0.18586274421167662,-0.029800149887042583,0.054725181456444415,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-a,48,365,344,0.20305360508202067,0.23295781342574032,-0.029904208343719856,0.0569352649859778,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-a,72,365,331,0.24417879713530927,0.2728711984372227,-0.028692401301913407,0.05622106279443728,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-b,6,365,344,0.1215377007717674,0.14757801834073547,-0.02604031756896824,0.052745623812855795,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-b,24,365,344,0.1654074921491979,0.18531837864828302,-0.019910886499085508,0.054725181456444415,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-b,48,365,343,0.21362331411057606,0.23151295476873412,-0.017889640658158335,0.0569352649859778,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-b,72,365,330,0.25830217628715696,0.27430298473810727,-0.016000808450950064,0.05622106279443728,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-c,6,365,337,0.1416992744115921,0.1513402731770603,-0.009640998765468586,0.052745623812855795,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-c,24,365,337,0.17809437205690007,0.18737566879603743,-0.00928129673913797,0.054725181456444415,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-c,48,365,337,0.23871752442903257,0.2335469545671658,0.005170569861866608,0.0569352649859778,descriptive_synthetic_comparison_not_signal
+wind,minneapolis-mn,Minneapolis,2025,fixture-model-c,72,365,326,0.2899716430920046,0.2754588986018232,0.014512744490181643,0.05622106279443728,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-a,6,366,346,0.09275685884800237,0.1326868450578652,-0.03992998620986242,0.05335434749644275,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-a,24,366,347,0.14215808135529195,0.1721470389309014,-0.029988957575609605,0.05472640993176316,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-a,48,366,347,0.19593561871593734,0.22462378681227083,-0.02868816809633388,0.055494633027538154,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-a,72,366,334,0.24140428566371433,0.2572264356565549,-0.015822149992840977,0.05554500782077245,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-b,6,366,345,0.10366552746493668,0.13456787003299733,-0.030902342568060338,0.05335434749644275,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-b,24,366,345,0.14332205421242972,0.17582090889618784,-0.03249885468375839,0.05472640993176316,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-b,48,366,346,0.21468177077287806,0.22286403864170978,-0.008182267868832084,0.055494633027538154,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-b,72,366,333,0.24785468755807663,0.2575249755631778,-0.009670288005101646,0.05554500782077245,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-c,6,366,340,0.1254135443498757,0.1342906550393531,-0.008877110689477266,0.05335434749644275,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-c,24,366,340,0.16372580020495175,0.17127762128977037,-0.007551821084818847,0.05472640993176316,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-c,48,366,340,0.2223220707422993,0.22606124665406616,-0.003739175911766891,0.055494633027538154,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2024,fixture-model-c,72,366,327,0.25720888645698164,0.2575799228562848,-0.00037103639930384237,0.05554500782077245,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-a,6,365,345,0.07348884685098236,0.10886018655060185,-0.035371339699619614,0.053158004473838644,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-a,24,365,344,0.10551487999587385,0.13959263111347348,-0.034077751117599704,0.0551801822204492,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-a,48,365,344,0.1555798351704867,0.1872138455123479,-0.03163401034186133,0.05438323311670775,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-a,72,365,331,0.19740127323468282,0.2360903845014709,-0.03868911126678855,0.057093656703116086,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-b,6,365,344,0.0794086938151705,0.1049457970555074,-0.0255371032403368,0.053158004473838644,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-b,24,365,344,0.1265382326651979,0.1367333931664363,-0.010195160501238398,0.0551801822204492,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-b,48,365,343,0.17368741295537593,0.1839405333440875,-0.010253120388711805,0.05438323311670775,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-b,72,365,330,0.23537767401855514,0.23132093709624718,0.00405673692230782,0.057093656703116086,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-c,6,365,337,0.08929683483874426,0.1089435754846312,-0.019646740645886854,0.053158004473838644,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-c,24,365,337,0.12658967913378777,0.13857191943114117,-0.011982240297353525,0.0551801822204492,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-c,48,365,337,0.17954283597409232,0.18038489589262352,-0.0008420599185312924,0.05438323311670775,descriptive_synthetic_comparison_not_signal
+wind,new-york-ny,New York,2025,fixture-model-c,72,365,326,0.226624822929653,0.23406837442791303,-0.007443551498260142,0.057093656703116086,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-a,6,366,346,0.07246308593846652,0.10764788053514218,-0.0351847945966758,0.05233083610625171,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-a,24,366,347,0.0935698234288478,0.13290390818490463,-0.039334084756056785,0.05342383126220145,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-a,48,366,347,0.1468257573238332,0.18547436458382746,-0.038648607259994416,0.055848840774193144,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-a,72,366,334,0.20790757122106107,0.22191094566036904,-0.014003374439308353,0.055917556821552424,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-b,6,366,345,0.08132133624939913,0.10879589925927062,-0.027474563009871604,0.05233083610625171,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-b,24,366,345,0.10470397105816628,0.13266534808546743,-0.027961377027301098,0.05342383126220145,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-b,48,366,346,0.18312593277582084,0.1878379079265952,-0.0047119751507744565,0.055848840774193144,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-b,72,366,333,0.19866838741061024,0.22486098558296064,-0.026192598172350624,0.055917556821552424,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-c,6,366,340,0.07337517336536069,0.10646046035412357,-0.03308528698876302,0.05233083610625171,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-c,24,366,340,0.12318754786739874,0.12904747551486356,-0.005859927647464709,0.05342383126220145,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-c,48,366,340,0.1892615208602359,0.1852968251322937,0.00396469572794233,0.055848840774193144,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2024,fixture-model-c,72,366,327,0.23574096225084043,0.22198463464189452,0.013756327608945655,0.055917556821552424,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-a,6,365,345,0.06054813152826646,0.09687470367831648,-0.03632657215005019,0.051792747876399696,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-a,24,365,344,0.0820036917693378,0.1280723247779128,-0.046068633008574826,0.05332241649206839,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-a,48,365,344,0.13645346029294816,0.16822913989864782,-0.031775679605699936,0.05376805786712895,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-a,72,365,331,0.208821630186167,0.22019622777648906,-0.011374597590322595,0.055902444733560604,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-b,6,365,344,0.05680210208298728,0.09474379099316056,-0.0379416889101734,0.051792747876399696,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-b,24,365,344,0.10383668238738344,0.12494815539182715,-0.021111473004443503,0.05332241649206839,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-b,48,365,343,0.14598411548948048,0.1651207036184106,-0.019136588128930324,0.05376805786712895,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-b,72,365,330,0.19686245670497846,0.216268680478891,-0.01940622377391272,0.055902444733560604,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-c,6,365,337,0.07461927802785763,0.0961060903903265,-0.02148681236246879,0.051792747876399696,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-c,24,365,337,0.1148603358456657,0.1289656148944338,-0.014105279048768082,0.05332241649206839,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-c,48,365,337,0.15908063792438096,0.1680963287457736,-0.009015690821392778,0.05376805786712895,descriptive_synthetic_comparison_not_signal
+wind,phoenix-az,Phoenix,2025,fixture-model-c,72,365,326,0.19705392230394458,0.2166160517538726,-0.01956212944992832,0.055902444733560604,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-a,6,366,346,0.07328498643757297,0.11261606830846689,-0.0393310818708938,0.052632997887409445,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-a,24,366,347,0.10864491464745878,0.1421423383313306,-0.033497423683871784,0.053785788386524175,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-a,48,366,347,0.16945994835107317,0.20217215065060362,-0.032712202299530785,0.05489744214227961,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-a,72,366,334,0.21988280741422353,0.2339489703548167,-0.014066162940593067,0.056998104033608436,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-b,6,366,345,0.07751552080128811,0.11244582342568535,-0.03493030262439717,0.052632997887409445,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-b,24,366,345,0.1345020643329129,0.1420024659461147,-0.007500401613201946,0.053785788386524175,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-b,48,366,346,0.18354006790687963,0.19906461931459477,-0.0155245514077154,0.05489744214227961,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-b,72,366,333,0.2385606208788613,0.2337278913074032,0.0048327295714582,0.056998104033608436,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-c,6,366,340,0.09324339062279488,0.11381310342520115,-0.020569712802405982,0.052632997887409445,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-c,24,366,340,0.11739532199491522,0.1424612758363016,-0.025065953841386334,0.053785788386524175,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-c,48,366,340,0.19561912640286677,0.20261482397495365,-0.006995697572087207,0.05489744214227961,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2024,fixture-model-c,72,366,327,0.23432821567588147,0.2335725508123247,0.0007556648635568417,0.056998104033608436,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-a,6,365,345,0.05904263216669002,0.09938100503479068,-0.040338372868100804,0.05250362745892455,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-a,24,365,344,0.09159132647174767,0.12611985667869127,-0.034528530206943145,0.053206559666646155,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-a,48,365,344,0.12554971435468715,0.16711037073084092,-0.041560656376153894,0.05533444598007201,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-a,72,365,331,0.17000354615561544,0.20972473813224685,-0.0397211919766317,0.055897435670266254,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-b,6,365,344,0.06422985379192647,0.0983523090207313,-0.034122455228804735,0.05250362745892455,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-b,24,365,344,0.10457171402807132,0.12428445898093125,-0.01971274495285978,0.053206559666646155,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-b,48,365,343,0.15730980546661538,0.16615197957491412,-0.008842174108299067,0.05533444598007201,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-b,72,365,330,0.20917915347373486,0.20855554751632516,0.0006236059574095496,0.055897435670266254,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-c,6,365,337,0.08041698451388238,0.10044372740687399,-0.020026742892991188,0.05250362745892455,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-c,24,365,337,0.11755654027759886,0.12757619969727926,-0.010019659419680298,0.053206559666646155,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-c,48,365,337,0.17003541976534095,0.16926668309929638,0.0007687366660441871,0.05533444598007201,descriptive_synthetic_comparison_not_signal
+wind,seattle-wa,Seattle,2025,fixture-model-c,72,365,326,0.2382002617539485,0.2115563139835449,0.026643947770403655,0.055897435670266254,descriptive_synthetic_comparison_not_signal

@@ -1,0 +1,213 @@
+{
+  "cities": [
+    {
+      "city": "Seattle",
+      "city_id": "seattle-wa",
+      "state": "WA",
+      "timezone": "America/Los_Angeles",
+      "us_region": "Pacific Northwest"
+    },
+    {
+      "city": "Los Angeles",
+      "city_id": "los-angeles-ca",
+      "state": "CA",
+      "timezone": "America/Los_Angeles",
+      "us_region": "West"
+    },
+    {
+      "city": "Phoenix",
+      "city_id": "phoenix-az",
+      "state": "AZ",
+      "timezone": "America/Phoenix",
+      "us_region": "Southwest"
+    },
+    {
+      "city": "Denver",
+      "city_id": "denver-co",
+      "state": "CO",
+      "timezone": "America/Denver",
+      "us_region": "Mountain West"
+    },
+    {
+      "city": "Dallas",
+      "city_id": "dallas-tx",
+      "state": "TX",
+      "timezone": "America/Chicago",
+      "us_region": "South"
+    },
+    {
+      "city": "Chicago",
+      "city_id": "chicago-il",
+      "state": "IL",
+      "timezone": "America/Chicago",
+      "us_region": "Midwest"
+    },
+    {
+      "city": "Minneapolis",
+      "city_id": "minneapolis-mn",
+      "state": "MN",
+      "timezone": "America/Chicago",
+      "us_region": "Midwest"
+    },
+    {
+      "city": "Atlanta",
+      "city_id": "atlanta-ga",
+      "state": "GA",
+      "timezone": "America/New_York",
+      "us_region": "Southeast"
+    },
+    {
+      "city": "Miami",
+      "city_id": "miami-fl",
+      "state": "FL",
+      "timezone": "America/New_York",
+      "us_region": "Southeast"
+    },
+    {
+      "city": "New York",
+      "city_id": "new-york-ny",
+      "state": "NY",
+      "timezone": "America/New_York",
+      "us_region": "Northeast"
+    }
+  ],
+  "city_count": 10,
+  "data_file": "synthetic_weather_timeseries.parquet",
+  "date_range_local": {
+    "end": "2025-12-31",
+    "start": "2024-01-01"
+  },
+  "empirical_evidence": false,
+  "event_count": 29240,
+  "events_by_city": {
+    "atlanta-ga": 2924,
+    "chicago-il": 2924,
+    "dallas-tx": 2924,
+    "denver-co": 2924,
+    "los-angeles-ca": 2924,
+    "miami-fl": 2924,
+    "minneapolis-mn": 2924,
+    "new-york-ny": 2924,
+    "phoenix-az": 2924,
+    "seattle-wa": 2924
+  },
+  "events_by_year": {
+    "2024": 14640,
+    "2025": 14600
+  },
+  "family_definitions": {
+    "precipitation": {
+      "base_sigma": 7.0,
+      "threshold": 5.0,
+      "threshold_operator": ">=",
+      "unit": "mm",
+      "variable": "daily_precipitation_total"
+    },
+    "snowfall": {
+      "base_sigma": 4.5,
+      "threshold": 3.0,
+      "threshold_operator": ">=",
+      "unit": "cm",
+      "variable": "daily_snowfall_total"
+    },
+    "temperature": {
+      "base_sigma": 5.5,
+      "threshold": 15.0,
+      "threshold_operator": ">=",
+      "unit": "degC",
+      "variable": "daily_max_temperature"
+    },
+    "wind": {
+      "base_sigma": 5.0,
+      "threshold": 16.0,
+      "threshold_operator": ">=",
+      "unit": "m_per_s",
+      "variable": "daily_max_gust"
+    }
+  },
+  "fixture_status": "synthetic",
+  "generator": "weather-synthetic-v2",
+  "limitations": [
+    "No real venue, forecast provider, station, market, or historical weather data is represented.",
+    "Named US cities identify synthetic cohorts and timezones only; scenario values are hand-authored and are not observed weather or climate normals.",
+    "Probabilities, quotes, outcomes, and cross-family relationships are simulated and are not empirical findings.",
+    "Do not use this fixture to claim source coverage, forecast calibration, predictive skill, or tradeability."
+  ],
+  "live_execution_eligible": false,
+  "live_source_used": false,
+  "negative_control_rows": {
+    "lookahead_negative_control": 5120,
+    "missing_quote_negative_control": 2960,
+    "stale_quote_negative_control": 10640,
+    "timezone_mismatch_negative_control": 2880,
+    "unit_mismatch_negative_control": 3200
+  },
+  "purpose": "pipeline, schema, chart, and failure-mode rehearsal only",
+  "row_count": 350880,
+  "rows_by_family": {
+    "precipitation": 87720,
+    "snowfall": 87720,
+    "temperature": 87720,
+    "wind": 87720
+  },
+  "schema": [
+    "fixture_id",
+    "fixture_status",
+    "source_mode",
+    "source_use_status",
+    "is_empirical",
+    "is_live_execution_eligible",
+    "synthetic_case",
+    "family",
+    "cohort_id",
+    "event_id",
+    "contract_id",
+    "record_type",
+    "year",
+    "city_id",
+    "city",
+    "state",
+    "us_region",
+    "location_mode",
+    "variable",
+    "unit",
+    "forecast_unit",
+    "threshold",
+    "threshold_operator",
+    "location_ref",
+    "timezone",
+    "forecast_timezone",
+    "valid_start_utc",
+    "valid_end_utc",
+    "decision_at_utc",
+    "quote_at_utc",
+    "quote_age_seconds",
+    "quote_type",
+    "yes_bid",
+    "yes_ask",
+    "no_bid",
+    "no_ask",
+    "spread",
+    "forecast_model",
+    "forecast_run_id",
+    "forecast_issued_at_utc",
+    "forecast_probability",
+    "forecast_value",
+    "forecast_uncertainty",
+    "forecast_lead_hours",
+    "alignment_expected_eligible",
+    "synthetic_observed_value",
+    "synthetic_outcome",
+    "outcome_observed_at_utc",
+    "seed"
+  ],
+  "seed": 20261210,
+  "sha256": "08e98da56972b7b42bd8093a7e1410ea0b1823c191aa17c40c85c9da220afead",
+  "snapshot_count": 116960,
+  "source_approval_claimed": false,
+  "source_mode": "synthetic",
+  "years": [
+    2024,
+    2025
+  ]
+}

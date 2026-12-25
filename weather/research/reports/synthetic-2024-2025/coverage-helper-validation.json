@@ -1,0 +1,102 @@
+{
+  "family_count": 4,
+  "helper_reports": [
+    {
+      "backfill_summary_count": 0,
+      "coverage_end": "2025-12-31",
+      "coverage_fraction": 1.0,
+      "coverage_start": "2024-01-01",
+      "data_tier": "synthetic_fixture_rows",
+      "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+      "estimated_bytes": null,
+      "evidence_refs": [
+        "synthetic://weather/fixture-manifest"
+      ],
+      "expected_count": 87720,
+      "family": "precipitation",
+      "family_readiness": "not_assessed",
+      "forecast_vintage_count": 84920,
+      "missing_count": 0,
+      "observed_count": 87720,
+      "outcome_count": 7310,
+      "prospective_summary_count": 0,
+      "quote_count": 28980,
+      "retention_days": null,
+      "status": "blocked_on_rights",
+      "summary_count": 1
+    },
+    {
+      "backfill_summary_count": 0,
+      "coverage_end": "2025-12-31",
+      "coverage_fraction": 1.0,
+      "coverage_start": "2024-01-01",
+      "data_tier": "synthetic_fixture_rows",
+      "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+      "estimated_bytes": null,
+      "evidence_refs": [
+        "synthetic://weather/fixture-manifest"
+      ],
+      "expected_count": 87720,
+      "family": "snowfall",
+      "family_readiness": "not_assessed",
+      "forecast_vintage_count": 84920,
+      "missing_count": 0,
+      "observed_count": 87720,
+      "outcome_count": 7310,
+      "prospective_summary_count": 0,
+      "quote_count": 28980,
+      "retention_days": null,
+      "status": "blocked_on_rights",
+      "summary_count": 1
+    },
+    {
+      "backfill_summary_count": 0,
+      "coverage_end": "2025-12-31",
+      "coverage_fraction": 1.0,
+      "coverage_start": "2024-01-01",
+      "data_tier": "synthetic_fixture_rows",
+      "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+      "estimated_bytes": null,
+      "evidence_refs": [
+        "synthetic://weather/fixture-manifest"
+      ],
+      "expected_count": 87720,
+      "family": "temperature",
+      "family_readiness": "not_assessed",
+      "forecast_vintage_count": 84920,
+      "missing_count": 0,
+      "observed_count": 87720,
+      "outcome_count": 7310,
+      "prospective_summary_count": 0,
+      "quote_count": 28980,
+      "retention_days": null,
+      "status": "blocked_on_rights",
+      "summary_count": 1
+    },
+    {
+      "backfill_summary_count": 0,
+      "coverage_end": "2025-12-31",
+      "coverage_fraction": 1.0,
+      "coverage_start": "2024-01-01",
+      "data_tier": "synthetic_fixture_rows",
+      "denominator_definition": "sum of explicit expected_count across summaries in this family and tier",
+      "estimated_bytes": null,
+      "evidence_refs": [
+        "synthetic://weather/fixture-manifest"
+      ],
+      "expected_count": 87720,
+      "family": "wind",
+      "family_readiness": "not_assessed",
+      "forecast_vintage_count": 84920,
+      "missing_count": 0,
+      "observed_count": 87720,
+      "outcome_count": 7310,
+      "prospective_summary_count": 0,
+      "quote_count": 28980,
+      "retention_days": null,
+      "status": "blocked_on_rights",
+      "summary_count": 1
+    }
+  ],
+  "interpretation": "counts describe fixture completeness only; blocked_on_rights is retained for all real-source use"
+}

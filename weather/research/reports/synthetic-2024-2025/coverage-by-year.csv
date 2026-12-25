@@ -1,0 +1,81 @@
+family,city_id,city,year,synthetic_event_count,synthetic_forecast_snapshot_rows,evidence_class
+precipitation,atlanta-ga,Atlanta,2024,366,4392,synthetic_fixture_only
+precipitation,atlanta-ga,Atlanta,2025,365,4380,synthetic_fixture_only
+precipitation,chicago-il,Chicago,2024,366,4392,synthetic_fixture_only
+precipitation,chicago-il,Chicago,2025,365,4380,synthetic_fixture_only
+precipitation,dallas-tx,Dallas,2024,366,4392,synthetic_fixture_only
+precipitation,dallas-tx,Dallas,2025,365,4380,synthetic_fixture_only
+precipitation,denver-co,Denver,2024,366,4392,synthetic_fixture_only
+precipitation,denver-co,Denver,2025,365,4380,synthetic_fixture_only
+precipitation,los-angeles-ca,Los Angeles,2024,366,4392,synthetic_fixture_only
+precipitation,los-angeles-ca,Los Angeles,2025,365,4380,synthetic_fixture_only
+precipitation,miami-fl,Miami,2024,366,4392,synthetic_fixture_only
+precipitation,miami-fl,Miami,2025,365,4380,synthetic_fixture_only
+precipitation,minneapolis-mn,Minneapolis,2024,366,4392,synthetic_fixture_only
+precipitation,minneapolis-mn,Minneapolis,2025,365,4380,synthetic_fixture_only
+precipitation,new-york-ny,New York,2024,366,4392,synthetic_fixture_only
+precipitation,new-york-ny,New York,2025,365,4380,synthetic_fixture_only
+precipitation,phoenix-az,Phoenix,2024,366,4392,synthetic_fixture_only
+precipitation,phoenix-az,Phoenix,2025,365,4380,synthetic_fixture_only
+precipitation,seattle-wa,Seattle,2024,366,4392,synthetic_fixture_only
+precipitation,seattle-wa,Seattle,2025,365,4380,synthetic_fixture_only
+snowfall,atlanta-ga,Atlanta,2024,366,4392,synthetic_fixture_only
+snowfall,atlanta-ga,Atlanta,2025,365,4380,synthetic_fixture_only
+snowfall,chicago-il,Chicago,2024,366,4392,synthetic_fixture_only
+snowfall,chicago-il,Chicago,2025,365,4380,synthetic_fixture_only
+snowfall,dallas-tx,Dallas,2024,366,4392,synthetic_fixture_only
+snowfall,dallas-tx,Dallas,2025,365,4380,synthetic_fixture_only
+snowfall,denver-co,Denver,2024,366,4392,synthetic_fixture_only
+snowfall,denver-co,Denver,2025,365,4380,synthetic_fixture_only
+snowfall,los-angeles-ca,Los Angeles,2024,366,4392,synthetic_fixture_only
+snowfall,los-angeles-ca,Los Angeles,2025,365,4380,synthetic_fixture_only
+snowfall,miami-fl,Miami,2024,366,4392,synthetic_fixture_only
+snowfall,miami-fl,Miami,2025,365,4380,synthetic_fixture_only
+snowfall,minneapolis-mn,Minneapolis,2024,366,4392,synthetic_fixture_only
+snowfall,minneapolis-mn,Minneapolis,2025,365,4380,synthetic_fixture_only
+snowfall,new-york-ny,New York,2024,366,4392,synthetic_fixture_only
+snowfall,new-york-ny,New York,2025,365,4380,synthetic_fixture_only
+snowfall,phoenix-az,Phoenix,2024,366,4392,synthetic_fixture_only
+snowfall,phoenix-az,Phoenix,2025,365,4380,synthetic_fixture_only
+snowfall,seattle-wa,Seattle,2024,366,4392,synthetic_fixture_only
+snowfall,seattle-wa,Seattle,2025,365,4380,synthetic_fixture_only
+temperature,atlanta-ga,Atlanta,2024,366,4392,synthetic_fixture_only
+temperature,atlanta-ga,Atlanta,2025,365,4380,synthetic_fixture_only
+temperature,chicago-il,Chicago,2024,366,4392,synthetic_fixture_only
+temperature,chicago-il,Chicago,2025,365,4380,synthetic_fixture_only
+temperature,dallas-tx,Dallas,2024,366,4392,synthetic_fixture_only
+temperature,dallas-tx,Dallas,2025,365,4380,synthetic_fixture_only
+temperature,denver-co,Denver,2024,366,4392,synthetic_fixture_only
+temperature,denver-co,Denver,2025,365,4380,synthetic_fixture_only
+temperature,los-angeles-ca,Los Angeles,2024,366,4392,synthetic_fixture_only
+temperature,los-angeles-ca,Los Angeles,2025,365,4380,synthetic_fixture_only
+temperature,miami-fl,Miami,2024,366,4392,synthetic_fixture_only
+temperature,miami-fl,Miami,2025,365,4380,synthetic_fixture_only
+temperature,minneapolis-mn,Minneapolis,2024,366,4392,synthetic_fixture_only
+temperature,minneapolis-mn,Minneapolis,2025,365,4380,synthetic_fixture_only
+temperature,new-york-ny,New York,2024,366,4392,synthetic_fixture_only
+temperature,new-york-ny,New York,2025,365,4380,synthetic_fixture_only
+temperature,phoenix-az,Phoenix,2024,366,4392,synthetic_fixture_only
+temperature,phoenix-az,Phoenix,2025,365,4380,synthetic_fixture_only
+temperature,seattle-wa,Seattle,2024,366,4392,synthetic_fixture_only
+temperature,seattle-wa,Seattle,2025,365,4380,synthetic_fixture_only
+wind,atlanta-ga,Atlanta,2024,366,4392,synthetic_fixture_only
+wind,atlanta-ga,Atlanta,2025,365,4380,synthetic_fixture_only
+wind,chicago-il,Chicago,2024,366,4392,synthetic_fixture_only
+wind,chicago-il,Chicago,2025,365,4380,synthetic_fixture_only
+wind,dallas-tx,Dallas,2024,366,4392,synthetic_fixture_only
+wind,dallas-tx,Dallas,2025,365,4380,synthetic_fixture_only
+wind,denver-co,Denver,2024,366,4392,synthetic_fixture_only
+wind,denver-co,Denver,2025,365,4380,synthetic_fixture_only
+wind,los-angeles-ca,Los Angeles,2024,366,4392,synthetic_fixture_only
+wind,los-angeles-ca,Los Angeles,2025,365,4380,synthetic_fixture_only
+wind,miami-fl,Miami,2024,366,4392,synthetic_fixture_only
+wind,miami-fl,Miami,2025,365,4380,synthetic_fixture_only
+wind,minneapolis-mn,Minneapolis,2024,366,4392,synthetic_fixture_only
+wind,minneapolis-mn,Minneapolis,2025,365,4380,synthetic_fixture_only
+wind,new-york-ny,New York,2024,366,4392,synthetic_fixture_only
+wind,new-york-ny,New York,2025,365,4380,synthetic_fixture_only
+wind,phoenix-az,Phoenix,2024,366,4392,synthetic_fixture_only
+wind,phoenix-az,Phoenix,2025,365,4380,synthetic_fixture_only
+wind,seattle-wa,Seattle,2024,366,4392,synthetic_fixture_only
+wind,seattle-wa,Seattle,2025,365,4380,synthetic_fixture_only
