@@ -1,10 +1,9 @@
 (function attachWeatherStudy(global) {
   // Weather tab: one "reading card" per event. It answers, in order:
-  // what is the bet, what does the market expect, what does NOAA expect,
-  // do they disagree beyond rounding, what ordinary reasons could explain a
-  // gap, what would acting cost, and how reliable has this market been.
-  const MARKET = "#ff9652";
-  const FORECAST = "#4bbcff";
+  // what do the market and NOAA expect, is anything left after costs, is it a
+  // fair comparison, and has this market been right before.
+  const MARKET = "#d868d8";
+  const FORECAST = "#3d9be9";
   let cardPromise;
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
@@ -45,52 +44,55 @@
   function weatherPage() {
     return `
       <p class="eyebrow"><a href="#/">Dashboard</a> / Weather</p>
-      <section class="hero study-hero weather-hero" aria-labelledby="weather-title">
-        <span class="scope-tag">Weather markets · every city, every contract type</span>
-        <h1 id="weather-title">Which weather markets can you trust?</h1>
-        <p class="lede">Each temperature and rain market is scored against what actually happened and against NOAA's free forecast: is it calibrated, does it beat NOAA, does it ignore NOAA, and do its errors move with other cities?</p>
-      </section>
+      <h1 id="weather-title" class="wx-title">Which weather markets can you trust?</h1>
       <div class="weather-views" role="group" aria-label="Weather views">
-        <button type="button" data-weather-view="league" aria-pressed="true">League table · all markets</button>
-        <button type="button" data-weather-view="card" aria-pressed="false">Reading card · one event</button>
+        ${[["temperature", "Temperature", "25 cities, every day"], ["rain", "Rain", "18 cities, every day"], ["snow", "Snow", "19 cities, by month"], ["hurricanes", "Hurricanes", "One season"], ["ski", "Ski openings", "26 resorts"], ["card", "One real market", "New York, Oct 28"]].map(([id, name, note], i) => `<button type="button" data-weather-view="${id}" aria-pressed="${!i}"><strong>${name}</strong><small>${note}</small></button>`).join("")}
       </div>
-      <div id="weather-body" aria-live="polite"><section class="state-panel" role="status"><h2>Loading…</h2><p>No live market request is made.</p></section></div>`;
+      <div id="weather-body"><section class="state-panel" role="status"><p>Loading…</p></section></div>`;
   }
 
   function distributionChart(rows) {
-    const width = 1000; const height = 380;
-    const left = 64; const right = 20; const top = 24; const bottom = 70;
-    const plotW = width - left - right; const plotH = height - top - bottom;
-    const max = Math.min(1, Math.max(0.25, ...rows.map((r) => Math.max(r.market_probability, r.forecast_high))) * 1.08);
+    const width = 1000; const height = 330; const left = 20; const right = 20; const top = 34; const bottom = 40;
+    const plotH = height - top - bottom; const slot = (width - left - right) / rows.length; const bar = 24;
+    const max = Math.max(0.25, ...rows.map((r) => Math.max(r.market_probability, r.forecast_high))) * 1.05;
     const y = (v) => top + (1 - v / max) * plotH;
-    const slot = plotW / rows.length; const bar = Math.min(54, slot * 0.3);
-    const ticks = [0, 0.25, 0.5, 0.75, 1].filter((t) => t <= max + 1e-9);
-    const grid = ticks.map((t) => `<line class="chart-grid" x1="${left}" x2="${width - right}" y1="${y(t)}" y2="${y(t)}"/><text class="chart-tick" x="${left - 10}" y="${y(t) + 4}" text-anchor="end">${Math.round(t * 100)}%</text>`).join("");
+    const column = (x, v, color) => { const h = Math.max(0, y(0) - y(v)); const r = Math.min(4, h); return `<path d="M${x},${y(0)}v${-(h - r)}q0,${-r} ${r},${-r}h${bar - 2 * r}q${r},0 ${r},${r}v${h - r}z" fill="${color}"/>`; };
     const bars = rows.map((r, i) => {
-      const cx = left + slot * (i + 0.5);
-      const mx = cx - bar - 3; const fx = cx + 3;
-      const whisker = `<line x1="${fx + bar / 2}" x2="${fx + bar / 2}" y1="${y(r.forecast_high)}" y2="${y(r.forecast_low)}" stroke="#d9f1ff" stroke-width="2"/><line x1="${fx + bar / 2 - 7}" x2="${fx + bar / 2 + 7}" y1="${y(r.forecast_high)}" y2="${y(r.forecast_high)}" stroke="#d9f1ff" stroke-width="2"/><line x1="${fx + bar / 2 - 7}" x2="${fx + bar / 2 + 7}" y1="${y(r.forecast_low)}" y2="${y(r.forecast_low)}" stroke="#d9f1ff" stroke-width="2"/>`;
-      const flag = r.status === "within" ? "" : `<text x="${cx}" y="${top + 12}" text-anchor="middle" fill="var(--warning)" font-size="13">outside rounding</text>`;
-      return `<g><title>${esc(r.label)} · market ${pct(r.market_probability, 1)} (YES ${cents(r.yes_bid)} bid / ${cents(r.yes_ask)} ask) · forecast ${pct(r.forecast_probability, 1)}, rounding allows ${pct(r.forecast_low)}–${pct(r.forecast_high)}</title>
-        <rect x="${mx}" y="${y(r.market_probability)}" width="${bar}" height="${y(0) - y(r.market_probability)}" fill="${MARKET}" rx="2"/>
-        <rect x="${fx}" y="${y(r.forecast_probability)}" width="${bar}" height="${y(0) - y(r.forecast_probability)}" fill="${FORECAST}" rx="2"/>
-        ${whisker}${flag}
-        <text class="chart-tick" x="${cx}" y="${height - bottom + 22}" text-anchor="middle">${esc(r.label)}</text></g>`;
+      const cx = left + slot * (i + 0.5); const fx = cx + 3; const mid = fx + bar / 2;
+      const whisk = `<path d="M${mid},${y(r.forecast_high)}V${y(r.forecast_low)}M${mid - 6},${y(r.forecast_high)}h12M${mid - 6},${y(r.forecast_low)}h12" stroke="#d9f1ff" stroke-width="1.5" fill="none" opacity=".8"/>`;
+      return `<g data-tip="${esc(r.label)}|Market ${pct(r.market_probability)}|NOAA ${pct(r.forecast_probability)} (could be ${pct(r.forecast_low)}–${pct(r.forecast_high)})"><rect x="${cx - slot / 2}" y="${top - 20}" width="${slot}" height="${plotH + 20}" fill="transparent"/>
+        ${column(cx - bar - 3, r.market_probability, MARKET)}${column(fx, r.forecast_probability, FORECAST)}${whisk}
+        <text class="wx-value" x="${cx - bar / 2 - 3}" y="${y(r.market_probability) - 7}" text-anchor="middle">${pct(r.market_probability)}</text>
+        <text class="wx-city" x="${cx}" y="${height - 12}" text-anchor="middle">${esc(r.label)}</text></g>`;
     }).join("");
-    return `<svg class="data-chart weather-chart" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="dist-title dist-desc">
-      <title id="dist-title">Market-implied versus forecast probability by temperature range</title>
-      <desc id="dist-desc">For each range: the market's rescaled midpoint probability, NOAA's central forecast probability, and the span the forecast's whole-degree rounding allows. The table below lists every value.</desc>
-      ${grid}<line class="chart-axis" x1="${left}" x2="${width - right}" y1="${y(0)}" y2="${y(0)}"/>${bars}
-      <text class="chart-axis-label" x="${left + plotW / 2}" y="${height - 12}" text-anchor="middle">Reported daily high (whole °F)</text>
-      <text class="chart-axis-label" transform="translate(16 ${top + plotH / 2}) rotate(-90)" text-anchor="middle">Probability</text>
-    </svg>
-    <div class="weather-legend"><span class="weather-legend-item"><i style="--series-color:${MARKET}"></i>Market (YES midpoints rescaled to 100%)</span><span class="weather-legend-item"><i style="--series-color:${FORECAST}"></i>NOAA blend, central estimate</span><span class="weather-legend-item"><i style="--series-color:#d9f1ff"></i>Range the forecast's rounding allows</span></div>`;
+    return `<p class="wx-key"><span><i style="background:${MARKET}"></i>Market</span><span><i style="background:${FORECAST}"></i>NOAA</span><span><i class="wx-key-whisk"></i>What NOAA's rounding allows</span></p>
+      <div class="wx-map-scroll"><svg class="wx-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Chance of each temperature range, market versus NOAA"><line x1="${left}" x2="${width - right}" y1="${y(0)}" y2="${y(0)}" class="wx-axisline"/>${bars}</svg></div>`;
+  }
+
+  // For each range: NOAA's probability minus the break-even of the cheaper side,
+  // with the span that NOAA's rounding allows. Right of zero = a gap after costs.
+  function edgeChart(rows) {
+    const items = rows.map((r) => {
+      const sides = [];
+      if (num(r.yes_breakeven) !== null) sides.push({ side: "for", mid: r.forecast_probability - r.yes_breakeven, lo: r.forecast_low - r.yes_breakeven, hi: r.forecast_high - r.yes_breakeven });
+      if (num(r.no_breakeven) !== null) sides.push({ side: "against", mid: 1 - r.forecast_probability - r.no_breakeven, lo: 1 - r.forecast_high - r.no_breakeven, hi: 1 - r.forecast_low - r.no_breakeven });
+      return { r, best: sides.sort((a, b) => b.mid - a.mid)[0] };
+    }).filter((i) => i.best);
+    const span = Math.max(0.1, ...items.flatMap(({ best }) => [Math.abs(best.lo), Math.abs(best.hi)])) * 1.05;
+    const width = 1000; const rowH = 40; const left = 270; const top = 30; const height = top + items.length * rowH + 6;
+    const x = (v) => left + ((v + span) / (2 * span)) * (width - left - 20);
+    const body = items.map(({ r, best }, i) => {
+      const yy = top + i * rowH + rowH / 2;
+      const color = best.lo > 0 ? "#5de0ca" : "#8fa3bb";
+      return `<g data-tip="Bet ${best.side} ${esc(r.label)}|After costs: ${signedPts(best.mid)}|NOAA's rounding allows ${signedPts(best.lo)} to ${signedPts(best.hi)}"><rect x="0" y="${yy - rowH / 2}" width="${width}" height="${rowH}" fill="transparent"/><text class="wx-value" x="0" y="${yy + 5}">Bet ${best.side} ${esc(r.label)}</text><line x1="${x(best.lo)}" x2="${x(best.hi)}" y1="${yy}" y2="${yy}" stroke="${color}" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="${x(best.mid)}" cy="${yy}" r="7" fill="${color}" stroke="#10223c" stroke-width="2"/></g>`;
+    }).join("");
+    return `<div class="wx-map-scroll"><svg class="wx-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Gap left after trading costs for the better side of each range"><line x1="${x(0)}" x2="${x(0)}" y1="${top - 6}" y2="${height}" class="wx-ideal"/><text class="wx-tick" x="${x(0)}" y="14" text-anchor="middle">Break-even</text><text class="wx-tick" x="${left}" y="14">◀ Loses after costs</text><text class="wx-tick" x="${width - 20}" y="14" text-anchor="end">Gains after costs ▶</text>${body}</svg></div>`;
   }
 
   function checkList(checks) {
     const icon = { ok: "✓", check: "!", unknown: "?" };
     const word = { ok: "Fine", check: "Look closer", unknown: "Not known" };
-    return `<ul class="weather-checks">${checks.map((c) => `<li class="weather-check weather-check-${esc(c.status)}"><span class="weather-check-icon" aria-hidden="true">${icon[c.status] || "?"}</span><div><strong>${esc(c.title)}</strong> <span class="weather-check-word">${word[c.status] || ""}</span><p>${esc(c.detail)}</p></div></li>`).join("")}</ul>`;
+    return `<div class="wx-checks">${checks.map((c) => `<details class="wx-check"><summary><span class="wx-mark wx-mark-${{ ok: "ok", check: "warn", unknown: "none" }[c.status] || "none"}"><b aria-hidden="true">${icon[c.status] || "?"}</b></span>${esc(c.title)}<span class="wx-sr"> ${word[c.status] || ""}</span></summary><p>${esc(c.detail)}</p></details>`).join("")}</div>`;
   }
 
   function costTable(rows) {
@@ -121,68 +123,43 @@
   function trackRecord(card) {
     const track = card.track_record;
     if (!track || !track.leads?.length) {
-      return `<section class="panel" aria-labelledby="track-title"><p class="eyebrow">Step 5 · Can I trust the price?</p><h2 id="track-title">Track record</h2>
-        <p>The most useful number for a retail reader is how often a price came true: when this market said 70%, did it happen about 70% of the time? That needs resolved history, which is not loaded yet.</p>
-        <p class="status-line">Run on a machine with internet access (data stays local in <code>weather/data/</code> until source permission is recorded):</p>
-        <pre class="weather-command"><code>${esc(card.track_record_howto)}</code></pre></section>`;
+      return `<section class="panel wx-empty"><h2>Has this market been right before?</h2><p>No past results collected yet.</p></section>`;
     }
     const leadName = { day_before_noon: "Noon the day before", morning_of: "8 a.m. on the day" };
-    return `<section class="panel" aria-labelledby="track-title"><p class="eyebrow">Step 5 · Can I trust the price?</p><h2 id="track-title">Track record · ${track.n_events} resolved events</h2>
+    return `<section class="panel" aria-labelledby="track-title"><h2 id="track-title">Track record · ${track.n_events} resolved events</h2>
       <p>Points on the dashed line mean prices came true as often as they claimed. Bars are 95% intervals: with few events, wide bars mean “not enough evidence yet”.</p>
       <div class="weather-track-grid">${track.leads.map((lead) => `<figure><figcaption><strong>${esc(leadName[lead.lead] || lead.lead)}</strong> · ${lead.n} prices · Brier ${lead.brier_market.toFixed(3)}${lead.brier_forecast !== null ? ` (NOAA ${lead.brier_forecast.toFixed(3)} on ${lead.n_forecast})` : ""}</figcaption>${reliabilityChart(lead)}${lead.longshot_n ? `<p class="table-note">Ranges priced under 10¢: average price ${pct(lead.longshot_mean_price, 1)}, came true ${pct(lead.longshot_frequency, 1)} of the time (n=${lead.longshot_n}).</p>` : ""}</figure>`).join("")}</div></section>`;
   }
 
   function cardHtml(card) {
     const h = card.headline;
-    const verdictClass = h.verdict === "consistent" ? "weather-verdict-ok" : h.verdict === "different" ? "weather-verdict-diff" : "weather-verdict-mid";
-    const verdictWord = { consistent: "In line with the forecast", mostly_consistent: "Mostly in line", different: "Different story" }[h.verdict] || h.verdict;
+    const level = { consistent: "ok", mostly_consistent: "warn", different: "bad" }[h.verdict] || "none";
+    const words = { consistent: "The market agrees with NOAA", mostly_consistent: "Small differences from NOAA", different: "The market disagrees with NOAA" }[h.verdict] || h.verdict;
+    const topNoaa = card.rows.reduce((a, r) => (r.forecast_probability > a.forecast_probability ? r : a));
+    const day = new Date(`${card.event.date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+    const answer = (who, color, range, p) => `<div class="wx-answer" style="--c:${color}"><span>${who}</span><strong>${esc(range)}</strong><em>${pct(p)} chance</em></div>`;
+    const more = (title, html) => `<details class="panel wx-more"><summary>${title}</summary>${html}</details>`;
     return `
-      <section class="state-panel" role="note"><strong>Data status.</strong> ${esc(card.data_notice)}</section>
-
-      <section class="panel weather-bet" aria-labelledby="bet-title">
-        <p class="eyebrow">Step 1 · What is the bet?</p>
-        <h2 id="bet-title">${esc(card.contract.city)} daily high · ${esc(card.event.date)} · ${esc(card.contract.venue)} ${esc(card.event.event_ticker)}</h2>
-        <p>Each range pays $1 if the official high lands in it, and $0 otherwise. The price is roughly the market's probability.</p>
-        <dl class="data-list">
-          <dt>Measured at</dt><dd>${esc(card.contract.station_name)} (${esc(card.contract.station_code)})</dd>
-          <dt>Official source</dt><dd>${esc(card.contract.resolution_source)}</dd>
-          <dt>Which hours count</dt><dd>${esc(card.contract.day_definition)}</dd>
-          <dt>Prices taken</dt><dd>${esc(when(card.event.prices_at_utc))}</dd>
-          <dt>Rule text (one range)</dt><dd><q>${esc(card.event.rules_example)}</q></dd>
-        </dl>
-        <p class="weather-venue-note"><strong>Same headline, different bet:</strong> ${esc(card.other_venue.comparison_note)}</p>
-      </section>
-
-      <section class="panel weather-reading" aria-labelledby="reading-title">
-        <div class="section-heading"><div><p class="eyebrow">Step 2 · What the market and NOAA expect</p><h2 id="reading-title">The reading</h2></div><span class="scope-tag ${verdictClass}">${esc(verdictWord)}</span></div>
-        <ul class="weather-reading-lines"><li><span class="weather-dot" style="--dot:${MARKET}"></span>${esc(h.market)}</li><li><span class="weather-dot" style="--dot:${FORECAST}"></span>${esc(h.forecast)} ${esc(card.forecast.summary)}</li><li>${esc(h.gap)}</li></ul>
-        <p class="weather-verdict-text"><strong>${esc(h.verdict_text)}</strong></p>
+      <p class="wx-banner" role="note"><strong>Real prices, internal review only.</strong> Do not publish until Kalshi permission is recorded (GRO-73).</p>
+      <section class="panel" aria-labelledby="reading-title">
+        <h2 id="reading-title">How hot will ${esc(card.contract.city)} get on ${esc(day)}?</h2>
+        <p class="wx-hint">Kalshi · measured at ${esc(card.contract.station_name)} · prices from ${esc(when(card.event.prices_at_utc))}</p>
+        <div class="wx-answers">${answer("Market says", MARKET, card.market.most_likely, card.market.most_likely_probability)}${answer("NOAA says", FORECAST, topNoaa.label, topNoaa.forecast_probability)}
+          <div class="wx-answer wx-answer-verdict"><span class="wx-mark wx-mark-${level}"><b aria-hidden="true">${{ ok: "✓", warn: "!", bad: "✕", none: "–" }[level]}</b></span><strong>${esc(words)}</strong></div></div>
         ${distributionChart(card.rows)}
-        <p class="chart-caption">YES midpoints add up to ${pct(1 + card.market.overround, 1)}, so they are rescaled to 100%. Bids add up to ${pct(card.market.sum_bids)} and asks to ${pct(card.market.sum_asks)}. Forecast: ${esc(card.forecast.name)}, ${esc(card.forecast.station)}, run ${esc(card.forecast.cycle_utc)} UTC, mean ${card.forecast.mean_f}°F, SD ${card.forecast.sd_f}°F. NOAA publishes these as whole degrees, so each forecast bar carries the span its rounding allows.</p>
       </section>
-
-      <section class="panel" aria-labelledby="checks-title">
-        <p class="eyebrow">Step 3 · Before reading anything into a gap</p>
-        <h2 id="checks-title">Ordinary reasons the market and forecast differ</h2>
-        ${checkList(card.checks)}
-      </section>
-
-      <section class="panel" aria-labelledby="cost-title">
-        <p class="eyebrow">Step 4 · What acting would cost</p>
-        <h2 id="cost-title">Prices, fees and break-even</h2>
-        ${costTable(card.rows)}
-      </section>
-
+      <section class="panel" aria-labelledby="cost-title"><h2 id="cost-title">Is there money left after costs?</h2>
+        <p class="wx-hint">Dot = NOAA's best guess for the cheaper side. Line = what NOAA's rounding allows. Only a line fully to the right of break-even would count.</p>${edgeChart(card.rows)}</section>
+      <section class="panel" aria-labelledby="checks-title"><h2 id="checks-title">Is it a fair comparison?</h2>${checkList(card.checks)}</section>
       ${trackRecord(card)}
-
-      <details class="panel methods-panel"><summary>Method and sources</summary>
-        <p>Market distribution: each range's (bid + ask) / 2, divided by the sum over the ladder. Forecast: reported whole degrees under a normal distribution with NOAA's mean and standard deviation, P(a ≤ round(X) ≤ b) = Φ((b + ½ − μ)/σ) − Φ((a − ½ − μ)/σ). The rounding span scans μ over [mean − ½, mean + ½) and σ over [SD − ½, SD + ½), with σ ≥ 0.5. A market value is “outside rounding” only if it is outside that span widened by half the bid–ask spread. Distance between the two distributions: ½ Σ |market − forecast| = ${pct(h.distance)}.</p>
-        <p>Sources: <a href="${esc(card.event.source_url)}" rel="noreferrer">Kalshi market data API</a> · <a href="${esc(card.forecast.source_url)}" rel="noreferrer">NOAA NBM text bulletin</a>. Generated ${esc(card.generated_at_utc)}.</p>
-      </details>`;
+      ${more("What exactly is the bet?", `<p><q>${esc(card.event.rules_example)}</q></p><p>${esc(card.contract.day_definition)}.</p><p><strong>Same headline, different bet:</strong> ${esc(card.other_venue.comparison_note)}</p>`)}
+      ${more("All the numbers", costTable(card.rows))}
+      ${more("How this is calculated", `<p>Market distribution: each range's (bid + ask) / 2, divided by the sum over the ladder. Forecast: reported whole degrees under a normal distribution with NOAA's mean and standard deviation, P(a ≤ round(X) ≤ b) = Φ((b + ½ − μ)/σ) − Φ((a − ½ − μ)/σ). The rounding span scans μ over [mean − ½, mean + ½) and σ over [SD − ½, SD + ½), with σ ≥ 0.5. A market value is “outside rounding” only if it is outside that span widened by half the bid–ask spread. Distance between the two distributions: ½ Σ |market − forecast| = ${pct(h.distance)}.</p>
+        <p>Sources: <a href="${esc(card.event.source_url)}" rel="noreferrer">Kalshi market data API</a> · <a href="${esc(card.forecast.source_url)}" rel="noreferrer">NOAA NBM text bulletin</a>. Generated ${esc(card.generated_at_utc)}.</p>`)}`;
   }
 
   function showCard(root) {
-    loadCard().then((card) => { root.innerHTML = cardHtml(card); }).catch((error) => {
+    loadCard().then((card) => { root.innerHTML = cardHtml(card); global.WeatherLeague?.tooltips(root); }).catch((error) => {
       root.innerHTML = `<section class="state-panel" role="alert"><h2>Reading card unavailable</h2><p>${esc(error.message)}</p><p>Build it with <code>python3 -m weather.explainer.build_card</code> from the repository root.</p></section>`;
     });
   }
@@ -193,15 +170,16 @@
     if (!root || !switcher) return;
     const show = (view) => {
       switcher.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.weatherView === view)));
-      root.onclick = null; root.onchange = null;
+      root.onclick = null; root.onkeydown = null;
       if (view === "card") showCard(root);
-      else if (global.WeatherLeague) global.WeatherLeague.render(root);
+      else if (view === "temperature" || view === "rain") global.WeatherLeague.render(root, view);
+      else global.WeatherDeep.render(root, view);
     };
     switcher.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-weather-view]");
       if (button) show(button.dataset.weatherView);
     });
-    show("league");
+    show("temperature");
   }
 
   global.weatherPage = weatherPage;

@@ -53,6 +53,28 @@ STATIONS: dict[str, tuple[str, str]] = {
     "KSLC": ("Salt Lake City", "America/Denver"),
     "KPDX": ("Portland", "America/Los_Angeles"),
     "KSAN": ("San Diego", "America/Los_Angeles"),
+    "KEWR": ("Newark", "America/New_York"),
+    "KTTN": ("Trenton", "America/New_York"),
+    "KSDF": ("Louisville", "America/New_York"),
+    "KMCO": ("Orlando", "America/New_York"),
+    "KTPA": ("Tampa", "America/New_York"),
+    "KMKE": ("Milwaukee", "America/Chicago"),
+    "KPIT": ("Pittsburgh", "America/New_York"),
+    "KONT": ("Ontario, CA", "America/Los_Angeles"),
+}
+
+# ICAO -> (longitude, latitude), for the dashboard map.
+COORDINATES: dict[str, tuple[float, float]] = {
+    "KNYC": (-73.97, 40.78), "KLGA": (-73.87, 40.78), "KJFK": (-73.78, 40.64), "KMDW": (-87.75, 41.79),
+    "KORD": (-87.90, 41.98), "KMIA": (-80.29, 25.79), "KAUS": (-97.67, 30.19), "KDEN": (-104.67, 39.86),
+    "KLAX": (-118.41, 33.94), "KPHL": (-75.24, 39.87), "KDFW": (-97.04, 32.90), "KDAL": (-96.85, 32.85),
+    "KHOU": (-95.28, 29.65), "KIAH": (-95.34, 29.98), "KPHX": (-112.01, 33.43), "KSFO": (-122.38, 37.62),
+    "KSEA": (-122.31, 47.45), "KLAS": (-115.15, 36.08), "KBOS": (-71.01, 42.36), "KATL": (-84.43, 33.64),
+    "KDCA": (-77.04, 38.85), "KMSP": (-93.22, 44.88), "KMSY": (-90.26, 29.99), "KSAT": (-98.47, 29.53),
+    "KOKC": (-97.60, 35.39), "KDTW": (-83.35, 42.21), "KBNA": (-86.68, 36.12), "KSLC": (-111.98, 40.79),
+    "KPDX": (-122.60, 45.59), "KSAN": (-117.19, 32.73),
+    "KEWR": (-74.17, 40.69), "KTTN": (-74.81, 40.28), "KSDF": (-85.74, 38.18), "KMCO": (-81.31, 28.43),
+    "KTPA": (-82.53, 27.98), "KMKE": (-87.90, 42.95), "KPIT": (-80.23, 40.49), "KONT": (-117.60, 34.06),
 }
 
 # Name fragments found in rule text -> ICAO. Order matters: more specific first.

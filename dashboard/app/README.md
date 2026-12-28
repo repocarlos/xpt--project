@@ -30,16 +30,29 @@ The results are exploratory model diagnostics. Raw curves are non-monotone in 82
 
 ## Weather
 
-The Weather tab has two views:
+The Weather tab asks which weather markets a retail reader can trust. All data is **invented and labeled as test data**, except the "One real market" view.
 
-- **League table · all markets** (`weather-league.js`, data in `weather-league.json`). Every city's temperature and rain market is scored against outcomes and against NOAA's National Blend of Models. The view shows calibration, skill vs NOAA with date-bootstrap intervals, an encompassing test for markets that ignore NOAA, information value, after-fee paper P&L, a by-station comparison, and correlation heatmaps of market errors and of disagreement with NOAA. Until real history is collected it shows a clearly labeled **synthetic method check** with planted behaviors.
-- **Reading card · one event** (`weather-view.js`, data in `weather-card.json`). One NYC event explained in five steps from the stored October 28 snapshot.
+| View | Covers | Code and data |
+|---|---|---|
+| Temperature | Daily high and low, 25 U.S. cities | `weather-league.js`, `weather-league.json`; `weather-deep.js`, `weather-deep.json` |
+| Rain | Daily rain, 18 U.S. cities | Same files as Temperature |
+| Snow, Hurricanes, Ski openings | Patterns only: too few results for a verdict per market | `weather-deep.js`, `weather-deep.json` |
+| One real market | Kalshi NYC high, October 28, 2026 | `weather-view.js`, `weather-card.json` |
 
-Build both from the repository root (details in `weather/explainer/README.md`):
+`us-map.js` holds the state outlines (U.S. Census Bureau, from the ISC-licensed `us-atlas` package) and the matching map projection.
+
+Rebuild from the repository root (details in `weather/explainer/README.md`):
 
 ```sh
-python3 -m weather.explainer.pipeline --days 180   # real data; needs internet; writes git-ignored weather/data/
-python3 -m weather.explainer.build_card            # reading card
+# test data shown in the app
+python3 -m weather.explainer.synthetic_panel --national --out weather/data/national.csv
+python3 -m weather.explainer.synthetic_seasonal
+python3 -m weather.explainer.trust --panel weather/data/national.csv --status synthetic_method_check --notice "Generated data with planted behaviors."
+python3 -m weather.explainer.deep --panel weather/data/national.csv --status synthetic_method_check --extra weather/data/synthetic_seasonal.json
+
+# real data (needs internet; fills Temperature and Rain only)
+python3 -m weather.explainer.pipeline --days 180
+
 python3 -m unittest weather.explainer.test_explainer
 ```
 

@@ -19,6 +19,7 @@ python3 -m http.server 8000 --directory dashboard/app    # open http://127.0.0.1
 | 2. NOAA NBM station bulletins for every station in `registry.STATIONS` | `nbm` | `weather/data/nbm/*.json` |
 | 3. Join each price to the NBM run already published at that time | `panel` | `weather/data/panel.csv` |
 | 4. Score every market | `trust` | `dashboard/app/weather-league.json` |
+| 5. When and where daily markets fail: by month, price level and surprise | `deep` | `dashboard/app/weather-deep.json` |
 
 Steps 1–2 resume where they stopped. `weather/data/` is git-ignored. **Do not commit venue data until source-use permission is recorded (GRO-73).** NOAA data is public.
 
@@ -34,7 +35,8 @@ For contract $i$: $p_i$ is the market's YES midpoint, $f_i$ the NOAA probability
 - **Information value:** the log-likelihood gain per contract from adding the price to NOAA, and the reverse.
 - **Paper rule after fees:** buy when NOAA exceeds the ask plus the Kalshi taker fee by 5 points. The P&L comes with a date-bootstrap interval. It checks whether a gap survives costs; it is not a strategy (no size or slippage is modeled).
 - **Correlation:** for each event, the market-implied mean minus the settled value (temperature) or $p-y$ (rain), and the market's disagreement with NOAA. *Disagreement* correlations strip out shared weather, so they show shared trader habits.
-- **Trust score:** $100\times(0.35\,\text{calibration}+0.35\,\text{skill}+0.15\,\text{liquidity}+0.15\,\text{evidence})$, with each component shown in the dashboard. It is a reading aid; the components are the evidence.
+- **Verdict:** the first rule that matches. *Can't tell yet*: under 60 dates, or no NOAA comparison. *Use NOAA instead*: the whole 95% skill interval is below zero and the gap is at least 2%. *Be careful*: a test found a fault (ignores NOAA, too extreme, wide spread), or the data cannot rule out being 5% worse than NOAA. *Trust the price*: none of these. The slope test is also corrected at a 10% false-discovery rate.
+- **Trust score** (full table only; the verdict does not use it): $100\times(0.35\,\text{calibration}+0.35\,\text{skill}+0.15\,\text{liquidity}+0.15\,\text{evidence})$, with each component shown in the dashboard. It is a reading aid; the components are the evidence.
 
 ## Traps the code handles
 
@@ -45,7 +47,9 @@ For contract $i$: $p_i$ is the market's YES midpoint, $f_i$ the NOAA probability
 
 ## Method check
 
-`synthetic_panel.py` generates a labeled synthetic panel with **planted** behaviors: an informed market, a herding pair, a market that ignores the forecast, an overconfident one, a thin one, and several that simply copy the forecast. The tests require the engine to find each one. On the 240-day fixture, every planted effect is recovered. One of the seven clean markets (O'Hare rain) is also flagged, which is within a 10% false-discovery rate. The dashboard shows this fixture, clearly labeled, until real data replaces it.
+`synthetic_panel.py` generates labeled synthetic panels with **planted** behaviors: informed markets, groups that share a mistake, markets that ignore the forecast, overconfident ones, thin ones, ones that fail in winter, and many that simply copy the forecast. The tests use the 12-market panel. The dashboard shows the national one (`--national`): 68 markets over a year, 25 of them with planted faults. All 25 are flagged; 4 of the 43 healthy ones are marked "Be careful".
+
+`synthetic_seasonal.py` invents the snow, hurricane and ski results. Its "usual" values are rough magnitudes, not records.
 
 ## Next steps
 

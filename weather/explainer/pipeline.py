@@ -6,6 +6,7 @@
 2. ``nbm``           NOAA NBM bulletins for the same dates       -> weather/data/nbm/
 3. ``panel``         join each price with the NBM run public at that time -> weather/data/panel.csv
 4. ``trust``         score every market                           -> dashboard/app/weather-league.json
+5. ``deep``          when and where they fail                    -> dashboard/app/weather-deep.json
 
 Steps 1 and 2 resume where they stopped. Venue data stays in git-ignored
 ``weather/data/`` until source-use permission is recorded (GRO-73); the league
@@ -16,7 +17,7 @@ from __future__ import annotations
 import argparse
 from datetime import date, timedelta
 
-from . import fetch_kalshi, nbm, panel, trust
+from . import deep, fetch_kalshi, nbm, panel, trust
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -30,6 +31,7 @@ def main(argv: list[str] | None = None) -> None:
         nbm.main(["--start", (date.today() - timedelta(days=args.days + 2)).isoformat(), "--end", date.today().isoformat()])
     panel.main([])
     trust.main([])
+    deep.main([])
 
 
 if __name__ == "__main__":

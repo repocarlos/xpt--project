@@ -1,6 +1,6 @@
 {
   "schema": "weather-reading-card/1",
-  "generated_at_utc": "2026-12-15T00:31:45+00:00",
+  "generated_at_utc": "2026-12-28T16:14:42+00:00",
   "data_status": "real_snapshot_internal",
   "data_notice": "Single real Kalshi snapshot and NOAA bulletin already stored in the project repository, shown for internal educational review. Source-use permission for venue data is not yet recorded (GRO-73): do not publish or redistribute these figures.",
   "event": {
@@ -270,7 +270,7 @@
     {
       "id": "rounding",
       "status": "ok",
-      "title": "Bigger than forecast rounding?",
+      "title": "Gap within rounding?",
       "detail": "The NBM bulletin rounds its mean and spread to whole degrees. Every market probability lies inside the range those rounded numbers allow, so this bulletin cannot show the market is wrong."
     }
   ],

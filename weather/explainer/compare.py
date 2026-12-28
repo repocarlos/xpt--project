@@ -129,7 +129,7 @@ def explanation_checks(view: MarketView, forecast: NBMForecast, spec: ContractSp
     # 6. Bigger than rounding?
     outside = [c for c in comparisons if c["status"] != "within"]
     checks.append(Check(
-        "rounding", "check" if outside else "ok", "Bigger than forecast rounding?",
+        "rounding", "check" if outside else "ok", "Gap within rounding?",
         ("The NBM bulletin rounds its mean and spread to whole degrees. Every market probability lies inside the range "
          "those rounded numbers allow, so this bulletin cannot show the market is wrong."
          if not outside else

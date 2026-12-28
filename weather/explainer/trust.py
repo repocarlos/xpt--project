@@ -47,7 +47,7 @@ from typing import Optional
 
 from .compare import kalshi_taker_fee
 from .ladder import bin_from_kalshi
-from .registry import STATIONS, VARIABLES
+from .registry import COORDINATES, STATIONS, VARIABLES
 
 EPS = 0.01
 BOOT = 400
@@ -306,6 +306,46 @@ def trust_score(m: dict) -> dict:
     return {"score": total, "grade": grade, "calibration": s_cal, "skill": s_skill, "liquidity": s_liq, "evidence": s_n}
 
 
+MIN_DATES = 60
+SKILL_TOLERANCE = 0.05
+MATERIAL_GAP = 0.02
+
+
+def verdict(m: dict) -> dict:
+    """Plain verdict from statistical tests, in order of severity (first match wins).
+
+    ``unsure``  fewer than MIN_DATES dates, or no NOAA comparison is possible
+    ``avoid``   NOAA was better: the whole 95% skill interval is below zero, and the
+                estimate is at least MATERIAL_GAP (2%) worse
+    ``care``    a test found a fault (ignores NOAA, too extreme, wide spread), or the
+                data cannot rule out being more than SKILL_TOLERANCE worse than NOAA
+    ``trust``   none of the above
+
+    Unlike the weighted trust score, a good spread or a long history cannot
+    make up for being beaten by the free forecast.
+    """
+    reasons = []
+    if m.get("fails_with_model"):
+        reasons.append("misses_noaa")
+    if m.get("overconfident"):
+        reasons.append("too_extreme")
+    if m.get("underconfident"):
+        reasons.append("too_timid")
+    if m["median_spread"] >= 0.05:
+        reasons.append("wide_spread")
+    low, high = m.get("bss_ci") or (None, None)
+    if m["dates"] < MIN_DATES:
+        return {"level": "unsure", "reasons": ["few_dates"] + reasons}
+    if low is None or high is None:
+        return {"level": "unsure", "reasons": ["no_noaa"] + reasons}
+    if high < 0 and m["bss_vs_model"] <= -MATERIAL_GAP:
+        return {"level": "avoid", "reasons": reasons}
+    if low < -SKILL_TOLERANCE or high < 0:
+        reasons.append("unproven")
+    faults = [r for r in reasons if r != "too_timid"]
+    return {"level": "care" if faults else "trust", "reasons": reasons}
+
+
 # ------------------------------------------------------------------ event-level errors and correlation
 
 def _bin_center(o: dict, width: float = 2.0) -> Optional[float]:
@@ -376,7 +416,7 @@ def correlation_matrix(errors: dict[str, dict[str, dict]], field: str) -> dict:
                 pairs.append({"a": a, "b": b, "r": r, "n": len(shared)})
         matrix.append(row)
     pairs.sort(key=lambda p: -abs(p["r"]))
-    return {"keys": keys, "matrix": matrix, "top_pairs": pairs[:10]}
+    return {"keys": keys, "matrix": matrix, "top_pairs": pairs[:80]}
 
 
 # ------------------------------------------------------------------ league
@@ -385,7 +425,7 @@ def _label(key: str) -> dict:
     venue, variable, station = key.split(":")
     city = STATIONS.get(station, (station, ""))[0]
     return {"venue": venue, "variable": variable, "variable_label": VARIABLES.get(variable, variable),
-            "station": station, "city": city}
+            "station": station, "city": city, "lonlat": COORDINATES.get(station)}
 
 
 def league(obs: list[dict], data_status: str, notice: str, primary_lead: str = "day_before_noon") -> dict:
@@ -399,12 +439,14 @@ def league(obs: list[dict], data_status: str, notice: str, primary_lead: str = "
         scored = score_market(members)
         rows.append({"key": key, "lead": lead, **_label(key), **scored, "trust": trust_score(scored)})
     flags = benjamini_hochberg([r.get("encompassing", {}).get("p_model") for r in rows])
-    for r, flagged in zip(rows, flags):
+    slopes = [(r.get("calibration_slope"), r.get("calibration_slope_se")) for r in rows]
+    slope_flags = benjamini_hochberg([normal_p_two_sided((b - 1) / se) if b is not None and se else None for b, se in slopes])
+    for r, flagged, slope_flagged in zip(rows, flags, slope_flags):
         enc = r.get("encompassing")
         r["fails_with_model"] = bool(flagged and enc and enc["beta_model"] > 0)
-        slope, se = r.get("calibration_slope"), r.get("calibration_slope_se")
-        r["overconfident"] = bool(slope is not None and se and slope + 1.96 * se < 1)
-        r["underconfident"] = bool(slope is not None and se and slope - 1.96 * se > 1)
+        r["overconfident"] = bool(slope_flagged and r["calibration_slope"] < 1)
+        r["underconfident"] = bool(slope_flagged and r["calibration_slope"] > 1)
+        r["verdict"] = verdict(r)
 
     leads = sorted({r["lead"] for r in rows})
     lead_for_corr = primary_lead if primary_lead in leads else (leads[0] if leads else primary_lead)
@@ -494,6 +536,17 @@ def findings(rows: list[dict], correlations: dict, lead: str) -> list[str]:
     return lines
 
 
+def rounded(value, digits: int = 5):
+    """Round every float so the dashboard file stays small."""
+    if isinstance(value, float):
+        return round(value, digits)
+    if isinstance(value, dict):
+        return {k: rounded(v, digits) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [rounded(v, digits) for v in value]
+    return value
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--panel", type=Path, default=Path("weather/data/panel.csv"))
@@ -504,7 +557,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     obs = load_observations(args.panel)
     result = league(obs, args.status, args.notice)
-    args.out.write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")
+    args.out.write_text(json.dumps(rounded(result), separators=(",", ":")), encoding="utf-8")
     print("\n".join(result["findings"]))
     print(f"{len(result['markets'])} market×lead rows -> {args.out}")
 

@@ -186,6 +186,38 @@ class TrustEngineTests(unittest.TestCase):
         top = self.league["correlations"]["gap"]["top_pairs"][0]
         self.assertEqual({top["a"], top["b"]}, {"kalshi:high:KNYC", "kalshi:high:KPHL"})
 
+    def test_verdicts_match_planted_behaviors(self):
+        expected = {"high:KNYC": "trust", "high:KMDW": "trust", "high:KLAX": "trust", "low:KNYC": "trust",
+                    "low:KMDW": "trust", "rain_day:KSEA": "trust", "rain_day:KHOU": "care",
+                    "high:KPHL": "avoid", "high:KDEN": "avoid", "high:KMIA": "avoid", "high:KAUS": "avoid"}
+        for key, level in expected.items():
+            self.assertEqual(self.m(key)["verdict"]["level"], level, key)
+
+    def test_verdict_needs_evidence(self):
+        from weather.explainer.trust import verdict
+        base = {"dates": 200, "median_spread": 0.02, "bss_ci": (0.01, 0.05), "bss_vs_model": 0.03}
+        self.assertEqual(verdict(base)["level"], "trust")
+        self.assertEqual(verdict({**base, "dates": 20})["level"], "unsure")
+        self.assertEqual(verdict({**base, "bss_ci": None})["level"], "unsure")
+        self.assertEqual(verdict({**base, "bss_ci": (-0.2, 0.2)})["level"], "care")
+        self.assertEqual(verdict({**base, "bss_ci": (-0.09, -0.01), "bss_vs_model": -0.05})["level"], "avoid")
+        self.assertEqual(verdict({**base, "bss_ci": (-0.01, -0.001), "bss_vs_model": -0.006})["level"], "care")
+
+    def test_deep_cuts(self):
+        from weather.explainer import deep, trust
+        out = deep.deep(trust.load_observations(self.tmp))
+        self.assertEqual([r["day"] for r in out["temperature"]["surprise"]], ["ordinary", "unusual", "extreme"])
+        for family in ("temperature", "rain"):
+            for row in out[family]["prices"]:
+                lo, hi = row["gap_ci"]
+                self.assertTrue(lo - 1e-9 <= row["frequency"] - row["price"] <= hi + 1e-9 or row["n"] < 200)
+        errors = [abs(m["market"] - m["actual"]) for m in out["temperature"]["misses"]]
+        self.assertEqual(errors, sorted(errors, reverse=True))
+
+    def test_every_station_has_coordinates(self):
+        from weather.explainer.registry import COORDINATES, STATIONS
+        self.assertEqual(set(COORDINATES), set(STATIONS))
+
     def test_logistic_recovers_known_coefficients(self):
         import random
         from weather.explainer.trust import logistic_fit, sigmoid

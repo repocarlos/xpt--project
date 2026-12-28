@@ -28,6 +28,7 @@ import csv
 import math
 import random
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -51,6 +52,45 @@ MARKETS = [
     ("KSEA", "rain_day", 0.45, 0.25, "west", "copy", (1, 3), 900),
     ("KORD", "rain_day", 0.30, 0.08, "central", "copy", (1, 3), 1100),
 ]
+# --- national panel: every U.S. city with a daily market that has traded on Kalshi (Dec 2026)
+# station: region, mean daily high, its seasonal swing, mean low, its swing (rough °F), behavior of high, of low
+CITIES = {
+    "KNYC": ("northeast", 62, 23, 48, 21, "informed", "copy"), "KEWR": ("northeast", 64, 23, 47, 21, "herd_ne", "copy"),
+    "KTTN": ("northeast", 63, 23, 45, 20, "herd_ne", "thin"), "KPHL": ("northeast", 65, 23, 48, 21, "herd_ne", "copy"),
+    "KBOS": ("northeast", 59, 22, 45, 21, "copy", "winter_weak"), "KDCA": ("midatlantic", 68, 22, 51, 21, "copy", "copy"),
+    "KSDF": ("ohio", 68, 22, 49, 20, "copy", "copy"), "KATL": ("southeast", 72, 18, 54, 18, "copy", "copy"),
+    "KMCO": ("florida", 83, 10, 64, 11, "copy", "copy"), "KMIA": ("florida", 85, 6, 71, 7, "overconfident", "copy"),
+    "KMSY": ("gulf", 79, 14, 62, 15, "copy", "copy"), "KHOU": ("gulf", 80, 15, 61, 16, "copy", "copy"),
+    "KAUS": ("texas", 81, 17, 58, 18, "thin", "herd_tx"), "KSAT": ("texas", 81, 16, 59, 17, "herd_tx", "herd_tx"),
+    "KDFW": ("texas", 77, 20, 56, 19, "herd_tx", "copy"), "KOKC": ("plains", 73, 21, 50, 20, "copy", "ignores_model"),
+    "KMDW": ("midwest", 60, 25, 45, 22, "copy", "winter_weak"), "KMSP": ("midwest", 56, 29, 38, 27, "winter_weak", "winter_weak"),
+    "KDEN": ("mountain", 65, 21, 37, 19, "ignores_model", "ignores_model"), "KPHX": ("desert", 87, 20, 64, 20, "copy", "overconfident"),
+    "KLAS": ("desert", 81, 23, 59, 21, "overconfident", "copy"), "KLAX": ("socal", 71, 6, 57, 7, "copy", "copy"),
+    "KSAN": ("socal", 70, 6, 58, 8, "informed", "copy"), "KSFO": ("norcal", 65, 6, 51, 4, "copy", "ignores_model"),
+    "KSEA": ("northwest", 61, 16, 45, 10, "informed", "copy"),
+}
+# station: region, chance of rain on an average day, seasonal swing (positive = wetter in July), behavior
+RAIN = {
+    "KNYC": ("northeast", 0.33, 0.01, "copy"), "KBOS": ("northeast", 0.34, 0.0, "copy"), "KPHL": ("northeast", 0.32, 0.01, "copy"),
+    "KPIT": ("ohio", 0.41, -0.05, "ignores_model"), "KDTW": ("midwest", 0.37, -0.03, "copy"), "KORD": ("midwest", 0.34, 0.0, "copy"),
+    "KMKE": ("midwest", 0.34, 0.0, "thin"), "KMIA": ("florida", 0.37, 0.16, "overconfident"), "KTPA": ("florida", 0.29, 0.18, "copy"),
+    "KMCO": ("florida", 0.32, 0.17, "ignores_model"), "KHOU": ("gulf", 0.28, 0.02, "copy"), "KDFW": ("texas", 0.22, -0.03, "copy"),
+    "KAUS": ("texas", 0.23, -0.02, "copy"), "KSAT": ("texas", 0.22, 0.0, "copy"), "KSEA": ("northwest", 0.42, -0.22, "informed"),
+    "KSFO": ("norcal", 0.18, -0.15, "copy"), "KSAN": ("socal", 0.11, -0.08, "copy"), "KONT": ("socal", 0.10, -0.08, "thin"),
+}
+
+
+def national_markets() -> list[tuple]:
+    spread = {"thin": (6, 11), "informed": (1, 2), "overconfident": (1, 2)}
+    out = []
+    for station, (region, hi, hi_amp, lo, lo_amp, b_hi, b_lo) in CITIES.items():
+        out.append((station, "high", hi, hi_amp, region, b_hi, spread.get(b_hi, (1, 3)), 1500))
+        out.append((station, "low", lo, lo_amp, region, b_lo, spread.get(b_lo, (1, 3)), 700))
+    for station, (region, p, amp, b) in RAIN.items():
+        out.append((station, "rain_day", p, amp, region, b, spread.get(b, (1, 3)), 600))
+    return out
+
+
 LEAD_ERROR_SD = {"day_before_noon": 2.4, "morning_of": 1.6, "evening_before": 1.8}
 LEADS = {"high": ("day_before_noon", "morning_of"), "low": ("day_before_noon", "evening_before"),
          "rain_day": ("day_before_noon", "morning_of")}
@@ -67,6 +107,7 @@ def _quote(p: float, spread_range: tuple[int, int], rng: random.Random) -> tuple
     return bid, min(ask, 1.0)
 
 
+@lru_cache(maxsize=None)
 def _model_bounds(low, high, mean_r: int, sd_r: int) -> tuple[float, float, float]:
     sd_c = max(0.5, sd_r)
     central = bin_probability(low, high, mean_r, sd_c)
@@ -74,15 +115,19 @@ def _model_bounds(low, high, mean_r: int, sd_r: int) -> tuple[float, float, floa
     return central, min(grid), max(grid)
 
 
-def generate(days: int = 240, start: date = date(2026, 3, 1), seed: int = 11) -> list[dict]:
+def generate(days: int = 240, start: date = date(2026, 3, 1), seed: int = 11, markets: list[tuple] | None = None) -> list[dict]:
+    markets = markets or MARKETS
+    regions = list(dict.fromkeys(["east", "central", "mountain", "south", "west"] + [m[4] for m in markets]))
     rng = random.Random(seed)
     rows: list[dict] = []
     for offset in range(days):
         day = start + timedelta(days=offset)
         season = math.cos(2 * math.pi * (day.timetuple().tm_yday - 200) / 365.25)
-        regional = {r: rng.gauss(0, 5) for r in ("east", "central", "mountain", "south", "west")}
+        regional = {r: rng.gauss(0, 5) for r in regions}
         herd = rng.gauss(0, 1.3)  # shared behavioral error, New York and Philadelphia
-        for station, variable, base, amp, region, behavior, spread_range, volume in MARKETS:
+        shared = {} if markets is MARKETS else {g: rng.gauss(0, 1.5) for g in ("herd_ne", "herd_tx")}
+        winter = day.month in (12, 1, 2)
+        for station, variable, base, amp, region, behavior, spread_range, volume in markets:
             tz = ZoneInfo(timezone_for(station) or "America/New_York")
             series = {"high": "KXHIGH", "low": "KXLOW", "rain_day": "KXRAIN"}[variable] + station[1:]
             event = f"{series}-{day:%y%b%d}".upper()
@@ -99,6 +144,10 @@ def generate(days: int = 240, start: date = date(2026, 3, 1), seed: int = 11) ->
                         m, s = mu - 0.45 * error + rng.gauss(0, 0.4), sigma * 0.85
                     elif behavior == "herd":
                         m, s = mu + herd + rng.gauss(0, 0.4), sigma
+                    elif behavior in shared:
+                        m, s = mu + shared[behavior] + rng.gauss(0, 0.3), sigma
+                    elif behavior == "winter_weak" and winter:
+                        m, s = mu + rng.gauss(0, 2.6), sigma
                     elif behavior == "ignores_model":
                         m, s = clim + 0.35 * (mu - clim) + rng.gauss(0, 0.6), sigma * 1.3
                     elif behavior == "overconfident":
@@ -130,9 +179,16 @@ def generate(days: int = 240, start: date = date(2026, 3, 1), seed: int = 11) ->
                 y = rng.random() < p_true
                 for lead in LEADS[variable]:
                     noise = 0.9 if lead == "day_before_noon" else 0.6
-                    f = 1 / (1 + math.exp(-(latent + rng.gauss(0, noise))))
+                    # Shrink the noisy signal toward climatology, as a calibrated forecast must:
+                    # the latent state has SD 1.2 around it, the signal adds SD ``noise``.
+                    prior, error = math.log(p_clim / (1 - p_clim)), rng.gauss(0, noise)
+                    f = 1 / (1 + math.exp(-(prior + 1.44 / (1.44 + noise ** 2) * (latent + error - prior))))
                     f_r = round(f * 20) / 20  # forecast published on a coarse grid
-                    if behavior == "ignores_model":
+                    if behavior == "informed":
+                        p = 1 / (1 + math.exp(-(prior + 1.44 / (1.44 + (0.5 * noise) ** 2) * (latent + 0.5 * error - prior))))
+                    elif behavior == "overconfident":
+                        p = 1 / (1 + math.exp(-2.2 * math.log(f / (1 - f))))
+                    elif behavior == "ignores_model":
                         p = 1 / (1 + math.exp(-(0.3 * math.log(f / (1 - f)) + 0.7 * math.log(p_clim / (1 - p_clim)) + rng.gauss(0, 0.3))))
                     else:
                         p = 1 / (1 + math.exp(-(math.log(f / (1 - f)) + rng.gauss(0, 0.05))))
@@ -163,9 +219,10 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=Path("weather/data/synthetic_panel.csv"))
     parser.add_argument("--days", type=int, default=240)
+    parser.add_argument("--national", action="store_true", help="All U.S. daily markets over one full year")
     args = parser.parse_args(argv)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    rows = generate(args.days)
+    rows = generate(365, date(2025, 12, 1), 5, national_markets()) if args.national else generate(args.days)
     with args.out.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS + MODEL_FIELDS)
         writer.writeheader()
